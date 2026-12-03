@@ -1,49 +1,168 @@
+/* Colors come from the deck's palette (data/deck.json): sacred black, parchment, gold, lapis, ruby, ash. */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --night: #111111;
+  --night-2: #191722;
+  --parchment: #FDF5E6;
+  --gold: #FFD700;
+  --gold-soft: #d9b75a;
+  --lapis: #1E3A8A;
+  --purple: #4B0082;
+  --ruby: #8B0000;
+  --ash: #D3D3D3;
+  --text: #ece4d4;
+  --muted: #a39d92;
+  --serif: var(--font-garamond), Garamond, Georgia, serif;
+  --caps: var(--font-cinzel), var(--font-garamond), Georgia, serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+* { box-sizing: border-box; }
 
-html {
-  height: 100%;
-}
-
-html,
-body {
-  max-width: 100vw;
-  overflow-x: hidden;
-}
+html, body { height: 100%; }
 
 body {
-  min-height: 100%;
+  margin: 0;
   display: flex;
   flex-direction: column;
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  background: radial-gradient(ellipse at top, var(--night-2), var(--night) 70%);
+  color: var(--text);
+  font-family: var(--serif);
+  font-size: 1.2rem;
+  line-height: 1.6;
 }
 
-* {
-  box-sizing: border-box;
-  padding: 0;
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+.top {
+  text-align: center;
+  padding: 1.6rem 1rem 0.6rem;
+}
+.top h1 {
   margin: 0;
+  font-family: var(--caps);
+  font-weight: 400;
+  letter-spacing: 0.3em;
+  color: var(--gold-soft);
+  font-size: 1.3rem;
+}
+.top .mark { font-size: 1.1rem; filter: grayscale(0.3); }
+.essence { margin: 0.3rem 0 0; color: var(--muted); font-style: italic; font-size: 1rem; }
+
+main {
+  flex: 1;
+  overflow-y: auto;
+  width: 100%;
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 1rem 1.2rem 2rem;
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
-}
+.welcome { color: var(--muted); text-align: center; margin: 2rem 0; }
+.welcome .honest { font-size: 0.95rem; opacity: 0.8; }
 
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
-  }
+.msg { margin: 1.1rem 0; white-space: pre-wrap; }
+.msg.person { text-align: right; color: var(--muted); }
+.msg.person span {
+  display: inline-block;
+  text-align: left;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid #ffffff1a;
+  border-radius: 1rem 1rem 0.2rem 1rem;
+}
+.msg.witness { color: var(--text); }
+.msg.witness strong { font-weight: 500; color: var(--parchment); }
+.msg.witness em { color: var(--gold-soft); }
+.msg.witness.pending::after { content: " ·"; color: var(--gold-soft); animation: breathe 1.6s ease-in-out infinite; }
+.msg.error { color: #e6a0a0; font-size: 1rem; }
+
+/* A drawn card: a small icon-like plate, not a wall of text. */
+.card {
+  margin: 1.6rem auto;
+  max-width: 18rem;
+  padding: 1.4rem 1.2rem 1.2rem;
+  text-align: center;
+  border: 1px solid var(--gold-soft);
+  border-radius: 0.8rem;
+  background: linear-gradient(160deg, #1a1a2e, var(--night));
+  box-shadow: 0 0 2.5rem #ffd70014, inset 0 0 1.5rem #00000080;
+  animation: arrive 1.2s ease-out;
+}
+.card[data-group="roots"] { background: linear-gradient(160deg, #1e3a8a55, var(--night)); }
+.card[data-group="flow"] { background: linear-gradient(160deg, #1e3a8a33, #111 80%); }
+.card[data-group="void"] { background: linear-gradient(160deg, #2a2a2a, var(--night)); }
+.card[data-group="light"] { background: linear-gradient(160deg, #3a3420, var(--night)); }
+.card[data-group="archetypes"] { background: linear-gradient(160deg, #4b008255, var(--night)); }
+.card[data-group="script"] { background: linear-gradient(160deg, #8b000044, var(--night)); }
+.card .letter { font-size: 2.6rem; color: var(--gold); line-height: 1; text-shadow: 0 0 1rem #ffd70055; }
+.card .title { font-family: var(--caps); letter-spacing: 0.12em; margin-top: 0.6rem; color: var(--parchment); }
+.card .group { font-size: 0.85rem; color: var(--muted); }
+.card .motto { margin-top: 0.9rem; font-style: italic; color: var(--parchment); }
+.card .symbol { margin-top: 0.4rem; font-size: 0.85rem; color: var(--gold-soft); }
+
+/* The tear: the person's own sentence first, then the Gospel as light on it. */
+.tear {
+  margin: 2rem auto;
+  max-width: 30rem;
+  text-align: center;
+  animation: arrive 2s ease-out;
+}
+.tear .drop { font-size: 1.4rem; }
+.tear .sentence { font-size: 1.35rem; color: var(--parchment); margin: 0.6rem 0 1.2rem; }
+.tear .gospel { font-style: italic; color: var(--gold-soft); }
+.tear .ref { font-size: 0.9rem; color: var(--muted); }
+.tear .affirmation { margin-top: 1rem; color: var(--parchment); }
+
+/* Pause: the screen dims and the input rests for a moment. */
+.veil {
+  position: fixed; inset: 0;
+  background: #000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 2.5s ease;
+}
+.veil.on { opacity: 0.55; }
+
+.composer {
+  display: flex;
+  gap: 0.6rem;
+  width: 100%;
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 0.8rem 1.2rem 1.4rem;
+  transition: opacity 1.5s ease;
+}
+.composer.resting { opacity: 0; pointer-events: none; }
+.composer textarea {
+  flex: 1;
+  resize: none;
+  max-height: 10rem;
+  padding: 0.7rem 1rem;
+  font: inherit;
+  font-size: 1.1rem;
+  color: var(--text);
+  background: #ffffff0a;
+  border: 1px solid #ffffff26;
+  border-radius: 1.2rem;
+  outline: none;
+}
+.composer textarea:focus { border-color: var(--gold-soft); }
+.composer button {
+  width: 3rem;
+  font-size: 1.3rem;
+  color: var(--night);
+  background: var(--gold-soft);
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+}
+.composer button:disabled { opacity: 0.4; cursor: default; }
+
+.noscript { text-align: center; color: var(--muted); padding: 1rem; }
+.noscript a, .welcome a { color: var(--gold-soft); }
+.chat { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+
+@keyframes arrive { from { opacity: 0; transform: translateY(0.6rem); } to { opacity: 1; transform: none; } }
+@keyframes breathe { 50% { opacity: 0.2; } }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
 }

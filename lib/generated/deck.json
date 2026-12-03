@@ -1,0 +1,2801 @@
+{
+ "deck": {
+  "name": "Teardrop",
+  "essence": "Łza, która nie płynie z bólu, tylko z rozpoznania prawdy.",
+  "gospel_translation": {
+   "status": "roboczy",
+   "note": "Cytaty w polu gospel to przekład roboczy, bliski oryginałowi, ale nie przepisany z żadnego wydania. Przed drukiem trzeba wybrać przekład (np. Biblia Tysiąclecia, Biblia Paulistów) i uzyskać zgodę wydawcy albo zostać przy własnym przekładzie."
+  },
+  "groups": [
+   {
+    "id": "script",
+    "name": "Script",
+    "name_pl": "Litery",
+    "order": 0,
+    "letters": "alef..tav",
+    "letter_mark": null,
+    "kind": "key",
+    "description": "Karty-klucze: każda litera z opisem, jednym zdaniem o sobie, światłem i cieniem, afirmacją i listą kart talii, w których się pojawia. Losujesz literę i widzisz, gdzie w talii mieszka.",
+    "visual": [
+     "Litera centralnie, duża, złota kaligrafia",
+     "Znaczenie obrazowe litery (pole symbol) jako subtelny motyw w tle",
+     "U dołu lista kart, w których litera występuje, z symbolami ich grup"
+    ]
+   },
+   {
+    "id": "roots",
+    "name": "Roots",
+    "name_pl": "Korzenie",
+    "order": 1,
+    "letters": "alef..chet",
+    "letter_mark": null,
+    "kind": "card",
+    "description": "To, co zakorzenia i daje grunt: ziarno, gleba, kotwica, drzewo."
+   },
+   {
+    "id": "flow",
+    "name": "Flow",
+    "name_pl": "Nurt",
+    "order": 2,
+    "letters": "tet..samekh",
+    "letter_mark": null,
+    "kind": "card",
+    "description": "To, co płynie, porywa i odpływa."
+   },
+   {
+    "id": "void",
+    "name": "Void",
+    "name_pl": "Pustka",
+    "order": 3,
+    "letters": "ayin..tav",
+    "letter_mark": null,
+    "kind": "card",
+    "description": "To, co milknie i ciemnieje. Tu łza przychodzi najczęściej."
+   },
+   {
+    "id": "light",
+    "name": "Light",
+    "name_pl": "Światło",
+    "order": 4,
+    "letters": "alef..zayin",
+    "letter_mark": "✧",
+    "kind": "card",
+    "description": "Druga oktawa: po nocy alfabet zaczyna się od nowa, oznaczony gwiazdą."
+   },
+   {
+    "id": "archetypes",
+    "name": "Archetypes",
+    "name_pl": "Archetypy",
+    "order": 5,
+    "letters": "alef..tav + mem-sofit",
+    "letter_mark": null,
+    "kind": "card",
+    "description": "Droga duszy od The Initiate (Alef) do The Teardrop Bearer (Tav), każdy etap pod jedną sefirą."
+   }
+  ],
+  "sefirot": [
+   {
+    "id": "keter",
+    "name": "Keter",
+    "meaning_pl": "Korona"
+   },
+   {
+    "id": "chokhmah",
+    "name": "Chokhmah",
+    "meaning_pl": "Mądrość"
+   },
+   {
+    "id": "binah",
+    "name": "Binah",
+    "meaning_pl": "Zrozumienie"
+   },
+   {
+    "id": "daat",
+    "name": "Da'at",
+    "meaning_pl": "Poznanie"
+   },
+   {
+    "id": "chesed",
+    "name": "Chesed",
+    "meaning_pl": "Łaska"
+   },
+   {
+    "id": "gevurah",
+    "name": "Gevurah",
+    "meaning_pl": "Moc"
+   },
+   {
+    "id": "tiferet",
+    "name": "Tiferet",
+    "meaning_pl": "Piękno"
+   },
+   {
+    "id": "netzach",
+    "name": "Netzach",
+    "meaning_pl": "Trwałość"
+   },
+   {
+    "id": "hod",
+    "name": "Hod",
+    "meaning_pl": "Chwała"
+   },
+   {
+    "id": "yesod",
+    "name": "Yesod",
+    "meaning_pl": "Fundament"
+   },
+   {
+    "id": "malkhut",
+    "name": "Malkhut",
+    "meaning_pl": "Królestwo"
+   }
+  ],
+  "palette": [
+   {
+    "id": "gold",
+    "name_pl": "Złoto",
+    "hex": "#FFD700",
+    "meaning": "Boskość, światło, królestwo, chwała",
+    "use": "Symbol, ramki, litery hebrajskie, detale"
+   },
+   {
+    "id": "white",
+    "name_pl": "Biel",
+    "hex": "#FFFFFF",
+    "meaning": "Czystość, prawda, światło Boże",
+    "use": "Tło światłości, tekst, aureole, hasła"
+   },
+   {
+    "id": "ruby",
+    "name_pl": "Rubinowa czerwień",
+    "hex": "#8B0000",
+    "meaning": "Miłość ofiarna, serce, krew, męczeństwo",
+    "use": "Tło \"ciężkich\" kart, cienie, akcenty"
+   },
+   {
+    "id": "purple",
+    "name_pl": "Purpura królewska",
+    "hex": "#4B0082",
+    "meaning": "Tajemnica, majestat, królewskość Mesjasza",
+    "use": "Tło kart mądrości / mistyki"
+   },
+   {
+    "id": "lapis",
+    "name_pl": "Granat lapisowy",
+    "hex": "#1E3A8A",
+    "meaning": "Głębia, mądrość, kontemplacja, morze",
+    "use": "Tło kart typu \"Roots\", stabilność"
+   },
+   {
+    "id": "sky",
+    "name_pl": "Błękit niebios",
+    "hex": "#ADD8E6",
+    "meaning": "Pokój, łaska, Duch Święty",
+    "use": "Obłoki, światła, elementy tła"
+   },
+   {
+    "id": "olive",
+    "name_pl": "Oliwkowa zieleń",
+    "hex": "#808000",
+    "meaning": "Pokój, nowe życie, pokora",
+    "use": "Roślinność, otoczenie życia"
+   },
+   {
+    "id": "sacred-black",
+    "name_pl": "Czerń sakralna",
+    "hex": "#111111",
+    "meaning": "Tajemnica, cisza, tło dla symboli jasnych",
+    "use": "Głębokie tła, kontrast z bielą i złotem"
+   },
+   {
+    "id": "parchment",
+    "name_pl": "Pergaminowy beż",
+    "hex": "#FDF5E6",
+    "meaning": "Mądrość starożytna, tło modlitwy, tekst",
+    "use": "Tło tyłu karty, opisy"
+   },
+   {
+    "id": "ash",
+    "name_pl": "Szarość popiołu",
+    "hex": "#D3D3D3",
+    "meaning": "Pokora, cień, przejście",
+    "use": "Cień, subtelne podziały"
+   }
+  ],
+  "typography": {
+   "headings": [
+    "Cinzel",
+    "Playfair Display",
+    "EB Garamond"
+   ],
+   "body": [
+    "Garamond",
+    "Lora",
+    "Cardo"
+   ],
+   "quotes": "kursywa, złoto / jasny gradient, lekka aureola"
+  }
+ },
+ "letters": [
+  {
+   "id": "alef",
+   "name": "Alef",
+   "char": "א",
+   "number": 1,
+   "value": 1,
+   "final": false
+  },
+  {
+   "id": "bet",
+   "name": "Bet",
+   "char": "ב",
+   "number": 2,
+   "value": 2,
+   "final": false
+  },
+  {
+   "id": "gimel",
+   "name": "Gimel",
+   "char": "ג",
+   "number": 3,
+   "value": 3,
+   "final": false
+  },
+  {
+   "id": "dalet",
+   "name": "Dalet",
+   "char": "ד",
+   "number": 4,
+   "value": 4,
+   "final": false
+  },
+  {
+   "id": "he",
+   "name": "He",
+   "char": "ה",
+   "number": 5,
+   "value": 5,
+   "final": false
+  },
+  {
+   "id": "vav",
+   "name": "Vav",
+   "char": "ו",
+   "number": 6,
+   "value": 6,
+   "final": false
+  },
+  {
+   "id": "zayin",
+   "name": "Zayin",
+   "char": "ז",
+   "number": 7,
+   "value": 7,
+   "final": false
+  },
+  {
+   "id": "chet",
+   "name": "Chet",
+   "char": "ח",
+   "number": 8,
+   "value": 8,
+   "final": false
+  },
+  {
+   "id": "tet",
+   "name": "Tet",
+   "char": "ט",
+   "number": 9,
+   "value": 9,
+   "final": false
+  },
+  {
+   "id": "yod",
+   "name": "Yod",
+   "char": "י",
+   "number": 10,
+   "value": 10,
+   "final": false
+  },
+  {
+   "id": "kaf",
+   "name": "Kaf",
+   "char": "כ",
+   "number": 11,
+   "value": 20,
+   "final": false
+  },
+  {
+   "id": "lamed",
+   "name": "Lamed",
+   "char": "ל",
+   "number": 12,
+   "value": 30,
+   "final": false
+  },
+  {
+   "id": "mem",
+   "name": "Mem",
+   "char": "מ",
+   "number": 13,
+   "value": 40,
+   "final": false
+  },
+  {
+   "id": "nun",
+   "name": "Nun",
+   "char": "נ",
+   "number": 14,
+   "value": 50,
+   "final": false
+  },
+  {
+   "id": "samekh",
+   "name": "Samekh",
+   "char": "ס",
+   "number": 15,
+   "value": 60,
+   "final": false
+  },
+  {
+   "id": "ayin",
+   "name": "Ayin",
+   "char": "ע",
+   "number": 16,
+   "value": 70,
+   "final": false
+  },
+  {
+   "id": "pe",
+   "name": "Pe",
+   "char": "פ",
+   "number": 17,
+   "value": 80,
+   "final": false
+  },
+  {
+   "id": "tsade",
+   "name": "Tsade",
+   "char": "צ",
+   "number": 18,
+   "value": 90,
+   "final": false
+  },
+  {
+   "id": "qof",
+   "name": "Qof",
+   "char": "ק",
+   "number": 19,
+   "value": 100,
+   "final": false
+  },
+  {
+   "id": "resh",
+   "name": "Resh",
+   "char": "ר",
+   "number": 20,
+   "value": 200,
+   "final": false
+  },
+  {
+   "id": "shin",
+   "name": "Shin",
+   "char": "ש",
+   "number": 21,
+   "value": 300,
+   "final": false
+  },
+  {
+   "id": "tav",
+   "name": "Tav",
+   "char": "ת",
+   "number": 22,
+   "value": 400,
+   "final": false
+  },
+  {
+   "id": "mem-sofit",
+   "name": "Final Mem",
+   "char": "ם",
+   "number": 13,
+   "value": 40,
+   "final": true
+  }
+ ],
+ "cards": [
+  {
+   "id": "script-alef",
+   "group": "script",
+   "order": 1,
+   "title": "Alef",
+   "letter": "alef",
+   "symbol": "Wół, Oddech, Początek",
+   "description": "Litera Alef (#1) symbolizuje: Wół, Oddech, Początek. W duchowej tradycji jest kanałem pierwotnej energii i znaczenia.",
+   "essence": "Alef nie ma własnego dźwięku. Jest oddechem, zanim padnie pierwsze słowo.",
+   "reading": {
+    "light": [
+     "Obecność Wół, Oddech, Początek",
+     "Przejście przez aspekt litery: Wół, Oddech, Początek",
+     "Integracja jakości związanej z tą literą"
+    ],
+    "shadow": [
+     "Nadużycie potencjału litery",
+     "Opór wobec jej energii",
+     "Zamknięcie na przekaz"
+    ]
+   },
+   "affirmation": "Noszę Wół, Oddech, Początek w sobie. I pozwalam jej mówić.",
+   "status": "draft"
+  },
+  {
+   "id": "script-bet",
+   "group": "script",
+   "order": 2,
+   "title": "Bet",
+   "letter": "bet",
+   "symbol": "Dom, Przestrzeń, Forma",
+   "description": "Litera Bet (#2) symbolizuje: Dom, Przestrzeń, Forma. W duchowej tradycji jest kanałem pierwotnej energii i znaczenia.",
+   "essence": "Pierwsze słowo Pisma zaczyna się od Bet. Zanim cokolwiek się wydarzy, powstaje dom.",
+   "reading": {
+    "light": [
+     "Obecność Dom, Przestrzeń, Forma",
+     "Przejście przez aspekt litery: Dom, Przestrzeń, Forma",
+     "Integracja jakości związanej z tą literą"
+    ],
+    "shadow": [
+     "Nadużycie potencjału litery",
+     "Opór wobec jej energii",
+     "Zamknięcie na przekaz"
+    ]
+   },
+   "affirmation": "Noszę Dom, Przestrzeń, Forma w sobie. I pozwalam jej mówić.",
+   "status": "draft"
+  },
+  {
+   "id": "script-gimel",
+   "group": "script",
+   "order": 3,
+   "title": "Gimel",
+   "letter": "gimel",
+   "symbol": "Wielbłąd, Ruch, Przenoszenie",
+   "description": "Litera Gimel (#3) symbolizuje: Wielbłąd, Ruch, Przenoszenie. W duchowej tradycji jest kanałem pierwotnej energii i znaczenia.",
+   "essence": "Gimel to wielbłąd, który niesie przez pustynię. Idzie, bo ktoś po drugiej stronie czeka.",
+   "reading": {
+    "light": [
+     "Obecność Wielbłąd, Ruch, Przenoszenie",
+     "Przejście przez aspekt litery: Wielbłąd, Ruch, Przenoszenie",
+     "Integracja jakości związanej z tą literą"
+    ],
+    "shadow": [
+     "Nadużycie potencjału litery",
+     "Opór wobec jej energii",
+     "Zamknięcie na przekaz"
+    ]
+   },
+   "affirmation": "Noszę Wielbłąd, Ruch, Przenoszenie w sobie. I pozwalam jej mówić.",
+   "status": "draft"
+  },
+  {
+   "id": "script-dalet",
+   "group": "script",
+   "order": 4,
+   "title": "Dalet",
+   "letter": "dalet",
+   "symbol": "Drzwi, Przejście",
+   "description": "Litera Dalet (#4) symbolizuje: Drzwi, Przejście. W duchowej tradycji jest kanałem pierwotnej energii i znaczenia.",
+   "essence": "Dalet to drzwi. Te same drzwi chronią, zamykają i otwierają: wszystko zależy od tego, z której strony stoisz.",
+   "reading": {
+    "light": [
+     "Obecność Drzwi, Przejście",
+     "Przejście przez aspekt litery: Drzwi, Przejście",
+     "Integracja jakości związanej z tą literą"
+    ],
+    "shadow": [
+     "Nadużycie potencjału litery",
+     "Opór wobec jej energii",
+     "Zamknięcie na przekaz"
+    ]
+   },
+   "affirmation": "Noszę Drzwi, Przejście w sobie. I pozwalam jej mówić.",
+   "status": "draft"
+  },
+  {
+   "id": "script-he",
+   "group": "script",
+   "order": 5,
+   "title": "He",
+   "letter": "he",
+   "symbol": "Okno, Objawienie, Oddech",
+   "description": "Litera He (#5) symbolizuje: Okno, Objawienie, Oddech. W duchowej tradycji jest kanałem pierwotnej energii i znaczenia.",
+   "essence": "He to okno i oddech. Bóg dodał je do imienia Abrama, a ten stał się Abrahamem.",
+   "reading": {
+    "light": [
+     "Obecność Okno, Objawienie, Oddech",
+     "Przejście przez aspekt litery: Okno, Objawienie, Oddech",
+     "Integracja jakości związanej z tą literą"
+    ],
+    "shadow": [
+     "Nadużycie potencjału litery",
+     "Opór wobec jej energii",
+     "Zamknięcie na przekaz"
+    ]
+   },
+   "affirmation": "Noszę Okno, Objawienie, Oddech w sobie. I pozwalam jej mówić.",
+   "status": "draft"
+  },
+  {
+   "id": "script-vav",
+   "group": "script",
+   "order": 6,
+   "title": "Vav",
+   "letter": "vav",
+   "symbol": "Haczyk, Połączenie",
+   "description": "Litera Vav (#6) symbolizuje: Haczyk, Połączenie. W duchowej tradycji jest kanałem pierwotnej energii i znaczenia.",
+   "essence": "Vav znaczy „i”. To haczyk, który łączy niebo z ziemią i jedną chwilę z następną.",
+   "reading": {
+    "light": [
+     "Obecność Haczyk, Połączenie",
+     "Przejście przez aspekt litery: Haczyk, Połączenie",
+     "Integracja jakości związanej z tą literą"
+    ],
+    "shadow": [
+     "Nadużycie potencjału litery",
+     "Opór wobec jej energii",
+     "Zamknięcie na przekaz"
+    ]
+   },
+   "affirmation": "Noszę Haczyk, Połączenie w sobie. I pozwalam jej mówić.",
+   "status": "draft"
+  },
+  {
+   "id": "script-zayin",
+   "group": "script",
+   "order": 7,
+   "title": "Zayin",
+   "letter": "zayin",
+   "symbol": "Miecz, Odcięcie, Broń",
+   "description": "Litera Zayin (#7) symbolizuje: Miecz, Odcięcie, Broń. W duchowej tradycji jest kanałem pierwotnej energii i znaczenia.",
+   "essence": "Zayin to miecz. Odcina, żeby to, co prawdziwe, mogło się wyłonić.",
+   "reading": {
+    "light": [
+     "Obecność Miecz, Odcięcie, Broń",
+     "Przejście przez aspekt litery: Miecz, Odcięcie, Broń",
+     "Integracja jakości związanej z tą literą"
+    ],
+    "shadow": [
+     "Nadużycie potencjału litery",
+     "Opór wobec jej energii",
+     "Zamknięcie na przekaz"
+    ]
+   },
+   "affirmation": "Noszę Miecz, Odcięcie, Broń w sobie. I pozwalam jej mówić.",
+   "status": "draft"
+  },
+  {
+   "id": "script-chet",
+   "group": "script",
+   "order": 8,
+   "title": "Chet",
+   "letter": "chet",
+   "symbol": "Płot, Życie, Granica",
+   "description": "Litera Chet (#8) symbolizuje: Płot, Życie, Granica. W duchowej tradycji jest kanałem pierwotnej energii i znaczenia.",
+   "essence": "Od Chet zaczyna się chaj, życie. Życie potrzebuje granicy, tak jak ogród potrzebuje płotu.",
+   "reading": {
+    "light": [
+     "Obecność Płot, Życie, Granica",
+     "Przejście przez aspekt litery: Płot, Życie, Granica",
+     "Integracja jakości związanej z tą literą"
+    ],
+    "shadow": [
+     "Nadużycie potencjału litery",
+     "Opór wobec jej energii",
+     "Zamknięcie na przekaz"
+    ]
+   },
+   "affirmation": "Noszę Płot, Życie, Granica w sobie. I pozwalam jej mówić.",
+   "status": "draft"
+  },
+  {
+   "id": "script-tet",
+   "group": "script",
+   "order": 9,
+   "title": "Tet",
+   "letter": "tet",
+   "symbol": "Kosz, Ukryte Dobro",
+   "description": "Litera Tet (#9) symbolizuje: Kosz, Ukryte Dobro. W duchowej tradycji jest kanałem pierwotnej energii i znaczenia.",
+   "essence": "Tet ukrywa dobro jak kosz ukrywa chleb. Od Tet zaczyna się tow: i widział Bóg, że było dobre.",
+   "reading": {
+    "light": [
+     "Obecność Kosz, Ukryte Dobro",
+     "Przejście przez aspekt litery: Kosz, Ukryte Dobro",
+     "Integracja jakości związanej z tą literą"
+    ],
+    "shadow": [
+     "Nadużycie potencjału litery",
+     "Opór wobec jej energii",
+     "Zamknięcie na przekaz"
+    ]
+   },
+   "affirmation": "Noszę Kosz, Ukryte Dobro w sobie. I pozwalam jej mówić.",
+   "status": "draft"
+  },
+  {
+   "id": "script-yod",
+   "group": "script",
+   "order": 10,
+   "title": "Yod",
+   "letter": "yod",
+   "symbol": "Ręka, Punkt Boga",
+   "description": "Litera Yod (#10) symbolizuje: Ręka, Punkt Boga. W duchowej tradycji jest kanałem pierwotnej energii i znaczenia.",
+   "essence": "Yod to najmniejsza litera, zaledwie punkt. Jezus mówi, że nawet ona nie przeminie.",
+   "reading": {
+    "light": [
+     "Obecność Ręka, Punkt Boga",
+     "Przejście przez aspekt litery: Ręka, Punkt Boga",
+     "Integracja jakości związanej z tą literą"
+    ],
+    "shadow": [
+     "Nadużycie potencjału litery",
+     "Opór wobec jej energii",
+     "Zamknięcie na przekaz"
+    ]
+   },
+   "affirmation": "Noszę Ręka, Punkt Boga w sobie. I pozwalam jej mówić.",
+   "status": "draft"
+  },
+  {
+   "id": "script-kaf",
+   "group": "script",
+   "order": 11,
+   "title": "Kaf",
+   "letter": "kaf",
+   "symbol": "Dłoń, Potencjał",
+   "description": "Litera Kaf (#11) symbolizuje: Dłoń, Potencjał. W duchowej tradycji jest kanałem pierwotnej energii i znaczenia.",
+   "essence": "Kaf to otwarta dłoń. Może przyjąć tylko to, czego nie zaciska.",
+   "reading": {
+    "light": [
+     "Obecność Dłoń, Potencjał",
+     "Przejście przez aspekt litery: Dłoń, Potencjał",
+     "Integracja jakości związanej z tą literą"
+    ],
+    "shadow": [
+     "Nadużycie potencjału litery",
+     "Opór wobec jej energii",
+     "Zamknięcie na przekaz"
+    ]
+   },
+   "affirmation": "Noszę Dłoń, Potencjał w sobie. I pozwalam jej mówić.",
+   "status": "draft"
+  },
+  {
+   "id": "script-lamed",
+   "group": "script",
+   "order": 12,
+   "title": "Lamed",
+   "letter": "lamed",
+   "symbol": "Bicz, Nauczanie, Ruch w górę",
+   "description": "Litera Lamed (#12) symbolizuje: Bicz, Nauczanie, Ruch w górę. W duchowej tradycji jest kanałem pierwotnej energii i znaczenia.",
+   "essence": "Lamed sięga najwyżej ze wszystkich liter. Jest ościeniem pasterza: uczy, bo nie pozwala stać w miejscu.",
+   "reading": {
+    "light": [
+     "Obecność Bicz, Nauczanie, Ruch w górę",
+     "Przejście przez aspekt litery: Bicz, Nauczanie, Ruch w górę",
+     "Integracja jakości związanej z tą literą"
+    ],
+    "shadow": [
+     "Nadużycie potencjału litery",
+     "Opór wobec jej energii",
+     "Zamknięcie na przekaz"
+    ]
+   },
+   "affirmation": "Noszę Bicz, Nauczanie, Ruch w górę w sobie. I pozwalam jej mówić.",
+   "status": "draft"
+  },
+  {
+   "id": "script-mem",
+   "group": "script",
+   "order": 13,
+   "title": "Mem",
+   "letter": "mem",
+   "symbol": "Woda, Płynność, Matka",
+   "description": "Litera Mem (#13) symbolizuje: Woda, Płynność, Matka. W duchowej tradycji jest kanałem pierwotnej energii i znaczenia.",
+   "essence": "Mem to woda i ma dwie postacie: otwartą, która płynie, i zamkniętą, która czeka na końcu słowa.",
+   "reading": {
+    "light": [
+     "Obecność Woda, Płynność, Matka",
+     "Przejście przez aspekt litery: Woda, Płynność, Matka",
+     "Integracja jakości związanej z tą literą"
+    ],
+    "shadow": [
+     "Nadużycie potencjału litery",
+     "Opór wobec jej energii",
+     "Zamknięcie na przekaz"
+    ]
+   },
+   "affirmation": "Noszę Woda, Płynność, Matka w sobie. I pozwalam jej mówić.",
+   "status": "draft"
+  },
+  {
+   "id": "script-nun",
+   "group": "script",
+   "order": 14,
+   "title": "Nun",
+   "letter": "nun",
+   "symbol": "Ryba, Potencjał życia",
+   "description": "Litera Nun (#14) symbolizuje: Ryba, Potencjał życia. W duchowej tradycji jest kanałem pierwotnej energii i znaczenia.",
+   "essence": "Nun to ryba, która żyje tam, gdzie człowiek by utonął.",
+   "reading": {
+    "light": [
+     "Obecność Ryba, Potencjał życia",
+     "Przejście przez aspekt litery: Ryba, Potencjał życia",
+     "Integracja jakości związanej z tą literą"
+    ],
+    "shadow": [
+     "Nadużycie potencjału litery",
+     "Opór wobec jej energii",
+     "Zamknięcie na przekaz"
+    ]
+   },
+   "affirmation": "Noszę Ryba, Potencjał życia w sobie. I pozwalam jej mówić.",
+   "status": "draft"
+  },
+  {
+   "id": "script-samekh",
+   "group": "script",
+   "order": 15,
+   "title": "Samekh",
+   "letter": "samekh",
+   "symbol": "Podpora, Okrąg, Cykl",
+   "description": "Litera Samekh (#15) symbolizuje: Podpora, Okrąg, Cykl. W duchowej tradycji jest kanałem pierwotnej energii i znaczenia.",
+   "essence": "Samekh to okrąg bez początku i końca. Podpiera, bo otacza ze wszystkich stron.",
+   "reading": {
+    "light": [
+     "Obecność Podpora, Okrąg, Cykl",
+     "Przejście przez aspekt litery: Podpora, Okrąg, Cykl",
+     "Integracja jakości związanej z tą literą"
+    ],
+    "shadow": [
+     "Nadużycie potencjału litery",
+     "Opór wobec jej energii",
+     "Zamknięcie na przekaz"
+    ]
+   },
+   "affirmation": "Noszę Podpora, Okrąg, Cykl w sobie. I pozwalam jej mówić.",
+   "status": "draft"
+  },
+  {
+   "id": "script-ayin",
+   "group": "script",
+   "order": 16,
+   "title": "Ayin",
+   "letter": "ayin",
+   "symbol": "Oko, Widzenie",
+   "description": "Litera Ayin (#16) symbolizuje: Oko, Widzenie. W duchowej tradycji jest kanałem pierwotnej energii i znaczenia.",
+   "essence": "Ayin to oko i nie ma dźwięku. Patrzy w milczeniu, także w ciemność.",
+   "reading": {
+    "light": [
+     "Obecność Oko, Widzenie",
+     "Przejście przez aspekt litery: Oko, Widzenie",
+     "Integracja jakości związanej z tą literą"
+    ],
+    "shadow": [
+     "Nadużycie potencjału litery",
+     "Opór wobec jej energii",
+     "Zamknięcie na przekaz"
+    ]
+   },
+   "affirmation": "Noszę Oko, Widzenie w sobie. I pozwalam jej mówić.",
+   "status": "draft"
+  },
+  {
+   "id": "script-pe",
+   "group": "script",
+   "order": 17,
+   "title": "Pe",
+   "letter": "pe",
+   "symbol": "Usta, Mowa, Przekaz",
+   "description": "Litera Pe (#17) symbolizuje: Usta, Mowa, Przekaz. W duchowej tradycji jest kanałem pierwotnej energii i znaczenia.",
+   "essence": "Pe to usta. Słowo ma moc tylko wtedy, gdy umie też zamilknąć.",
+   "reading": {
+    "light": [
+     "Obecność Usta, Mowa, Przekaz",
+     "Przejście przez aspekt litery: Usta, Mowa, Przekaz",
+     "Integracja jakości związanej z tą literą"
+    ],
+    "shadow": [
+     "Nadużycie potencjału litery",
+     "Opór wobec jej energii",
+     "Zamknięcie na przekaz"
+    ]
+   },
+   "affirmation": "Noszę Usta, Mowa, Przekaz w sobie. I pozwalam jej mówić.",
+   "status": "draft"
+  },
+  {
+   "id": "script-tsade",
+   "group": "script",
+   "order": 18,
+   "title": "Tsade",
+   "letter": "tsade",
+   "symbol": "Hak, Sprawiedliwość, Równowaga",
+   "description": "Litera Tsade (#18) symbolizuje: Hak, Sprawiedliwość, Równowaga. W duchowej tradycji jest kanałem pierwotnej energii i znaczenia.",
+   "essence": "Tsade to haczyk rybaka i pierwsza litera słowa cadyk, sprawiedliwy. Sprawiedliwy nie boi się głębi, bo z niej wyciąga.",
+   "reading": {
+    "light": [
+     "Obecność Hak, Sprawiedliwość, Równowaga",
+     "Przejście przez aspekt litery: Hak, Sprawiedliwość, Równowaga",
+     "Integracja jakości związanej z tą literą"
+    ],
+    "shadow": [
+     "Nadużycie potencjału litery",
+     "Opór wobec jej energii",
+     "Zamknięcie na przekaz"
+    ]
+   },
+   "affirmation": "Noszę Hak, Sprawiedliwość, Równowaga w sobie. I pozwalam jej mówić.",
+   "status": "draft"
+  },
+  {
+   "id": "script-qof",
+   "group": "script",
+   "order": 19,
+   "title": "Qof",
+   "letter": "qof",
+   "symbol": "Tylna część głowy, Świętość ukryta",
+   "description": "Litera Qof (#19) symbolizuje: Tylna część głowy, Świętość ukryta. W duchowej tradycji jest kanałem pierwotnej energii i znaczenia.",
+   "essence": "Od Qof zaczyna się kadosz, święty. Świętość często stoi za nami, tam, gdzie nie sięga wzrok.",
+   "reading": {
+    "light": [
+     "Obecność Tylna część głowy, Świętość ukryta",
+     "Przejście przez aspekt litery: Tylna część głowy, Świętość ukryta",
+     "Integracja jakości związanej z tą literą"
+    ],
+    "shadow": [
+     "Nadużycie potencjału litery",
+     "Opór wobec jej energii",
+     "Zamknięcie na przekaz"
+    ]
+   },
+   "affirmation": "Noszę Tylna część głowy, Świętość ukryta w sobie. I pozwalam jej mówić.",
+   "status": "draft"
+  },
+  {
+   "id": "script-resh",
+   "group": "script",
+   "order": 20,
+   "title": "Resh",
+   "letter": "resh",
+   "symbol": "Głowa, Początek człowieka",
+   "description": "Litera Resh (#20) symbolizuje: Głowa, Początek człowieka. W duchowej tradycji jest kanałem pierwotnej energii i znaczenia.",
+   "essence": "Resh to głowa, początek człowieka. Myśl, która w końcu milknie, staje się obecnością.",
+   "reading": {
+    "light": [
+     "Obecność Głowa, Początek człowieka",
+     "Przejście przez aspekt litery: Głowa, Początek człowieka",
+     "Integracja jakości związanej z tą literą"
+    ],
+    "shadow": [
+     "Nadużycie potencjału litery",
+     "Opór wobec jej energii",
+     "Zamknięcie na przekaz"
+    ]
+   },
+   "affirmation": "Noszę Głowa, Początek człowieka w sobie. I pozwalam jej mówić.",
+   "status": "draft"
+  },
+  {
+   "id": "script-shin",
+   "group": "script",
+   "order": 21,
+   "title": "Shin",
+   "letter": "shin",
+   "symbol": "Ząb, Ogień, Transformacja",
+   "description": "Litera Shin (#21) symbolizuje: Ząb, Ogień, Transformacja. W duchowej tradycji jest kanałem pierwotnej energii i znaczenia.",
+   "essence": "Shin to ogień. Kiedy dotyka serca, nie zostawia popiołu, tylko łzę.",
+   "reading": {
+    "light": [
+     "Obecność Ząb, Ogień, Transformacja",
+     "Przejście przez aspekt litery: Ząb, Ogień, Transformacja",
+     "Integracja jakości związanej z tą literą"
+    ],
+    "shadow": [
+     "Nadużycie potencjału litery",
+     "Opór wobec jej energii",
+     "Zamknięcie na przekaz"
+    ]
+   },
+   "affirmation": "Noszę Ząb, Ogień, Transformacja w sobie. I pozwalam jej mówić.",
+   "status": "draft"
+  },
+  {
+   "id": "script-tav",
+   "group": "script",
+   "order": 22,
+   "title": "Tav",
+   "letter": "tav",
+   "symbol": "Znak, Pieczęć, Koniec",
+   "description": "Litera Tav (#22) symbolizuje: Znak, Pieczęć, Koniec. W duchowej tradycji jest kanałem pierwotnej energii i znaczenia.",
+   "essence": "Tav to ostatnia litera i znak. U Ezechiela kreślono go na czołach tych, którzy płaczą.",
+   "reading": {
+    "light": [
+     "Obecność Znak, Pieczęć, Koniec",
+     "Przejście przez aspekt litery: Znak, Pieczęć, Koniec",
+     "Integracja jakości związanej z tą literą"
+    ],
+    "shadow": [
+     "Nadużycie potencjału litery",
+     "Opór wobec jej energii",
+     "Zamknięcie na przekaz"
+    ]
+   },
+   "affirmation": "Noszę Znak, Pieczęć, Koniec w sobie. I pozwalam jej mówić.",
+   "status": "draft"
+  },
+  {
+   "id": "roots-seed",
+   "group": "roots",
+   "order": 1,
+   "title": "The Seed",
+   "letter": "alef",
+   "symbol": "Ziarno",
+   "motto": "Początek jest ukryty, ale prawdziwy.",
+   "description": "To potencjał, który jeszcze nie wie, że już istnieje. Ziarno nie zna drzewa, ale niesie jego całość. Karta mówi o wewnętrznej gotowości bez formy – o prawdzie, która jeszcze nie została wypowiedziana.",
+   "reading": {
+    "light": [
+     "Czysta intencja",
+     "Niewidoczne źródło ruchu",
+     "Napięcie przed startem"
+    ],
+    "shadow": [
+     "Brak wiary w sens",
+     "Opór przed początkiem",
+     "Utrata kontaktu z potencjałem"
+    ]
+   },
+   "affirmation": "Noszę przyszłość, nawet jeśli jej jeszcze nie widzę.",
+   "visual": [
+    "Ziarno w ciemnej glebie",
+    "Energia w formie punktu",
+    "Przestrzeń wokół jako nienazwana"
+   ],
+   "gospel": {
+    "text": "Z królestwem Bożym jest tak, jak gdyby ktoś wrzucił ziarno w ziemię. Czy śpi, czy czuwa, ziarno kiełkuje i rośnie, a on sam nie wie jak.",
+    "ref": "Mk 4,26-27",
+    "speaker": "Jezus",
+    "note": "Ziarno rośnie w ukryciu, zanim ktokolwiek to zobaczy. Początek jest ukryty, ale prawdziwy."
+   },
+   "status": "draft"
+  },
+  {
+   "id": "roots-soil",
+   "group": "roots",
+   "order": 2,
+   "title": "The Soil",
+   "letter": "bet",
+   "symbol": "Gleba",
+   "motto": "To, co przyjmuje, nie jest bierne.",
+   "description": "To przestrzeń, która obejmuje i przemienia. Nie działa gwałtownie – ale nie jest pasywna. To gleba, która pamięta każdy upadek, każdą łzę i zamienia je w nowe życie.",
+   "reading": {
+    "light": [
+     "Głęboka wewnętrzna gotowość",
+     "Milcząca mądrość",
+     "Ziemia pod przyszłe działanie"
+    ],
+    "shadow": [
+     "Zatrzymanie, które staje się zgnilizną",
+     "Brak ruchu",
+     "Zgoda na wszystko bez rozeznania"
+    ]
+   },
+   "affirmation": "Nie wszystko musi rosnąć od razu. Jestem miejscem, gdzie zaczyna się prawdziwe.",
+   "visual": [
+    "Przekrój gleby",
+    "Nasienie lub korzeń",
+    "Głębia, brak światła w górze"
+   ],
+   "gospel": {
+    "text": "Ziarno w żyznej ziemi to ci, którzy usłyszawszy słowo, zachowują je w szlachetnym i dobrym sercu i wydają owoc dzięki wytrwałości.",
+    "ref": "Łk 8,15",
+    "speaker": "Jezus",
+    "note": "Gleba nie jest bierna: zachowuje i przemienia, a owoc przychodzi przez wytrwałość."
+   },
+   "status": "draft"
+  },
+  {
+   "id": "roots-anchor",
+   "group": "roots",
+   "order": 3,
+   "title": "The Anchor",
+   "letter": "gimel",
+   "symbol": "Kotwica",
+   "motto": "Nie każde trzymanie jest zatrzymaniem.",
+   "description": "The Anchor to głęboka lojalność wobec fundamentu. To to, co nie pozwala odpłynąć, gdy wszystko inne się rusza. Karta mówi o trwałości, zakotwiczeniu w czymś większym niż emocje. O mądrości zatrzymania się, by nie stracić kierunku.",
+   "reading": {
+    "light": [
+     "Wierność wewnętrznej prawdzie",
+     "Zatrzymanie przed rozpadem",
+     "Stabilność mimo chaosu"
+    ],
+    "shadow": [
+     "Lęk przed ruchem",
+     "Uparte trwanie w martwym punkcie",
+     "Przewaga kontroli nad życiem"
+    ]
+   },
+   "affirmation": "Trwam nie z lęku, ale z rozeznania.",
+   "visual": [
+    "Kotwica wbita w skałę",
+    "Niewzruszone tło, symbol głębi",
+    "Motyw morza lub żywiołów wokół"
+   ],
+   "gospel": {
+    "text": "Trwajcie we Mnie, a Ja w was.",
+    "ref": "J 15,4",
+    "speaker": "Jezus",
+    "note": "Trwanie, które nie jest zatrzymaniem, tylko zakotwiczeniem w Kimś większym niż emocje."
+   },
+   "status": "draft"
+  },
+  {
+   "id": "roots-shell",
+   "group": "roots",
+   "order": 4,
+   "title": "The Shell",
+   "letter": "dalet",
+   "symbol": "Skorupa",
+   "motto": "To, co chroni, może też oddzielać.",
+   "description": "The Shell symbolizuje ochronę — ale też izolację. Jest mądrością zachowania granicy, ale też wyzwaniem do jej przekroczenia. Karta mówi o czasie, w którym potrzebujemy bezpiecznego wnętrza, zanim objawimy się światu.",
+   "reading": {
+    "light": [
+     "Bezpieczne granice",
+     "Introwersja jako siła",
+     "Samowystarczalność i regeneracja"
+    ],
+    "shadow": [
+     "Zamknięcie na relacje",
+     "Lęk przed odsłonięciem",
+     "Pozorna niezależność"
+    ]
+   },
+   "affirmation": "Chronię to, co we mnie najczystsze. Ale nie zapominam otwierać się, gdy przychodzi czas.",
+   "visual": [
+    "Muszla, jajo, zbroja organiczna",
+    "Delikatność ukryta wewnątrz",
+    "Półcień i połysk"
+   ],
+   "gospel": {
+    "text": "Ile razy chciałem zgromadzić twoje dzieci, jak ptak zbiera swoje pisklęta pod skrzydła, a nie chcieliście.",
+    "ref": "Mt 23,37",
+    "speaker": "Jezus",
+    "note": "Obie strony karty w jednym zdaniu: osłona, która chroni, i zamknięcie, które nie pozwala się zgromadzić."
+   },
+   "status": "draft"
+  },
+  {
+   "id": "roots-core",
+   "group": "roots",
+   "order": 5,
+   "title": "The Core",
+   "letter": "he",
+   "symbol": "Rdzeń",
+   "motto": "Nie wszystko, co ukryte, jest słabe.",
+   "description": "The Core to miejsce wewnętrznego skupienia, esencja tożsamości. To punkt, który nie zmienia się, nawet gdy wszystko inne się rozpada. Jest źródłem siły i kierunku, ale trudno do niego dotrzeć bez odwagi.",
+   "reading": {
+    "light": [
+     "Spójność i integralność",
+     "Kontakt z sobą poza rolami",
+     "Wewnętrzne centrum decyzji"
+    ],
+    "shadow": [
+     "Zamknięcie się w swojej prawdzie",
+     "Niezdolność do kompromisu",
+     "Samotność z wyboru"
+    ]
+   },
+   "affirmation": "To, kim jestem, nie potrzebuje uzasadnienia.",
+   "visual": [
+    "Koncentryczne kręgi",
+    "Symboliczne serce lub jądro",
+    "Promieniowanie od środka"
+   ],
+   "gospel": {
+    "text": "Królestwo Boże jest pośród was.",
+    "ref": "Łk 17,21",
+    "speaker": "Jezus",
+    "note": "To, co najważniejsze, jest ukryte w środku, a nie słabe. Greckie entos hymon można czytać także: w was."
+   },
+   "status": "draft"
+  },
+  {
+   "id": "roots-stone",
+   "group": "roots",
+   "order": 6,
+   "title": "The Stone",
+   "letter": "vav",
+   "symbol": "Kamień",
+   "motto": "Ciężar nie musi być przeszkodą.",
+   "description": "The Stone to masa, pamięć i trwanie. Symbolizuje obciążenie, ale i trwałość. Karta mówi o dziedzictwie, historii, o tym, co niesiemy nie zawsze z własnego wyboru — ale co może być naszym gruntem.",
+   "reading": {
+    "light": [
+     "Stabilność",
+     "Pamięć przodków",
+     "Wartość doświadczenia"
+    ],
+    "shadow": [
+     "Ciężar nie do uniesienia",
+     "Skostnienie",
+     "Przeszłość jako więzienie"
+    ]
+   },
+   "affirmation": "Nie wszystko, co ciężkie, jest złe. Niektóre rzeczy mnie chronią.",
+   "visual": [
+    "Monolit, głaz, struktura skalna",
+    "Motyw wagi",
+    "Rzeźba lub wyryty symbol"
+   ],
+   "gospel": {
+    "text": "Kamień, który odrzucili budujący, stał się kamieniem węgielnym.",
+    "ref": "Mt 21,42",
+    "speaker": "Jezus",
+    "note": "Ciężar, który ktoś odrzucił, staje się fundamentem."
+   },
+   "status": "draft"
+  },
+  {
+   "id": "roots-branch",
+   "group": "roots",
+   "order": 7,
+   "title": "The Branch",
+   "letter": "zayin",
+   "symbol": "Gałąź",
+   "motto": "Nie każda droga prowadzi w górę.",
+   "description": "The Branch to rozgałęzienie, decyzja, nowy kierunek. Karta mówi o wyborze, ale i o nieprzewidywalności życia. Gałąź może się złamać – ale może też zakwitnąć. Wszystko zależy od miejsca, z którego wyrasta.",
+   "reading": {
+    "light": [
+     "Nowe możliwości",
+     "Elastyczność",
+     "Ruch w stronę światła"
+    ],
+    "shadow": [
+     "Rozproszenie sił",
+     "Niepewność kierunku",
+     "Zgubienie osi"
+    ]
+   },
+   "affirmation": "Jestem gałęzią, ale pamiętam korzeń.",
+   "visual": [
+    "Drzewo z widocznym odgałęzieniem",
+    "Pąki lub owoce",
+    "Kierunek w ruchu"
+   ],
+   "gospel": {
+    "text": "Ja jestem krzewem winnym, wy latoroślami. Kto trwa we Mnie, a Ja w nim, ten przynosi owoc obfity.",
+    "ref": "J 15,5",
+    "speaker": "Jezus",
+    "note": "Afirmacja karty mówi: jestem gałęzią, ale pamiętam korzeń. To jest ten korzeń."
+   },
+   "status": "draft"
+  },
+  {
+   "id": "roots-tree",
+   "group": "roots",
+   "order": 8,
+   "title": "The Tree",
+   "letter": "chet",
+   "symbol": "Drzewo",
+   "motto": "To, co rośnie, łączy niebo i ziemię.",
+   "description": "The Tree to połączenie. Korzenie w glebie, korona w świetle. Karta mówi o dojrzałości, wzroście i zharmonizowaniu światów. Nie jest już potencjałem – jest spełnieniem biologii i duchowości.",
+   "reading": {
+    "light": [
+     "Wzrost i stabilizacja",
+     "Głęboka mądrość życia",
+     "Obecność i trwanie"
+    ],
+    "shadow": [
+     "Utrata kontaktu z jednym z biegunów",
+     "Nadmiar kontroli",
+     "Sztywność w strukturze"
+    ]
+   },
+   "affirmation": "Rośnę we wszystkich kierunkach, ale jestem jeden.",
+   "visual": [
+    "Pełne drzewo: korzeń i korona",
+    "Motyw żył i gałęzi",
+    "Światło rozchodzące się przez strukturę"
+   ],
+   "gospel": {
+    "text": "Ziarnko gorczycy jest najmniejsze ze wszystkich nasion, a gdy wyrośnie, staje się drzewem, tak że ptaki niebieskie przylatują i gnieżdżą się na jego gałęziach.",
+    "ref": "Mt 13,31-32",
+    "speaker": "Jezus",
+    "note": "Drzewo, które wyrasta z ziemi i przyjmuje ptaki nieba: łączy niebo i ziemię."
+   },
+   "status": "draft"
+  },
+  {
+   "id": "flow-stream",
+   "group": "flow",
+   "order": 1,
+   "title": "The Stream",
+   "letter": "tet",
+   "symbol": "Strumień",
+   "motto": "Ruch nie musi mieć celu, by był święty.",
+   "description": "The Stream symbolizuje pierwszy przepływ emocji, informacji, intuicji. To karta wrażliwości, która porusza się lekko i bez oporu. Przypomina, że nie wszystko trzeba zatrzymać — czasem wystarczy płynąć.",
+   "reading": {
+    "light": [
+     "Spontaniczność",
+     "Przejrzystość uczuć",
+     "Komunikacja bez blokad"
+    ],
+    "shadow": [
+     "Rozlanie emocji",
+     "Brak granic",
+     "Utrata koncentracji"
+    ]
+   },
+   "affirmation": "Nie muszę wiedzieć, dokąd płynę, by być w porządku.",
+   "visual": [
+    "Woda w ruchu",
+    "Linie strumienia lub cieczy",
+    "Elementy przejrzystości"
+   ],
+   "gospel": {
+    "text": "Kto we Mnie wierzy, z jego wnętrza popłyną strumienie wody żywej.",
+    "ref": "J 7,38",
+    "speaker": "Jezus",
+    "note": "Strumień wypływa z wnętrza i nie musi znać celu, by był święty."
+   },
+   "status": "draft"
+  },
+  {
+   "id": "flow-tide",
+   "group": "flow",
+   "order": 2,
+   "title": "The Tide",
+   "letter": "yod",
+   "symbol": "Pływ",
+   "motto": "To, co odchodzi, też było ważne.",
+   "description": "Karta przypływu i odpływu – cykl emocji, które wracają i znikają. Mądrość tej karty polega na uznaniu sezonowości uczuć, relacji, decyzji. Uczy zaufania do rytmu, który nie zawsze jest liniowy.",
+   "reading": {
+    "light": [
+     "Zgoda na zmianę stanu",
+     "Cykliczność jako rytm życia",
+     "Elastyczność emocjonalna"
+    ],
+    "shadow": [
+     "Uwięzienie w powrotach",
+     "Niezdolność do zakończeń",
+     "Uzależnienie od emocjonalnych fal"
+    ]
+   },
+   "affirmation": "Nie każda fala mnie zmywa. Niektóre przynoszą mnie bliżej siebie.",
+   "visual": [
+    "Ruch fali lub księżyca",
+    "Krzywa sinusoidalna, symbol wahań",
+    "Warstwy przypływu i odpływu"
+   ],
+   "gospel": {
+    "text": "Pożyteczne jest dla was moje odejście.",
+    "ref": "J 16,7",
+    "speaker": "Jezus",
+    "note": "To, co odchodzi, też było ważne, a czasem samo odejście jest darem."
+   },
+   "status": "draft"
+  },
+  {
+   "id": "flow-ebb",
+   "group": "flow",
+   "order": 3,
+   "title": "The Ebb",
+   "letter": "kaf",
+   "symbol": "Odpływ",
+   "motto": "Znikanie też jest formą troski.",
+   "description": "The Ebb to cofnięcie — nie jako porażka, lecz jako przygotowanie do nowego. To chwila, w której energia się zbiera, zamiast się rozpraszać. Uczy, że czasem trzeba się wycofać, by móc wrócić z mocą.",
+   "reading": {
+    "light": [
+     "Regeneracja",
+     "Intencjonalne wycofanie",
+     "Czas dla siebie"
+    ],
+    "shadow": [
+     "Ucieczka przed konfrontacją",
+     "Brak zaangażowania",
+     "Emocjonalna niedostępność"
+    ]
+   },
+   "affirmation": "Znikam nie po to, by odejść, ale by odzyskać siebie.",
+   "visual": [
+    "Woda cofa się z plaży",
+    "Osamotniona przestrzeń",
+    "Fale odchodzące"
+   ],
+   "gospel": {
+    "text": "Pójdźcie sami osobno na miejsce pustynne i odpocznijcie nieco.",
+    "ref": "Mk 6,31",
+    "speaker": "Jezus",
+    "note": "Wycofanie, które nie jest ucieczką, tylko troską i zebraniem sił."
+   },
+   "status": "draft"
+  },
+  {
+   "id": "flow-drift",
+   "group": "flow",
+   "order": 4,
+   "title": "The Drift",
+   "letter": "lamed",
+   "symbol": "Dryf",
+   "motto": "Nie każda utrata kontroli jest upadkiem.",
+   "description": "The Drift to moment, kiedy nie masz wpływu — i nie musisz. To karta zaufania do nurtu życia, nawet jeśli nie znasz kierunku. Zaprasza do oddania ciężaru decyzji na rzecz głębszego prowadzenia.",
+   "reading": {
+    "light": [
+     "Poddanie się procesowi",
+     "Lekkość bycia",
+     "Kreatywność bez presji"
+    ],
+    "shadow": [
+     "Brak kierunku",
+     "Bierność",
+     "Rozmycie tożsamości"
+    ]
+   },
+   "affirmation": "Nie prowadzę – ale nie jestem zgubiony.",
+   "visual": [
+    "Postać dryfująca po wodzie",
+    "Ruch bez wysiłku",
+    "Delikatność"
+   ],
+   "gospel": {
+    "text": "Wiatr wieje tam, gdzie chce, i słyszysz jego szum, ale nie wiesz, skąd przychodzi i dokąd idzie. Tak jest z każdym, kto narodził się z Ducha.",
+    "ref": "J 3,8",
+    "speaker": "Jezus",
+    "note": "Utrata kontroli, która nie jest upadkiem, tylko oddaniem się prowadzeniu Ducha."
+   },
+   "status": "draft"
+  },
+  {
+   "id": "flow-surge",
+   "group": "flow",
+   "order": 5,
+   "title": "The Surge",
+   "letter": "mem",
+   "symbol": "Napływ",
+   "motto": "Czasem trzeba się dać porwać.",
+   "description": "The Surge to fala mocy, gniewu, życia. To karta intensywności — nie zawsze kontrolowanej, ale prawdziwej. Pokazuje, że są chwile, gdy trzeba przestać tłumić, a zacząć płynąć z całą siłą.",
+   "reading": {
+    "light": [
+     "Energia i moc",
+     "Moment przełomu",
+     "Prawda emocji"
+    ],
+    "shadow": [
+     "Impulsywność",
+     "Emocjonalny chaos",
+     "Zranienie przez nadmiar"
+    ]
+   },
+   "affirmation": "Nie tłumię. Pozwalam sobie być całością.",
+   "visual": [
+    "Wybuch fali",
+    "Dynamiczna forma",
+    "Światło wśród chaosu"
+   ],
+   "gospel": {
+    "text": "Zabierzcie to stąd, a z domu mojego Ojca nie róbcie targowiska!",
+    "ref": "J 2,16",
+    "speaker": "Jezus",
+    "note": "Jezus też pozwala się porwać świętej sile. Gniew, który oczyszcza."
+   },
+   "status": "draft"
+  },
+  {
+   "id": "flow-whisper",
+   "group": "flow",
+   "order": 6,
+   "title": "The Whisper",
+   "letter": "nun",
+   "symbol": "Szept",
+   "motto": "Najcichsze głosy niosą największą prawdę.",
+   "description": "The Whisper to intuicja, podszept duszy, znak subtelny. To karta wewnętrznego słyszenia, które wymaga ciszy. Nie da się jej wymusić — można tylko się zatrzymać i zauważyć, że już mówi.",
+   "reading": {
+    "light": [
+     "Intuicja",
+     "Delikatna mądrość",
+     "Czułość wobec siebie"
+    ],
+    "shadow": [
+     "Zagubienie w chaosie",
+     "Niezdolność do wyciszenia",
+     "Pomijanie sygnałów"
+    ]
+   },
+   "affirmation": "Słyszę, nawet gdy nic nie mówię.",
+   "visual": [
+    "Pióro, oddech, fala akustyczna",
+    "Cisza wokół",
+    "Motyw powietrza lub głosu"
+   ],
+   "gospel": {
+    "text": "Co mówię wam w ciemności, powiedzcie na świetle, a co słyszycie na ucho, głoście na dachach.",
+    "ref": "Mt 10,27",
+    "speaker": "Jezus",
+    "note": "Najcichszy szept niesie prawdę, która ma wybrzmieć."
+   },
+   "status": "draft"
+  },
+  {
+   "id": "flow-breaker",
+   "group": "flow",
+   "order": 7,
+   "title": "The Breaker",
+   "letter": "samekh",
+   "symbol": "Przełom",
+   "motto": "To, co się łamie, może uwolnić.",
+   "description": "The Breaker to fala, która niszczy stare. To karta destrukcji, która jest potrzebna, by coś nowego mogło powstać. Nie przynosi komfortu — ale przynosi prawdę. Uczy rozróżnienia między złamaniem a wyzwoleniem.",
+   "reading": {
+    "light": [
+     "Odwaga do zerwania",
+     "Wyjście z iluzji",
+     "Siła oczyszczenia"
+    ],
+    "shadow": [
+     "Nadmierna radykalność",
+     "Ranienie innych",
+     "Brak empatii w zmianie"
+    ]
+   },
+   "affirmation": "Zrywam to, co mnie więzi. Robię miejsce.",
+   "visual": [
+    "Fala łamiąca skałę",
+    "Symbol przełomu lub pęknięcia",
+    "Kontrast form"
+   ],
+   "gospel": {
+    "text": "Poznacie prawdę, a prawda was wyzwoli.",
+    "ref": "J 8,32",
+    "speaker": "Jezus",
+    "note": "Przełom nie przynosi komfortu, ale przynosi prawdę. I ona uwalnia."
+   },
+   "status": "draft"
+  },
+  {
+   "id": "void-shadow",
+   "group": "void",
+   "order": 1,
+   "title": "The Shadow",
+   "letter": "ayin",
+   "symbol": "Cień",
+   "motto": "To, co ukryte, nie zawsze jest złe.",
+   "description": "The Shadow to spotkanie z tym, co wyparte. To nie zło — to niedostrzeżona część siebie. Karta zaprasza do uznania cienia jako bramy do integracji. Bez tej konfrontacji światło nie jest pełne.",
+   "reading": {
+    "light": [
+     "Autentyczność",
+     "Wgląd w siebie",
+     "Uzdrowienie przez cień"
+    ],
+    "shadow": [
+     "Projekcja",
+     "Lęk przed sobą",
+     "Ucieczka w fałszywe światło"
+    ]
+   },
+   "affirmation": "Patrzę w cień, bo wiem, że tam jestem cały.",
+   "visual": [
+    "Kontrast światła i mroku",
+    "Zarys postaci w cieniu",
+    "Symbol yin-yang lub odbicia"
+   ],
+   "gospel": {
+    "text": "Wtedy Pan obrócił się i spojrzał na Piotra. (...) Piotr wyszedł na zewnątrz i gorzko zapłakał.",
+    "ref": "Łk 22,61-62",
+    "speaker": "Ewangelista",
+    "note": "Spotkanie z tym, czego się wyparliśmy. Pierwsza łza rozpoznania w Ewangelii."
+   },
+   "status": "draft"
+  },
+  {
+   "id": "void-pause",
+   "group": "void",
+   "order": 2,
+   "title": "The Pause",
+   "letter": "pe",
+   "symbol": "Pauza",
+   "motto": "Zatrzymanie to też ruch — tylko do środka.",
+   "description": "To karta zatrzymania, ciszy, zawieszenia. Nie chodzi o stagnację, lecz o przestrzeń do słuchania. W pauzie rodzi się kierunek. Nie szukaj odpowiedzi — pozwól jej wybrzmieć.",
+   "reading": {
+    "light": [
+     "Refleksja",
+     "Reset",
+     "Głębokie słuchanie"
+    ],
+    "shadow": [
+     "Odrętwienie",
+     "Przeciąganie decyzji",
+     "Ucieczka w bierność"
+    ]
+   },
+   "affirmation": "Zatrzymuję się, by naprawdę być.",
+   "visual": [
+    "Symbol pauzy",
+    "Postać w bezruchu",
+    "Tło: cisza, przestrzeń"
+   ],
+   "gospel": {
+    "text": "Marto, Marto, martwisz się i niepokoisz o wiele rzeczy, a potrzeba tylko jednego. Maria wybrała najlepszą cząstkę, której nie będzie pozbawiona.",
+    "ref": "Łk 10,41-42",
+    "speaker": "Jezus",
+    "note": "Maria siedzi u stóp i słucha. Zatrzymanie, które jest ruchem do środka."
+   },
+   "status": "draft"
+  },
+  {
+   "id": "void-abyss",
+   "group": "void",
+   "order": 3,
+   "title": "The Abyss",
+   "letter": "tsade",
+   "symbol": "Otchłań",
+   "motto": "Nie wszystko, co głębokie, chce cię pochłonąć.",
+   "description": "The Abyss to spojrzenie w bezdenne. To przestrzeń bez odpowiedzi, która jednak cię widzi. Nie chodzi o to, by ją zrozumieć — ale by uznać, że jest. Karta zaprasza do odwagi istnienia bez pewności.",
+   "reading": {
+    "light": [
+     "Duchowa głębia",
+     "Pokora wobec nieznanego",
+     "Kontakt z tym, co większe"
+    ],
+    "shadow": [
+     "Utrata sensu",
+     "Lęk przed nicością",
+     "Odrętwienie istnienia"
+    ]
+   },
+   "affirmation": "Nie wiem. I to też jest święte.",
+   "visual": [
+    "Ciemna głębia",
+    "Symbol otwartej przepaści",
+    "Oczy patrzące z mroku"
+   ],
+   "gospel": {
+    "text": "Wypłyń na głębię i zarzućcie sieci na połów.",
+    "ref": "Łk 5,4",
+    "speaker": "Jezus",
+    "note": "Nie wszystko, co głębokie, chce cię pochłonąć. Na głębi czeka połów."
+   },
+   "status": "draft"
+  },
+  {
+   "id": "void-fog",
+   "group": "void",
+   "order": 4,
+   "title": "The Fog",
+   "letter": "qof",
+   "symbol": "Mgła",
+   "motto": "To, że nie widzisz, nie znaczy, że nie jesteś prowadzony.",
+   "description": "The Fog mówi o stanie pomieszania, przejściu, niejasności. To nie porażka percepcji — to ochrona przed tym, co zbyt jasne zbyt wcześnie. Uczy zaufania, zanim przyjdzie zrozumienie.",
+   "reading": {
+    "light": [
+     "Rozpuszczenie iluzji",
+     "Zgoda na tajemnicę",
+     "Czułość wobec własnej kruchości"
+    ],
+    "shadow": [
+     "Dezorientacja",
+     "Paraliż przez niepewność",
+     "Brak rozeznania"
+    ]
+   },
+   "affirmation": "Nie widzę, ale jestem widziany.",
+   "visual": [
+    "Przestrzeń spowita mgłą",
+    "Postać zanurzona w niejasności",
+    "Warstwy niewidzialnego"
+   ],
+   "gospel": {
+    "text": "Tego, co Ja czynię, ty teraz nie rozumiesz, ale zrozumiesz później.",
+    "ref": "J 13,7",
+    "speaker": "Jezus",
+    "note": "Nie widzisz, ale jesteś prowadzony. Zrozumienie przyjdzie później."
+   },
+   "status": "draft"
+  },
+  {
+   "id": "void-silence",
+   "group": "void",
+   "order": 5,
+   "title": "The Silence",
+   "letter": "resh",
+   "symbol": "Cisza",
+   "motto": "To nie brak dźwięku — to pełnia obecności.",
+   "description": "The Silence nie jest pustką. To odpowiedź bez słów. Karta przypomina, że nie wszystko musi zostać nazwane, by było prawdziwe. Uczy obecności bez konieczności wypowiedzi.",
+   "reading": {
+    "light": [
+     "Głęboka obecność",
+     "Pokój ducha",
+     "Czystość słuchania"
+    ],
+    "shadow": [
+     "Ucieczka w milczenie",
+     "Niewyrażony ból",
+     "Izolacja emocjonalna"
+    ]
+   },
+   "affirmation": "Nie mówię. Ale jestem.",
+   "visual": [
+    "Symbol dźwięku zatrzymanego",
+    "Postać w ciszy",
+    "Biel i czerń"
+   ],
+   "gospel": {
+    "text": "Modląc się, nie bądźcie gadatliwi (...). Wie bowiem Ojciec wasz, czego wam potrzeba, zanim Go poprosicie.",
+    "ref": "Mt 6,7-8",
+    "speaker": "Jezus",
+    "note": "Cisza nie jest brakiem. To obecność, która nie potrzebuje słów."
+   },
+   "status": "draft"
+  },
+  {
+   "id": "void-stillness",
+   "group": "void",
+   "order": 6,
+   "title": "The Stillness",
+   "letter": "shin",
+   "symbol": "Bezruch",
+   "motto": "Ruch nie zawsze znaczy życie.",
+   "description": "The Stillness to zawieszenie. Ale nie martwe — twórcze. Karta mówi o potencjale, który dojrzewa w spokoju. Uczy, że nie każdy bezruch jest stagnacją. Czasem to cisza przed eksplozją.",
+   "reading": {
+    "light": [
+     "Uziemienie",
+     "Cierpliwość",
+     "Głęboka regeneracja"
+    ],
+    "shadow": [
+     "Marazm",
+     "Zatrzymanie ducha",
+     "Lęk przed ruchem"
+    ]
+   },
+   "affirmation": "Nie poruszam się — ale jestem gotów.",
+   "visual": [
+    "Powierzchnia gładkiej wody",
+    "Symbol zamrożenia",
+    "Osamotniony krajobraz"
+   ],
+   "gospel": {
+    "text": "Pozostańcie w mieście, aż zostaniecie przyobleczeni mocą z wysoka.",
+    "ref": "Łk 24,49",
+    "speaker": "Jezus",
+    "note": "Bezruch przed Pięćdziesiątnicą: cisza przed ogniem. Litera karty, Shin, to właśnie ogień."
+   },
+   "status": "draft"
+  },
+  {
+   "id": "void-veil",
+   "group": "void",
+   "order": 7,
+   "title": "The Veil",
+   "letter": "tav",
+   "symbol": "Zasłona",
+   "motto": "Za iluzją też jest sens.",
+   "description": "The Veil to granica percepcji. To, co zakryte — ale nie zapomniane. Karta mówi o tajemnicy, która jest po coś. Uczy szacunku wobec tego, co jeszcze nie może zostać ujawnione.",
+   "reading": {
+    "light": [
+     "Ochrona tego, co święte",
+     "Mistyczna percepcja",
+     "Gotowość na objawienie"
+    ],
+    "shadow": [
+     "Ucieczka przed prawdą",
+     "Trzymanie się złudzeń",
+     "Opór przed odkryciem"
+    ]
+   },
+   "affirmation": "Nie wszystko musi być widoczne, by działać.",
+   "visual": [
+    "Zasłona, mgła, przejście",
+    "Symbol tajemnicy",
+    "Warstwa między światami"
+   ],
+   "gospel": {
+    "text": "Jeszcze wiele mam wam do powiedzenia, ale teraz nie możecie tego unieść.",
+    "ref": "J 16,12",
+    "speaker": "Jezus",
+    "note": "Zasłona jest po coś: chroni przed tym, czego jeszcze nie da się unieść."
+   },
+   "status": "draft"
+  },
+  {
+   "id": "light-glow",
+   "group": "light",
+   "order": 1,
+   "title": "The Glow",
+   "letter": "alef",
+   "symbol": "Poświata",
+   "motto": "Nie zawsze trzeba świecić, by oświetlać.",
+   "description": "The Glow to pierwsze pojawienie się światła po ciemności. Nie olśniewa – ale pozwala zobaczyć. To karta nadziei, delikatności i dyskretnego prowadzenia. Uczy, że światło może być ciche, ale prawdziwe.",
+   "reading": {
+    "light": [
+     "Subtelna siła",
+     "Ciepło wewnętrzne",
+     "Powrót jasności"
+    ],
+    "shadow": [
+     "Zbyt mała wiara w siebie",
+     "Bierność w objawianiu daru",
+     "Strach przed pełnym blaskiem"
+    ]
+   },
+   "affirmation": "Nie muszę być słońcem, by rozjaśnić noc.",
+   "visual": [
+    "Delikatna poświata wokół postaci",
+    "Ciemne tło z lekkim światłem",
+    "Motyw zorzy, promieni"
+   ],
+   "gospel": {
+    "text": "Światło w ciemności świeci, a ciemność go nie ogarnęła.",
+    "ref": "J 1,5",
+    "speaker": "Ewangelista",
+    "note": "Pierwsze światło po ciemności, z prologu Jana, który zaczyna się od Początku, jak Alef."
+   },
+   "status": "draft"
+  },
+  {
+   "id": "light-halo",
+   "group": "light",
+   "order": 2,
+   "title": "The Halo",
+   "letter": "bet",
+   "symbol": "Aureola",
+   "motto": "Świętość nie potrzebuje dowodu.",
+   "description": "The Halo to karta obecności duchowej – nie przez działanie, ale przez samo bycie. To symbol rozpoznania czegoś większego w sobie lub drugim. Nie chodzi o zasługi – chodzi o to, że jesteś nosicielem światła.",
+   "reading": {
+    "light": [
+     "Duchowa obecność",
+     "Pokora i siła",
+     "Blask z wnętrza"
+    ],
+    "shadow": [
+     "Iluzja wyjątkowości",
+     "Ucieczka w duchowość bez życia",
+     "Samouwielbienie"
+    ]
+   },
+   "affirmation": "To nie ja błyszczę. To światło przeze mnie.",
+   "visual": [
+    "Aureola nad głową",
+    "Symbole świętości w prostocie",
+    "Połączenie nieba i ziemi w geometrii"
+   ],
+   "gospel": {
+    "text": "Widzisz tę kobietę? (...) Odpuszczone są jej liczne grzechy, ponieważ bardzo umiłowała.",
+    "ref": "Łk 7,44.47",
+    "speaker": "Jezus",
+    "note": "Jezus widzi świętość tam, gdzie inni widzą grzech. Ta kobieta obmyła Mu stopy łzami."
+   },
+   "status": "draft"
+  },
+  {
+   "id": "light-lantern",
+   "group": "light",
+   "order": 3,
+   "title": "The Lantern",
+   "letter": "gimel",
+   "symbol": "Latarnia",
+   "motto": "Nie niesiesz światła. Ty nim jesteś.",
+   "description": "The Lantern to karta przewodnictwa. To światło niesione przez drogę — nie tylko dla siebie, ale i dla innych. Uczy, że obecność może być kierunkiem. Nie musisz znać trasy, by być światłem.",
+   "reading": {
+    "light": [
+     "Prowadzenie",
+     "Klarowność intencji",
+     "Światło w trudnym czasie"
+    ],
+    "shadow": [
+     "Zależność od bycia potrzebnym",
+     "Wypalenie duchowe",
+     "Strach przed własnym cieniem"
+    ]
+   },
+   "affirmation": "Nie świecę. Ja jestem światłem.",
+   "visual": [
+    "Latarnia w ręku postaci",
+    "Ciepłe światło na drodze",
+    "Symbol płomienia w środku"
+   ],
+   "gospel": {
+    "text": "Wy jesteście światłem świata.",
+    "ref": "Mt 5,14",
+    "speaker": "Jezus",
+    "note": "Hasło karty niemal słowo w słowo: nie niesiesz światła, ty nim jesteś."
+   },
+   "status": "draft"
+  },
+  {
+   "id": "light-sun",
+   "group": "light",
+   "order": 4,
+   "title": "The Sun",
+   "letter": "dalet",
+   "symbol": "Słońce",
+   "motto": "Życie wraca tam, gdzie jesteś naprawdę sobą.",
+   "description": "The Sun to karta pełni. Światło, które oświetla wszystko bez wyjątku. To życie, radość, prawda, energia. Uczy odwagi bycia w pełni — bez maski, bez ukrywania. Światło, które nie wybiera. Świeci.",
+   "reading": {
+    "light": [
+     "Radość",
+     "Prawda",
+     "Energia życiowa"
+    ],
+    "shadow": [
+     "Arogancja",
+     "Brak cienia, który chroni",
+     "Wypalanie innych intensywnością"
+    ]
+   },
+   "affirmation": "Nie chowam się. Jestem cały — i świecę.",
+   "visual": [
+    "Symbol słońca",
+    "Promienie rozchodzące się w przestrzeni",
+    "Jasne, ciepłe barwy"
+   ],
+   "gospel": {
+    "text": "On sprawia, że słońce Jego wschodzi nad złymi i nad dobrymi.",
+    "ref": "Mt 5,45",
+    "speaker": "Jezus",
+    "note": "Światło, które nie wybiera. Świeci."
+   },
+   "status": "draft"
+  },
+  {
+   "id": "light-star",
+   "group": "light",
+   "order": 5,
+   "title": "The Star",
+   "letter": "he",
+   "symbol": "Gwiazda",
+   "motto": "Nie musisz być duży, by być widoczny.",
+   "description": "The Star to karta nadziei i kierunku. Mała, ale widoczna z daleka. Uczy, że nawet najmniejszy błysk może prowadzić. To światło w samotności, znak, że jesteś na właściwej drodze.",
+   "reading": {
+    "light": [
+     "Nadzieja",
+     "Intuicja",
+     "Skromna moc przewodnictwa"
+    ],
+    "shadow": [
+     "Iluzja zbawiciela",
+     "Zgubienie w ideałach",
+     "Brak uziemienia"
+    ]
+   },
+   "affirmation": "Świecę nie po to, by błyszczeć — ale by prowadzić.",
+   "visual": [
+    "Gwiazda na niebie",
+    "Delikatne światło na tle ciemności",
+    "Symbol kompasu lub północy"
+   ],
+   "gospel": {
+    "text": "Gdy ujrzeli gwiazdę, bardzo się uradowali.",
+    "ref": "Mt 2,10",
+    "speaker": "Ewangelista",
+    "note": "Mała gwiazda prowadzi Mędrców przez całą drogę."
+   },
+   "status": "draft"
+  },
+  {
+   "id": "light-prism",
+   "group": "light",
+   "order": 6,
+   "title": "The Prism",
+   "letter": "vav",
+   "symbol": "Pryzmat",
+   "motto": "Światło jest jedno — ale wyraża się wielością.",
+   "description": "The Prism to karta rozszczepienia. Nie chodzi o chaos — ale o objawienie różnorodności. Pokazuje, że światło nie musi być jednolite, by być prawdziwe. Uczy akceptacji różnorodnych aspektów siebie.",
+   "reading": {
+    "light": [
+     "Integracja",
+     "Akceptacja złożoności",
+     "Kreatywność"
+    ],
+    "shadow": [
+     "Rozproszenie",
+     "Brak wewnętrznego spoiwa",
+     "Zgubienie się w możliwościach"
+    ]
+   },
+   "affirmation": "Nie jestem jednym kolorem. Jestem spektrum.",
+   "visual": [
+    "Pryzmat i światło rozszczepione na kolory",
+    "Symbol trójkąta, rozszczepienie",
+    "Refleksy światła"
+   ],
+   "gospel": {
+    "text": "Aby wszyscy stanowili jedno, jak Ty, Ojcze, we Mnie, a Ja w Tobie.",
+    "ref": "J 17,21",
+    "speaker": "Jezus",
+    "note": "Jedno światło, które wyraża się wielością."
+   },
+   "status": "draft"
+  },
+  {
+   "id": "light-beam",
+   "group": "light",
+   "order": 7,
+   "title": "The Beam",
+   "letter": "zayin",
+   "symbol": "Promień",
+   "motto": "Nie musisz iść szeroko — wystarczy jasno.",
+   "description": "The Beam to kierunkowość. To światło, które nie świeci wszędzie, ale tam, gdzie trzeba. Uczy koncentracji, skupienia, jasności celu. Światło, które tnie mrok — nie przez ilość, ale przez intensywność.",
+   "reading": {
+    "light": [
+     "Skupienie",
+     "Precyzja duchowa",
+     "Prowadzenie jak laser"
+    ],
+    "shadow": [
+     "Brak elastyczności",
+     "Oślepienie własną misją",
+     "Nadmiar kontroli"
+    ]
+   },
+   "affirmation": "Nie rozpraszam się. Świecę tam, gdzie jestem posłany.",
+   "visual": [
+    "Promień światła",
+    "Kontrast ciemności i światła",
+    "Symbol strumienia lub wektora"
+   ],
+   "gospel": {
+    "text": "Jak Ojciec Mnie posłał, tak i Ja was posyłam.",
+    "ref": "J 20,21",
+    "speaker": "Jezus",
+    "note": "Afirmacja karty: świecę tam, gdzie jestem posłany."
+   },
+   "status": "draft"
+  },
+  {
+   "id": "archetypes-initiate",
+   "group": "archetypes",
+   "order": 1,
+   "title": "The Initiate",
+   "letter": "alef",
+   "sefira": "keter",
+   "symbol": "Pierwszy oddech",
+   "motto": "Powiedz tylko słowo.",
+   "description": "To pierwszy moment przebudzenia — jeszcze nie droga, ale już nie sen. „The Initiate” nie wie, dokąd pójdzie, ale coś w nim już się obudziło. Słowo zostało wypowiedziane w jego wnętrzu. Ta karta niesie łagodność, ale i ryzyko: można usłyszeć, lecz nie pójść. Można pozostać w zachwycie początku i nigdy nie wejść w drogę.",
+   "reading": {
+    "light": [
+     "Duchowe przebudzenie",
+     "Otworzenie serca na tajemnicę",
+     "Odwaga zapytania: „Kim jestem?”"
+    ],
+    "shadow": [
+     "Ucieczka w fascynację duchową bez zakorzenienia",
+     "Brak decyzji",
+     "Potrzeba duchowej aprobaty zamiast przemiany"
+    ]
+   },
+   "affirmation": "Wystarczy, że słyszę. I to już mnie przemienia.",
+   "visual": [
+    "Postać stojąca na progu ciemności i światła",
+    "Delikatne promienie światła bijące z wnętrza serca",
+    "Symbol Alef unoszący się w przestrzeni jak pierwsze tchnienie",
+    "Kolory: złamana biel, róż, głęboka czerń"
+   ],
+   "gospel": {
+    "text": "Panie, nie jestem godzien, abyś wszedł pod mój dach, ale powiedz tylko słowo, a mój sługa będzie uzdrowiony.",
+    "ref": "Mt 8,8",
+    "speaker": "Setnik",
+    "note": "Źródło hasła karty. Słowa setnika, które Kościół powtarza przed Komunią."
+   },
+   "status": "draft"
+  },
+  {
+   "id": "archetypes-path",
+   "group": "archetypes",
+   "order": 2,
+   "title": "The Path",
+   "letter": "bet",
+   "sefira": "netzach",
+   "symbol": "Brama",
+   "motto": "Idź. Już jesteś gotowy.",
+   "description": "„The Path” to miejsce decyzji. Nie chodzi już o to, co czujesz, ale o to, co zrobisz. Każda ścieżka coś daje i coś odbiera. Ta karta jest jak rozstaj: jedno wyjście prowadzi do życia, drugie do zamknięcia w znanym. Bóg nie wymusza wyboru — tylko zaprasza.",
+   "reading": {
+    "light": [
+     "Klarowność wyboru",
+     "Wewnętrzne TAK wobec nieznanego",
+     "Dojrzałość duchowa"
+    ],
+    "shadow": [
+     "Lęk przed błędem",
+     "Sabotowanie własnego postępu",
+     "Zwlekanie, które udaje pokorę"
+    ]
+   },
+   "affirmation": "Nie muszę widzieć końca drogi, by zrobić pierwszy krok.",
+   "visual": [
+    "Rozwidlenie ścieżki wśród mgły",
+    "Symbol Bet jako brama między dwoma światami",
+    "Postać na krawędzi decyzji, otoczona światłem z jednej strony, cieniem z drugiej",
+    "Kolory: szarość, złoto, głęboka zieleń"
+   ],
+   "gospel": {
+    "text": "Wchodźcie przez ciasną bramę. (...) Ciasna jest brama i wąska droga, która prowadzi do życia.",
+    "ref": "Mt 7,13-14",
+    "speaker": "Jezus",
+    "note": "Symbolem karty jest brama, a jedno z wyjść prowadzi do życia."
+   },
+   "status": "draft"
+  },
+  {
+   "id": "archetypes-crossing",
+   "group": "archetypes",
+   "order": 3,
+   "title": "The Crossing",
+   "letter": "gimel",
+   "sefira": "daat",
+   "symbol": "Most z ognia i cienia",
+   "motto": "Jeśli umrzesz — będziesz żyć.",
+   "description": "To karta progu. Przejścia. Ofiary. „The Crossing” nie pyta, czy jesteś gotowy — ona cię wzywa. Trzeba zostawić za sobą to, co znane. Może coś umrze. Może coś się nie wróci. Ale jeśli się zatrzymasz — zaczniesz się cofać. Tylko ci, którzy przechodzą przez własny cień, widzą prawdziwe światło.",
+   "reading": {
+    "light": [
+     "Odwaga przekroczenia lęku",
+     "Duchowe przejście, inicjacja",
+     "Całkowite oddanie się procesowi"
+    ],
+    "shadow": [
+     "Opór wobec zmiany",
+     "Trzymanie się fałszywej tożsamości",
+     "Ból utraty, który blokuje nowe życie"
+    ]
+   },
+   "affirmation": "Zgadzam się przejść — nawet jeśli nie wiem, kim będę po drugiej stronie.",
+   "visual": [
+    "Wąski most nad przepaścią, zbudowany ze światła i cienia",
+    "Symbol Gimel jako klucz unoszący się w przestrzeni",
+    "Postać stawiająca krok bez oparcia",
+    "Kolory: czerń, purpura, złoto"
+   ],
+   "gospel": {
+    "text": "Ja jestem zmartwychwstaniem i życiem. Kto we Mnie wierzy, choćby i umarł, żyć będzie.",
+    "ref": "J 11,25",
+    "speaker": "Jezus",
+    "note": "Hasło karty, jeśli umrzesz, będziesz żyć, wyrasta z tego zdania."
+   },
+   "status": "draft"
+  },
+  {
+   "id": "archetypes-sanctuary",
+   "group": "archetypes",
+   "order": 4,
+   "title": "The Sanctuary",
+   "letter": "dalet",
+   "sefira": "binah",
+   "symbol": "Komnata ciszy",
+   "motto": "Wejdź. Nikt cię nie szuka.",
+   "description": "„The Sanctuary” to przestrzeń ukrycia, która nie jest ucieczką, lecz wybraniem samotności. Nie znajdziesz tu odpowiedzi — znajdziesz pustkę. Ale to pustka błogosławiona, święta. Karta zaprasza, by przestać grać rolę i stanąć w absolutnej prawdzie bez lustra. Binah to matczyna głębia — pozwala ci umrzeć, nie oceniając.",
+   "reading": {
+    "light": [
+     "Przestrzeń uzdrowienia przez wycofanie",
+     "Kontakt z wewnętrzną mądrością",
+     "Uwolnienie od potrzeby widoczności"
+    ],
+    "shadow": [
+     "Izolacja z lęku, nie z miłości",
+     "Duchowa samotność zamiast samotności duchowej",
+     "Rezygnacja z relacji jako uniku"
+    ]
+   },
+   "affirmation": "Mogę być niewidoczny — i całkowicie prawdziwy.",
+   "visual": [
+    "Zasłonięta komnata z jednym punktem światła",
+    "Symbol Dalet na progu — drzwi, przez które nie każdy chce przejść",
+    "Brak postaci lub postać w cieniu — zanurzona w ciszy",
+    "Kolory: granat, fiolet, gołębia szarość"
+   ],
+   "gospel": {
+    "text": "Ty, gdy chcesz się modlić, wejdź do swej izdebki, zamknij drzwi i módl się do Ojca twego, który jest w ukryciu.",
+    "ref": "Mt 6,6",
+    "speaker": "Jezus",
+    "note": "Komnata ciszy. Wejdź. Nikt cię nie szuka."
+   },
+   "status": "draft"
+  },
+  {
+   "id": "archetypes-echo",
+   "group": "archetypes",
+   "order": 5,
+   "title": "The Echo",
+   "letter": "he",
+   "sefira": "hod",
+   "symbol": "Powtórzony głos",
+   "motto": "Co naprawdę słyszysz?",
+   "description": "Echo nie jest głosem — jest jego cieniem. „The Echo” przypomina, że wiele naszych decyzji to reakcje, nie wybory. Ta karta pyta: czy to, co robisz, jest naprawdę twoje? Hod to miejsce odbicia, komunikacji, ale i iluzji języka. Kiedy powtarzasz — czy pamiętasz, co było pierwotne?",
+   "reading": {
+    "light": [
+     "Głębokie słuchanie",
+     "Rozróżnianie głosu serca od zewnętrznych narracji",
+     "Pokora wobec Słowa"
+    ],
+    "shadow": [
+     "Powtarzanie duchowych fraz bez doświadczenia",
+     "Życie cudzym głosem",
+     "Duchowe echa zamiast obecności"
+    ]
+   },
+   "affirmation": "Nie chcę więcej odbić — tylko prawdy.",
+   "visual": [
+    "Głos rozchodzący się w przestrzeni, zanikający",
+    "Symbol He jako otwarte okno — kanał dla tchnienia",
+    "Lustra lub fale dźwięku",
+    "Kolory: srebro, lód, fioletowa biel"
+   ],
+   "gospel": {
+    "text": "Uważajcie na to, czego słuchacie.",
+    "ref": "Mk 4,24",
+    "speaker": "Jezus",
+    "note": "Hasło karty pyta: co naprawdę słyszysz?"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "archetypes-pulse",
+   "group": "archetypes",
+   "order": 6,
+   "title": "The Pulse",
+   "letter": "vav",
+   "sefira": "yesod",
+   "symbol": "Pulsująca linia",
+   "motto": "Czujesz to?",
+   "description": "„The Pulse” jest ruchem ukrytym pod powierzchnią. Nie musisz nic mówić — wystarczy, że jesteś. Yesod to fundament, miejsce kontaktu z życiem przed słowem. Puls tej karty przypomina bicie serca Boga — obecne, ciche, stałe. Czy umiesz zaufać czemuś, czego nie możesz uchwycić?",
+   "reading": {
+    "light": [
+     "Zestrojenie z wewnętrznym rytmem",
+     "Praca z energią ciała i duszy",
+     "Wrażliwość duchowa bez potrzeby „rozumienia”"
+    ],
+    "shadow": [
+     "Zablokowany przepływ – stagnacja",
+     "Ignorowanie sygnałów ciała i emocji",
+     "Duchowa bezruchowość pod przykrywką spokoju"
+    ]
+   },
+   "affirmation": "Nie muszę rozumieć. Wystarczy, że czuję.",
+   "visual": [
+    "Linia pulsująca w ciemności — przypominająca EKG lub drganie światła",
+    "Symbol Vav jako złącze między niebem a ziemią",
+    "Tło bez formy, tylko energia i rytm",
+    "Kolory: ciemna czerwień, stal, głęboki błękit"
+   ],
+   "gospel": {
+    "text": "Ktoś Mnie dotknął, bo poczułem, że moc wyszła ode Mnie.",
+    "ref": "Łk 8,46",
+    "speaker": "Jezus",
+    "note": "Ruch ukryty pod powierzchnią, którego nikt nie widział, a Jezus poczuł. Czujesz to?"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "archetypes-flame",
+   "group": "archetypes",
+   "order": 7,
+   "title": "The Flame",
+   "letter": "zayin",
+   "sefira": "gevurah",
+   "symbol": "Ostrze światła",
+   "motto": "Nie jestem bezpieczny. Jestem prawdziwy.",
+   "description": "„The Flame” to ogień, który nie daje ciepła — ale wypala to, co fałszywe. Gevurah to siła ograniczenia, osądu, świętego cięcia. Ta karta objawia intensywność duchowej prawdy, która nie głaszcze, lecz rani dla uzdrowienia. Ogień ten nie niszczy duszy — niszczy jej kłamstwa.",
+   "reading": {
+    "light": [
+     "Przebudzenie przez konfrontację",
+     "Odwaga zobaczenia siebie bez znieczulenia",
+     "Święta dyscyplina i oczyszczenie"
+    ],
+    "shadow": [
+     "Duchowy perfekcjonizm",
+     "Używanie prawdy jako broni",
+     "Autodestrukcja w imię „wierności”"
+    ]
+   },
+   "affirmation": "Nie boję się płomienia. On zna moje imię.",
+   "visual": [
+    "Ogień w kształcie miecza",
+    "Symbol Zayin jako ząb lub klinga przecinająca ciemność",
+    "Postać stojąca pośród płomieni, ale nie spalona",
+    "Kolory: purpura, czerwień, czysta biel"
+   ],
+   "gospel": {
+    "text": "Przyszedłem rzucić ogień na ziemię i jakże pragnę, by już zapłonął.",
+    "ref": "Łk 12,49",
+    "speaker": "Jezus",
+    "note": "Ogień, który nie głaszcze, tylko wypala to, co fałszywe."
+   },
+   "status": "draft"
+  },
+  {
+   "id": "archetypes-watcher",
+   "group": "archetypes",
+   "order": 8,
+   "title": "The Watcher",
+   "letter": "chet",
+   "sefira": "tiferet",
+   "symbol": "Oko pośrodku",
+   "motto": "Patrzę i nie odwracam wzroku.",
+   "description": "„The Watcher” to ten, kto widzi — nie dla osądu, lecz dla zrozumienia. Tiferet jest centrum drzewa, sercem równowagi. Ta karta wzywa do spojrzenia prawdzie w oczy, nie uciekając. Patrzenie to akt miłości — nawet jeśli boli. Nawet jeśli wszystko się zmienia.",
+   "reading": {
+    "light": [
+     "Wgląd bez lęku",
+     "Duchowa obecność wobec cienia",
+     "Zdolność do zobaczenia „całości”"
+    ],
+    "shadow": [
+     "Bierność pod pozorem uważności",
+     "Emocjonalna separacja",
+     "Duchowe obserwatorstwo bez zaangażowania"
+    ]
+   },
+   "affirmation": "Patrzę z serca. I to wystarcza.",
+   "visual": [
+    "Oko zawieszone pośród symetrii światła i cienia",
+    "Symbol Chet jako brama w kształcie horyzontu",
+    "Krzyżujące się linie – znak równowagi",
+    "Kolory: złoto, biel, indygo"
+   ],
+   "gospel": {
+    "text": "Wtedy Jezus spojrzał na niego z miłością.",
+    "ref": "Mk 10,21",
+    "speaker": "Ewangelista",
+    "note": "Patrzenie jako akt miłości, także wtedy, gdy prawda boli. Chwilę później młodzieniec odchodzi smutny."
+   },
+   "status": "draft"
+  },
+  {
+   "id": "archetypes-wave",
+   "group": "archetypes",
+   "order": 9,
+   "title": "The Wave",
+   "letter": "tet",
+   "sefira": "chesed",
+   "symbol": "Fala światła",
+   "motto": "Nie muszę się bronić.",
+   "description": "„The Wave” to fala łaski — nieprzewidywalna, ale zawsze niosąca. Chesed to miłość, która się nie cofa, nawet gdy jest odrzucona. Ta karta przypomina: jesteś niesiony. Nie musisz wszystkiego kontrolować. Otwórz ręce. Fala cię nie pochłonie — jeśli się jej poddasz.",
+   "reading": {
+    "light": [
+     "Przyjęcie bezwarunkowej miłości",
+     "Uzdrowienie przez poddanie",
+     "Uwolnienie od potrzeby kontroli"
+    ],
+    "shadow": [
+     "Naiwność wobec zranień",
+     "Pragnienie zbawienia przez innych",
+     "Pasywność udająca zaufanie"
+    ]
+   },
+   "affirmation": "Nie zatrzymuję łaski. Pozwalam jej płynąć.",
+   "visual": [
+    "Ogromna fala świetlna spadająca z góry",
+    "Symbol Tet jako ziarno otwartego serca",
+    "Postać z uniesionymi ramionami na tle oceanu światła",
+    "Kolory: turkus, srebro, biel, błękit"
+   ],
+   "gospel": {
+    "text": "Odwagi! Ja jestem, nie bójcie się!",
+    "ref": "Mt 14,27",
+    "speaker": "Jezus",
+    "note": "Jezus idzie po falach. Fala cię nie pochłonie."
+   },
+   "status": "draft"
+  },
+  {
+   "id": "archetypes-weaver",
+   "group": "archetypes",
+   "order": 10,
+   "title": "The Weaver",
+   "letter": "yod",
+   "sefira": "chokhmah",
+   "symbol": "Nić światła",
+   "motto": "To wszystko jest ze sobą połączone.",
+   "description": "„The Weaver” to ten, który tka znaczenie. Nie kontroluje nici, ale widzi wzór. Chokhmah to mądrość jako błysk – intuicja, z której wyrasta struktura. Ta karta pojawia się, gdy zaczynasz widzieć sens tam, gdzie wcześniej była tylko trauma lub chaos. Nie wszystko da się zrozumieć, ale wszystko może być utkane w świętość.",
+   "reading": {
+    "light": [
+     "Duchowa integracja doświadczeń",
+     "Twórcze postrzeganie bólu jako materiału do wzrostu",
+     "Wejście w rytm życia większy niż kontrola"
+    ],
+    "shadow": [
+     "Nadinterpretacja rzeczywistości",
+     "Zaplątanie w mentalne konstrukty",
+     "Duchowy perfekcjonizm ukryty pod „sensotwórstwem”"
+    ]
+   },
+   "affirmation": "Nie muszę wszystkiego wiedzieć. Wystarczy, że tkam.",
+   "visual": [
+    "Delikatne nici łączące różne światy lub fragmenty ciała",
+    "Symbol Yod jako punkt światła – ziarno tworzenia",
+    "Tło: kosmiczna sieć, pulsująca siatka sensu",
+    "Kolory: srebro, indygo, ametyst"
+   ],
+   "gospel": {
+    "text": "Czyż nie sprzedaje się dwóch wróbli za asa? A żaden z nich nie spadnie na ziemię bez woli waszego Ojca. U was zaś nawet włosy na głowie wszystkie są policzone.",
+    "ref": "Mt 10,29-30",
+    "speaker": "Jezus",
+    "note": "Wszystko jest ze sobą połączone, nawet to, co najmniejsze."
+   },
+   "status": "draft"
+  },
+  {
+   "id": "archetypes-witness",
+   "group": "archetypes",
+   "order": 11,
+   "title": "The Witness",
+   "letter": "kaf",
+   "sefira": "tiferet",
+   "symbol": "Nieruchome serce",
+   "motto": "Widzę. Nie muszę działać.",
+   "description": "„The Witness” to wewnętrzny obserwator — ten, który nie ratuje, nie osądza, nie poprawia. Po prostu jest. Tiferet to miejsce czystego spojrzenia serca. Karta ta pojawia się, gdy trzeba powstrzymać się od reakcji, by ujrzeć prawdę. Świadek nie jest bierny — on jest absolutnie obecny.",
+   "reading": {
+    "light": [
+     "Medytacyjna obecność",
+     "Wgląd poza emocją i myślą",
+     "Umiejętność trwania przy czyimś bólu bez przejęcia"
+    ],
+    "shadow": [
+     "Duchowa separacja",
+     "Emocjonalna obojętność jako pozór równowagi",
+     "Wycofanie z życia pod pozorem „uważności”"
+    ]
+   },
+   "affirmation": "Jestem przy tobie. I to wystarcza.",
+   "visual": [
+    "Postać siedząca w bezruchu pośród chaosu",
+    "Symbol Kaf jako otwarta dłoń przy sercu",
+    "Kontrast między ruchem otoczenia a spokojem wnętrza",
+    "Kolory: biel, błękit, piaskowy beż"
+   ],
+   "gospel": {
+    "text": "Smutna jest moja dusza aż do śmierci. Zostańcie tu i czuwajcie ze Mną.",
+    "ref": "Mt 26,38",
+    "speaker": "Jezus",
+    "note": "Jezus nie prosi w Ogrójcu o działanie, tylko o obecność. Jestem przy tobie."
+   },
+   "status": "draft"
+  },
+  {
+   "id": "archetypes-mirror",
+   "group": "archetypes",
+   "order": 12,
+   "title": "The Mirror",
+   "letter": "lamed",
+   "sefira": "yesod",
+   "symbol": "Zwierciadło duszy",
+   "motto": "To, co widzisz, to także ty.",
+   "description": "„The Mirror” nie pokazuje ci świata — pokazuje ciebie w świecie. To karta głębokiego rozpoznania i trudnej łaski: wszystko, co cię porusza, mówi coś o tobie. Yesod to kanał, przez który światło przechodzi — zniekształcone lub oczyszczone. Czy to, co widzisz, jest odbiciem, czy iluzją?",
+   "reading": {
+    "light": [
+     "Głębokie rozpoznanie siebie w relacjach",
+     "Przejęcie odpowiedzialności za projekcje",
+     "Świadomość własnego wpływu"
+    ],
+    "shadow": [
+     "Obwinianie świata za wewnętrzny cień",
+     "Ucieczka od samoświadomości",
+     "Zatrzymanie się na powierzchni lustrzanej gry"
+    ]
+   },
+   "affirmation": "Odsłaniam się, patrząc na ciebie.",
+   "visual": [
+    "Lustro w wodzie lub przestrzeni, pokazujące nieoczywiste odbicie",
+    "Symbol Lamed jako pastorał — przewodnik serca",
+    "Kontrast między wnętrzem a zewnętrzem, iluzją a prawdą",
+    "Kolory: srebro, błękit, czerń, światło księżyca"
+   ],
+   "gospel": {
+    "text": "Czemu widzisz drzazgę w oku swego brata, a belki we własnym oku nie dostrzegasz?",
+    "ref": "Mt 7,3",
+    "speaker": "Jezus",
+    "note": "To, co widzisz w drugim, mówi coś o tobie."
+   },
+   "status": "draft"
+  },
+  {
+   "id": "archetypes-return",
+   "group": "archetypes",
+   "order": 13,
+   "title": "The Return",
+   "letter": "mem",
+   "sefira": "tiferet",
+   "symbol": "Brama do wewnątrz",
+   "motto": "Wracasz nie po to, by być taki sam.",
+   "description": "„The Return” to moment powrotu — nie do miejsca, lecz do serca. Tiferet jako centrum drzewa życia przywołuje do równowagi po czasie rozproszenia. To nie jest cofnięcie się — to głębszy poziom kręgu. Kiedy wracasz naprawdę, coś w tobie jest już inne. Karta ta pojawia się, gdy trzeba odzyskać utraconą część siebie — ale nie na starych warunkach.",
+   "reading": {
+    "light": [
+     "Duchowy powrót do tego, co istotne",
+     "Uzdrowienie relacji lub tożsamości",
+     "Integracja przeszłości z teraźniejszością"
+    ],
+    "shadow": [
+     "Iluzja powrotu do „jak było”",
+     "Próba reanimacji martwych struktur",
+     "Sentimentalizm zamiast transformacji"
+    ]
+   },
+   "affirmation": "Wracam — ale nie jestem już tym samym człowiekiem.",
+   "visual": [
+    "Brama prowadząca do światła, ale za plecami ciemność",
+    "Symbol Mem jako fala i zamknięcie w jednym",
+    "Postać wracająca, lecz z nowym światłem w oczach",
+    "Kolory: złoto, czerń, granat"
+   ],
+   "gospel": {
+    "text": "Wtedy wszedł w siebie i powiedział: (...) Wstanę i pójdę do mojego ojca.",
+    "ref": "Łk 15,17-18",
+    "speaker": "Jezus",
+    "note": "Syn marnotrawny najpierw wraca do siebie, a dopiero potem do domu. Brama do wewnątrz."
+   },
+   "status": "draft"
+  },
+  {
+   "id": "archetypes-vessel",
+   "group": "archetypes",
+   "order": 14,
+   "title": "The Vessel",
+   "letter": "mem-sofit",
+   "sefira": "yesod",
+   "symbol": "Otwarte naczynie",
+   "motto": "Nie jestem pełny — ale gotowy.",
+   "description": "„The Vessel” nie wybiera, co przyjmie. Jest pusty, ale gotowy. Yesod jako pojemność na światło mówi: twoją rolą nie jest stworzenie sensu, lecz przyjęcie go. Karta ta wzywa do otwartości — bez warunków. I do zaufania, że puste może być święte.",
+   "reading": {
+    "light": [
+     "Zgoda na przyjęcie bez kontroli",
+     "Pojemność duchowa",
+     "Przestrzeń gotowości"
+    ],
+    "shadow": [
+     "Lęk przed wypełnieniem",
+     "Pustka jako chroniczny brak",
+     "Duchowa pasywność"
+    ]
+   },
+   "affirmation": "Nie wiem, co nadejdzie. Ale jestem gotowy.",
+   "visual": [
+    "Otwarte naczynie z nieznanym światłem",
+    "Symbol Final Mem jako zamknięta woda w środku",
+    "Przestrzeń wokół — pustka oczekująca łaski",
+    "Kolory: alabastrowy, przezroczystość, jasny błękit"
+   ],
+   "gospel": {
+    "text": "Napełnijcie stągwie wodą! I napełnili je aż po brzegi.",
+    "ref": "J 2,7",
+    "speaker": "Jezus",
+    "note": "Puste naczynia, gotowe na to, co w nich się przemieni."
+   },
+   "status": "draft"
+  },
+  {
+   "id": "archetypes-bridge",
+   "group": "archetypes",
+   "order": 15,
+   "title": "The Bridge",
+   "letter": "nun",
+   "sefira": "yesod",
+   "symbol": "Przestrzeń między",
+   "motto": "Nie należę już do tamtego miejsca. Ale jeszcze nie jestem tutaj.",
+   "description": "„The Bridge” to stan przejściowy. Jesteś pomiędzy — nie w starym, nie w nowym. Yesod, jako fundament, testuje cię: czy zaufasz krokom w pustce? Karta ta nie oferuje stabilności — oferuje ruch. Tylko ci, którzy odważą się przejść, poznają, czym naprawdę jest nowe życie.",
+   "reading": {
+    "light": [
+     "Gotowość do zmiany bez gwarancji",
+     "Umiejętność trwania w niepewności",
+     "Duchowa adaptacja"
+    ],
+    "shadow": [
+     "Uwięzienie w „pomiędzy”",
+     "Zwątpienie w sens drogi",
+     "Duchowe zawieszenie bez zakorzenienia"
+    ]
+   },
+   "affirmation": "Choć nie wiem, dokąd idę, nie cofnę się.",
+   "visual": [
+    "Most nad wodą lub pustką, znikający w oddali",
+    "Symbol Nun jako kiełkujące nasiono — nadzieja w bezruchu",
+    "Postać unosząca się między dwoma światami",
+    "Kolory: mgła, grafit, błękit, srebro"
+   ],
+   "gospel": {
+    "text": "Już nie jestem na świecie, ale oni są na świecie, a Ja idę do Ciebie.",
+    "ref": "J 17,11",
+    "speaker": "Jezus",
+    "note": "Jezus sam mówi z miejsca pomiędzy: już nie tam, jeszcze nie tutaj."
+   },
+   "status": "draft"
+  },
+  {
+   "id": "archetypes-messenger",
+   "group": "archetypes",
+   "order": 16,
+   "title": "The Messenger",
+   "letter": "samekh",
+   "sefira": "hod",
+   "symbol": "Płomień w dłoni",
+   "motto": "To nie ty jesteś przesłaniem. Ale to przez ciebie przechodzi.",
+   "description": "„The Messenger” niesie słowo, ale go nie tworzy. Jest kanałem. Hod odpowiada za komunikację — nie w sensie technicznym, ale mistycznym. Ta karta pojawia się, gdy masz coś do przekazania, choć nie zawsze to rozumiesz. Twoja rola nie polega na tworzeniu — ale na otwartości.",
+   "reading": {
+    "light": [
+     "Przebudzenie duchowego głosu",
+     "Kanałowanie inspiracji lub wiedzy",
+     "Odwaga, by mówić to, co trudne"
+    ],
+    "shadow": [
+     "Ego utożsamione z przekazem",
+     "Lęk przed wypowiedzeniem prawdy",
+     "Duchowa inflacja"
+    ]
+   },
+   "affirmation": "Nie jestem źródłem. Ale jestem potrzebny.",
+   "visual": [
+    "Dłoń trzymająca światło, które nie parzy",
+    "Symbol Samekh jako okrąg bezpieczeństwa – opoka słowa",
+    "Delikatna linia łącząca niebo i ziemię przez gardło postaci",
+    "Kolory: miedź, czerwień, głęboka biel"
+   ],
+   "gospel": {
+    "text": "Moja nauka nie jest moja, ale Tego, który Mnie posłał.",
+    "ref": "J 7,16",
+    "speaker": "Jezus",
+    "note": "To nie ty jesteś przesłaniem, ale to przez ciebie przechodzi."
+   },
+   "status": "draft"
+  },
+  {
+   "id": "archetypes-guardian",
+   "group": "archetypes",
+   "order": 17,
+   "title": "The Guardian",
+   "letter": "ayin",
+   "sefira": "gevurah",
+   "symbol": "Tarcza światła",
+   "motto": "Nie zawsze widzisz, że jesteś chroniony. Ale jesteś.",
+   "description": "„The Guardian” nie zawsze wygląda jak anioł — czasem to zakaz, utrata, zatrzymanie. Gevurah to moc granicy, ochrony przez „nie”. Ta karta przypomina, że nie każda zamknięta droga jest porażką. Czasem największą miłością jest odmowa. Chronieni jesteśmy nawet wtedy, gdy tego nie czujemy.",
+   "reading": {
+    "light": [
+     "Duchowa ochrona przez ograniczenie",
+     "Niewidzialna opieka w trudnych sytuacjach",
+     "Odrzucenie jako błogosławieństwo"
+    ],
+    "shadow": [
+     "Bunt wobec duchowych granic",
+     "Iluzja bycia porzuconym",
+     "Lęk przed autorytetem wewnętrznym"
+    ]
+   },
+   "affirmation": "Zamknięcie drzwi może być najczystszą formą opieki.",
+   "visual": [
+    "Tarcza z czystego światła, niematerialna",
+    "Symbol Ayin jako oko widzące w ciemności",
+    "Postać w cieniu, za którą stoi olbrzymia forma światła",
+    "Kolory: czerń, złoto, ciemny szafir"
+   ],
+   "gospel": {
+    "text": "Szymonie, Szymonie, oto szatan domagał się, żeby was przesiać jak pszenicę. Ale Ja prosiłem za tobą, żeby nie ustała twoja wiara.",
+    "ref": "Łk 22,31-32",
+    "speaker": "Jezus",
+    "note": "Piotr nie wiedział, że jest chroniony. Ale był."
+   },
+   "status": "draft"
+  },
+  {
+   "id": "archetypes-lightkeeper",
+   "group": "archetypes",
+   "order": 18,
+   "title": "The Lightkeeper",
+   "letter": "pe",
+   "sefira": "chesed",
+   "symbol": "Latarnia serca",
+   "motto": "Świeć nawet wtedy, gdy nikt nie patrzy.",
+   "description": "„The Lightkeeper” to ten, kto przechowuje światło — nie dla siebie, ale dla innych. Chesed to miłosierdzie, ofiarność, obecność. Ta karta przypomina o cichej służbie: kiedy światło nie przynosi chwały, ale wciąż jest potrzebne. Czasem jesteś latarnią, nie znając rozbitków, którzy cię odnaleźli.",
+   "reading": {
+    "light": [
+     "Cicha obecność pełna miłości",
+     "Wierność bez uznania",
+     "Wewnętrzne światło, które nie zależy od zewnętrznych efektów"
+    ],
+    "shadow": [
+     "Wypalanie się w dawaniu bez granic",
+     "Czekanie na wdzięczność",
+     "Duchowe zmęczenie światłem"
+    ]
+   },
+   "affirmation": "Światło nie potrzebuje widza, by być prawdziwe.",
+   "visual": [
+    "Latarnia bijąca światłem z wnętrza piersi postaci",
+    "Symbol Pe jako otwarte usta emanujące światłem",
+    "Mgła lub noc, w której widać jedynie punkt światła",
+    "Kolory: bursztyn, mosiądz, nocna czerń"
+   ],
+   "gospel": {
+    "text": "Niech nie wie twoja lewa ręka, co czyni prawa, aby twoja jałmużna pozostała w ukryciu. A twój Ojciec, który widzi w ukryciu, odda tobie.",
+    "ref": "Mt 6,3-4",
+    "speaker": "Jezus",
+    "note": "Światło nie potrzebuje widza, by być prawdziwe."
+   },
+   "status": "draft"
+  },
+  {
+   "id": "archetypes-spiral",
+   "group": "archetypes",
+   "order": 19,
+   "title": "The Spiral",
+   "letter": "tsade",
+   "sefira": "netzach",
+   "symbol": "Wir światła",
+   "motto": "To nie powrót. To głębiej.",
+   "description": "„The Spiral” nie jest linią — ani cyklem. To ruch ku głębi. Netzach jako trwałość wzywa cię do cierpliwości wobec pozornych powtórek. Czasem wracasz do tego samego miejsca — ale już jako ktoś inny. Karta ta pojawia się, gdy uczysz się ufać rytmowi duchowego rozwoju, nawet jeśli wygląda jak stagnacja.",
+   "reading": {
+    "light": [
+     "Wierność procesowi przemiany",
+     "Uznanie, że wzrost nie jest liniowy",
+     "Przemiana przez pozorne powtórki"
+    ],
+    "shadow": [
+     "Lęk przed „kolejną rundą”",
+     "Zwątpienie w sens procesu",
+     "Duchowe zniechęcenie"
+    ]
+   },
+   "affirmation": "Nawet jeśli wracam — jestem głębiej.",
+   "visual": [
+    "Spiralna droga wijąca się przez krajobraz",
+    "Symbol Tsade jako rybak – zbierający owoce powtórzenia",
+    "Kontrast między początkiem a środkiem spirali – światło staje się coraz czystsze",
+    "Kolory: złoto, brąz, szmaragd, błękit głębi"
+   ],
+   "gospel": {
+    "text": "Po raz trzeci powiedział do niego: Szymonie, synu Jana, czy kochasz Mnie?",
+    "ref": "J 21,17",
+    "speaker": "Jezus",
+    "note": "Trzy pytania nad jeziorem odpowiadają trzem zaparciom. Ten sam punkt, ale głębiej."
+   },
+   "status": "draft"
+  },
+  {
+   "id": "archetypes-seed",
+   "group": "archetypes",
+   "order": 20,
+   "title": "The Seed",
+   "letter": "qof",
+   "sefira": "malkhut",
+   "symbol": "Ziarno w ciemności",
+   "motto": "Zanim wyrośniesz, musisz zniknąć.",
+   "description": "„The Seed” to początek, który wygląda jak koniec. Malkhut jako ziemia przyjmuje ziarno — ale nie obiecuje natychmiastowego wzrostu. Ta karta uczy pokory wobec procesów niewidocznych. Jeśli coś w twoim życiu umiera, być może dopiero się zaczyna. Ale nie od razu.",
+   "reading": {
+    "light": [
+     "Zasiew duchowego potencjału",
+     "Cierpliwość wobec procesów transformacji",
+     "Praca w ukryciu"
+    ],
+    "shadow": [
+     "Rozczarowanie brakiem efektów",
+     "Rezygnacja z pielęgnowania tego, co niewidzialne",
+     "Zniechęcenie wobec fazy ciemności"
+    ]
+   },
+   "affirmation": "Znikam — by naprawdę zaistnieć.",
+   "visual": [
+    "Ziarno w ziemi, otoczone cieniem i światłem",
+    "Symbol Qof jako zgięty korzeń lub księżyc pod ziemią",
+    "Pęknięta gleba z delikatnym śladem życia",
+    "Kolory: brąz, czerń, ciemna zieleń, złote światło"
+   ],
+   "gospel": {
+    "text": "Jeżeli ziarno pszenicy, które wpadło w ziemię, nie obumrze, zostanie samo. Jeżeli zaś obumrze, przynosi plon obfity.",
+    "ref": "J 12,24",
+    "speaker": "Jezus",
+    "note": "Zanim wyrośniesz, musisz zniknąć."
+   },
+   "status": "draft"
+  },
+  {
+   "id": "archetypes-silence",
+   "group": "archetypes",
+   "order": 21,
+   "title": "The Silence",
+   "letter": "resh",
+   "sefira": "keter",
+   "symbol": "Niewidzialny dźwięk",
+   "motto": "Tu Bóg już nie mówi. Tu jest.",
+   "description": "„The Silence” to nie brak słów — to obecność tak pełna, że nie potrzebuje głosu. Keter, jako najwyższa sefira, otwiera przestrzeń totalnej pustki. Tu nie otrzymujesz wskazówek. Tu jesteś tylko z Tym, który JEST. Ta karta mówi: nie pytaj więcej. Pozwól być.",
+   "reading": {
+    "light": [
+     "Głęboka kontemplacja",
+     "Duchowy spoczynek poza rozumieniem",
+     "Mistyczna obecność"
+    ],
+    "shadow": [
+     "Duchowa dezorientacja",
+     "Lęk przed brakiem odpowiedzi",
+     "Ucieczka od dialogu"
+    ]
+   },
+   "affirmation": "Nie potrzebuję słów. Jestem w Obecności.",
+   "visual": [
+    "Pusta przestrzeń z jedynym punktem światła",
+    "Symbol Resh jako okrąg otwierający się do wewnątrz",
+    "Postać w pozycji kontemplacji, twarzą w stronę niewidzialnego",
+    "Kolory: czerń, biel, subtelne złoto"
+   ],
+   "gospel": {
+    "text": "Zanim Abraham stał się, Ja jestem.",
+    "ref": "J 8,58",
+    "speaker": "Jezus",
+    "note": "Tu Bóg już nie mówi. Tu jest. Imię Boga z krzewu gorejącego w ustach Jezusa."
+   },
+   "status": "draft"
+  },
+  {
+   "id": "archetypes-teardrop",
+   "group": "archetypes",
+   "order": 22,
+   "title": "The Teardrop",
+   "letter": "shin",
+   "sefira": "binah",
+   "symbol": "Kropla ognia",
+   "motto": "Ta łza zna twoje imię.",
+   "description": "„The Teardrop” to łza, która nie spływa z bólu — lecz z prawdy. Binah to głębia rozumienia, która boli, ale uzdrawia. Ta karta mówi: twoje łzy są święte. Płaczesz nie dlatego, że przegrałeś, ale dlatego, że rozpoznałeś. Łza oczyszcza to, co było zbyt ciężkie, by nazwać.",
+   "reading": {
+    "light": [
+     "Uwolnienie emocjonalne",
+     "Głębokie duchowe uzdrowienie",
+     "Transformacja przez uznanie cierpienia"
+    ],
+    "shadow": [
+     "Rozpacz bez kontemplacji",
+     "Utopienie się w emocji",
+     "Opór wobec przeżycia bólu"
+    ]
+   },
+   "affirmation": "Płaczę — i to mnie przywraca do życia.",
+   "visual": [
+    "Jedna kropla światła spadająca w ciemność",
+    "Symbol Shin jako płomień ukryty w wodzie",
+    "Twarz częściowo rozpuszczona w łzie",
+    "Kolory: błękit, srebro, głęboka purpura"
+   ],
+   "gospel": {
+    "text": "Jezus powiedział do niej: Mario! A ona, odwróciwszy się, rzekła do Niego po hebrajsku: Rabbuni!",
+    "ref": "J 20,16",
+    "speaker": "Jezus",
+    "note": "Maria Magdalena płacze przy grobie i rozpoznaje Go, gdy słyszy swoje imię. Ta łza zna twoje imię."
+   },
+   "status": "draft"
+  },
+  {
+   "id": "archetypes-teardrop-bearer",
+   "group": "archetypes",
+   "order": 23,
+   "title": "The Teardrop Bearer",
+   "letter": "tav",
+   "sefira": "malkhut",
+   "symbol": "Znak na czole",
+   "motto": "Niosę łzę. I to wystarczy.",
+   "description": "„The Teardrop Bearer” to nie rola — to tożsamość. Tav, ostatnia litera, to znak spełnienia, zakończenia, wcielenia. Ta karta mówi: nie musisz być więcej. To, że nosisz łzę — że ją znasz — to znaczy, że należysz. To jest znak, którego nie musisz pokazywać. Ale on cię zna.",
+   "reading": {
+    "light": [
+     "Duchowa tożsamość jako nosiciel światła",
+     "Wierność swojej historii",
+     "Zgoda na bycie naczyniem"
+    ],
+    "shadow": [
+     "Poczucie izolacji z powodu „inności”",
+     "Noszenie cierpienia bez uziemienia",
+     "Poczucie misji bez łaski"
+    ]
+   },
+   "affirmation": "Nie muszę robić nic więcej. Jestem.",
+   "visual": [
+    "Postać z delikatnym znakiem na czole (symbol Tav)",
+    "Tło: światło i cień spotykające się w punkcie",
+    "Aura niosąca ukojenie i obecność",
+    "Kolory: biały, złoty, błękit popielaty"
+   ],
+   "gospel": {
+    "text": "Jezus zapłakał.",
+    "ref": "J 11,35",
+    "speaker": "Ewangelista",
+    "note": "Najkrótszy werset Ewangelii. Bóg wcielony, Tav, sam nosi łzę."
+   },
+   "status": "draft"
+  }
+ ]
+}

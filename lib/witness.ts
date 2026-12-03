@@ -1,0 +1,212 @@
+// Conversation with the Teardrop Witness agent (Claude Managed Agents).
+//
+// The agent's definition (system prompt, custom tools, model) is kept in the repository and synced
+// by app/agent.py. This file only runs sessions: it creates them within the cost limits, relays one
+// turn at a time and answers the agent's custom tools from the deck.
+
+import Anthropic from "@anthropic-ai/sdk";
+import { config } from "./config";
+import {
+  cardForUi,
+  drawCard,
+  getCard,
+  renderCard,
+  renderSearch,
+  searchDeck,
+  tearForUi,
+  type UiCard,
+  type UiTear,
+} from "./deck";
+
+/** What the browser receives, one JSON object per Server-Sent Event. */
+export type UiEvent =
+  | { type: "delta"; id: string; text: string } // text still being written (preview, may be partial)
+  | { type: "message"; id: string; text: string } // final text of that message, replaces the preview
+  | { type: "card"; card: UiCard }
+  | { type: "pause" }
+  | ({ type: "tear" } & UiTear)
+  | { type: "error"; message: string; ended?: boolean }
+  | { type: "done" };
+
+export class LimitError extends Error {}
+
+/** The fields this file reads from stream and history events. The SDK's own union has 40+ members;
+ *  one loose shape keeps the relay readable. */
+type RawEvent = {
+  type: string;
+  id: string;
+  name?: string;
+  input?: Record<string, unknown>;
+  content?: { type: string; text?: string }[];
+  event_id?: string;
+  delta?: { content?: { text?: string } };
+  evaluated_permission?: string;
+  error?: { message?: string };
+  stop_reason?: { type?: string };
+};
+
+let client: Anthropic | undefined;
+const anthropic = () => (client ??= new Anthropic({ apiKey: config.apiKey() }));
+
+/** Counts items across pages, stopping as soon as the cap is reached. */
+async function countUpTo(items: AsyncIterable<unknown>, cap: number): Promise<number> {
+  let n = 0;
+  for await (const item of items) {
+    void item;
+    if (++n >= cap) break;
+  }
+  return n;
+}
+
+const countRecentSessions = (since: Date, cap: number) =>
+  countUpTo(
+    anthropic().beta.sessions.list({
+      agent_id: config.agentId(),
+      "created_at[gte]": since.toISOString(),
+      include_archived: true,
+      limit: 100,
+    }),
+    cap,
+  );
+
+/** Starts a conversation, unless the hourly or daily cap of new conversations is reached.
+ *  Counting asks the API itself, so the caps hold across every server instance without a database. */
+export async function createSession(): Promise<string> {
+  const now = Date.now();
+  const perHour = config.sessionsPerHour();
+  const perDay = config.sessionsPerDay();
+  if ((await countRecentSessions(new Date(now - 3600_000), perHour)) >= perHour ||
+      (await countRecentSessions(new Date(now - 86_400_000), perDay)) >= perDay) {
+    throw new LimitError("Świadek ma teraz zbyt wiele rozmów. Spróbuj ponownie za jakiś czas.");
+  }
+  const session = await anthropic().beta.sessions.create({
+    agent: config.agentId(),
+    environment_id: config.environmentId(),
+    title: "Teardrop",
+    budget: { type: "limit", max_list_cost: { amount: String(config.sessionBudgetCents()), currency: "USD" } },
+  });
+  return session.id;
+}
+
+const countUserMessages = (sessionId: string, cap: number) =>
+  countUpTo(anthropic().beta.sessions.events.list(sessionId, { types: ["user.message"], limit: 100 }), cap);
+
+/** The card this conversation is working with: the last one drawn or opened (letter key cards
+ *  excluded). Read from the session's own history, so it survives restarts and serverless instances. */
+async function currentCard(sessionId: string) {
+  const page = await anthropic().beta.sessions.events.list(sessionId, {
+    types: ["agent.custom_tool_use", "user.custom_tool_result"],
+    order: "desc",
+    limit: 100,
+  });
+  for (const ev of page.data as unknown as RawEvent[]) {
+    if (ev.type !== "user.custom_tool_result") continue;
+    const text = (ev.content ?? []).map((b) => b.text ?? "").join("");
+    const id = text.match(/^KARTA: .*\(id: ([\w-]+)\)/m)?.[1];
+    const card = id ? getCard(id) : undefined;
+    if (card && card.group !== "script") return card;
+  }
+  return undefined;
+}
+
+/** Answers one custom tool call: text for the agent, events for the browser. */
+async function runTool(sessionId: string, name: string, input: Record<string, unknown> = {}): Promise<[string, UiEvent[]]> {
+  switch (name) {
+    case "draw_card": {
+      const card = drawCard();
+      return [renderCard(card), [{ type: "card", card: cardForUi(card) }]];
+    }
+    case "open_card": {
+      const card = getCard(String(input.id ?? ""));
+      if (!card) return [`Nie ma karty o id '${String(input.id)}'. Sprawdź spis kart albo użyj search_deck.`, []];
+      return [renderCard(card), [{ type: "card", card: cardForUi(card) }]];
+    }
+    case "search_deck": {
+      const query = String(input.query ?? "");
+      return [renderSearch(query, searchDeck(query), "open_card z jej id"), []];
+    }
+    case "pause":
+      return ["Interfejs przygasł na chwilę. Teraz napisz jedno krótkie zdanie, bez pytania.", [{ type: "pause" }]];
+    case "save_tear": {
+      const sentence = String(input.sentence ?? "").trim();
+      const card = await currentCard(sessionId);
+      if (!card) {
+        return [
+          "W tej rozmowie nie ma bieżącej karty, więc nie ma czego pokazać. Nie cytuj Ewangelii z pamięci.",
+          [{ type: "tear", ...tearForUi(sentence) }],
+        ];
+      }
+      return [
+        `Aplikacja zapisała zdanie i pokazała człowiekowi fragment Ewangelii i afirmację z karty ${card.title}. ` +
+          "Nie powtarzaj ich. Możesz dodać najwyżej jedno zdanie od siebie.",
+        [{ type: "tear", ...tearForUi(sentence, card) }],
+      ];
+    }
+    default:
+      return [`Nieznane narzędzie: ${name}`, []];
+  }
+}
+
+/** Sends one message and yields the agent's turn. Checks the per-conversation limits first. */
+export async function* runTurn(sessionId: string, text: string): AsyncGenerator<UiEvent> {
+  const maxTurns = config.maxTurns();
+  if ((await countUserMessages(sessionId, maxTurns)) >= maxTurns) {
+    yield { type: "error", ended: true, message: "Ta rozmowa doszła do swojego końca. Możesz zacząć nową." };
+    return;
+  }
+
+  const api = anthropic().beta.sessions.events;
+  const handled = new Set<string>();
+  // Stream first, then send: events emitted before the stream opens would arrive in one batch.
+  const stream = await api.stream(sessionId, { event_deltas: ["agent.message"] });
+  await api.send(sessionId, { events: [{ type: "user.message", content: [{ type: "text", text }] }] });
+
+  for await (const raw of stream) {
+    const ev = raw as unknown as RawEvent;
+    switch (ev.type) {
+      case "event_delta": {
+        const piece = ev.delta?.content?.text;
+        if (piece && ev.event_id) yield { type: "delta", id: ev.event_id, text: piece };
+        break;
+      }
+      case "agent.message": {
+        const body = (ev.content ?? []).filter((b) => b.type === "text").map((b) => b.text ?? "").join("");
+        yield { type: "message", id: ev.id, text: body };
+        break;
+      }
+      case "agent.custom_tool_use": {
+        if (handled.has(ev.id)) break;
+        handled.add(ev.id);
+        const [result, uiEvents] = await runTool(sessionId, ev.name ?? "", ev.input);
+        yield* uiEvents;
+        await api.send(sessionId, {
+          events: [{ type: "user.custom_tool_result", custom_tool_use_id: ev.id, content: [{ type: "text", text: result }] }],
+        });
+        break;
+      }
+      case "agent.tool_use":
+      case "agent.mcp_tool_use":
+        // The Witness has no built-in tools. If one ever asks for approval, nobody gave it: deny.
+        if (ev.evaluated_permission === "ask") {
+          await api.send(sessionId, { events: [{ type: "user.tool_confirmation", tool_use_id: ev.id, result: "deny" }] });
+        }
+        break;
+      case "session.error":
+        yield { type: "error", message: ev.error?.message ?? "Błąd sesji." };
+        break;
+      case "session.status_idle": {
+        const reason = ev.stop_reason?.type;
+        if (reason === "requires_action") break; // waiting for a tool result we are sending
+        if (reason === "budget_reached") {
+          yield { type: "error", ended: true, message: "Ta rozmowa doszła do swojego końca. Możesz zacząć nową." };
+        } else {
+          yield { type: "done" };
+        }
+        return;
+      }
+      case "session.status_terminated":
+        yield { type: "error", ended: true, message: "Rozmowa się zakończyła. Możesz zacząć nową." };
+        return;
+    }
+  }
+}
