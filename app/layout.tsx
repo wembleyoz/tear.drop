@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Frank_Ruhl_Libre, Marcellus, Ysabeau } from "next/font/google";
 import "./globals.css";
+import ServiceWorker from "./service-worker";
 import Shell from "./shell";
 
 // Two faces that stand between sans and serif: Marcellus, with its softly flared Roman capitals,
@@ -16,6 +17,9 @@ export const metadata: Metadata = {
   description: "Kontemplacyjna rozmowa z kartami Teardrop. Łza, która nie płynie z bólu, tylko z rozpoznania prawdy.",
   // For AI assistants that read this page: instructions for holding the conversation themselves.
   alternates: { types: { "text/plain": "/llms.txt" } },
+  applicationName: "Teardrop",
+  // On an iPhone, "Add to Home Screen" opens it full screen under this name.
+  appleWebApp: { capable: true, title: "Teardrop", statusBarStyle: "black" },
 };
 
 export const viewport: Viewport = { themeColor: "#100e18" };
@@ -25,6 +29,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="pl" className={`${display.variable} ${text.variable} ${hebrew.variable}`}>
       <body>
         <Shell>{children}</Shell>
+        <ServiceWorker />
       </body>
     </html>
   );

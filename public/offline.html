@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100e18">
+  <title>Teardrop · bez połączenia</title>
+  <style>
+    html, body { height: 100%; margin: 0; }
+    body {
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem;
+      padding: 2rem; text-align: center; color: #e8e0d4;
+      font-family: Georgia, "Times New Roman", serif;
+      background: radial-gradient(circle at 50% 30%, #2d2150, #100e18 70%);
+    }
+    img { width: 5rem; height: 5rem; border-radius: 1.2rem; }
+    p { max-width: 20rem; margin: 0; line-height: 1.5; }
+    .soft { color: #a79fb4; font-size: 0.95rem; }
+    button {
+      margin-top: 0.5rem; padding: 0.5rem 1.4rem; font: inherit; color: #d8bd84; cursor: pointer;
+      background: #ffffff0a; border: 1px solid #d8bd8466; border-radius: 2rem;
+    }
+  </style>
+</head>
+<body>
+  <img src="/icons/icon-192.png" alt="">
+  <p>Nie ma teraz połączenia.</p>
+  <p class="soft">Rozmowa ze Świadkiem potrzebuje sieci. Wróć, gdy będzie.</p>
+  <button type="button" onclick="location.reload()">Spróbuj jeszcze raz</button>
+</body>
+</html>
