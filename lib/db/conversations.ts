@@ -72,11 +72,40 @@ export async function endConversation(userId: string, conversationId: string): P
   return ended ?? false;
 }
 
-/** A writer for this conversation, or null when it is not this user's or consent does not stand. */
-export async function conversationWriter(userId: string, agentSessionId: string): Promise<TurnWriter | null> {
-  const [found] = await db().select({ id: conversations.id }).from(conversations).where(own(userId, agentSessionId));
-  if (!found || !(await consentStatus(userId)).given) return null;
+/** A writer that also says whether the whole conversation is kept, or only its tears. */
+export type AccountWriter = TurnWriter & { keepsConversation: boolean };
+
+/** For a conversation that is not on the account: its tears still go there, under the consent to
+ *  saving tears, but nothing else from it is kept. */
+function tearsOnly(userId: string): AccountWriter {
   return {
+    keepsConversation: false,
+    add: async (entry) => {
+      if (entry.kind !== "tear") return false;
+      const id = await whileConsented(userId, (tx) => insertTear(tx, userId, { sentence: entry.sentence, cardId: entry.cardId }));
+      return id !== null;
+    },
+    end: async () => false,
+  };
+}
+
+/** A writer for this user's turn, or null when consent does not stand. A conversation that is not on
+ *  the account yet is put there when `isEmpty` confirms nothing has been said in it: saving at its
+ *  start may have failed, or consent may have come after it was opened. One that has already begun
+ *  stays off the account, so that it is never saved in part, but its tears go to the account. */
+export async function conversationWriter(
+  userId: string,
+  agentSessionId: string,
+  isEmpty: () => Promise<boolean>,
+): Promise<AccountWriter | null> {
+  if (!(await consentStatus(userId)).given) return null;
+  const find = async () =>
+    (await db().select({ id: conversations.id }).from(conversations).where(own(userId, agentSessionId)))[0];
+  let found = await find();
+  if (!found && (await isEmpty()) && (await startConversation(userId, agentSessionId))) found = await find();
+  if (!found) return tearsOnly(userId);
+  return {
+    keepsConversation: true,
     add: (entry) => addEntry(userId, found.id, entry),
     end: () => endConversation(userId, found.id),
   };
