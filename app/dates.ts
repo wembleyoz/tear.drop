@@ -38,3 +38,22 @@ export function groupByDay<T extends { at: string }>(list: T[], now = new Date()
   }
   return groups;
 }
+
+const calendarDay = new Intl.DateTimeFormat("pl-PL", { day: "numeric", month: "long", timeZone: "UTC" });
+const weekday = new Intl.DateTimeFormat("pl-PL", { weekday: "long", timeZone: "UTC" });
+
+/** A calendar date (YYYY-MM-DD, already a day in Poland) as "4 grudnia", whatever the reader's zone. */
+export const sayCalendarDay = (date: string) => calendarDay.format(new Date(`${date}T00:00:00Z`));
+export const sayWeekday = (date: string) => weekday.format(new Date(`${date}T00:00:00Z`));
+
+const polishDay = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Warsaw", year: "numeric", month: "2-digit", day: "2-digit" });
+
+/** The day in Poland (YYYY-MM-DD) of a moment, as the card of the day counts days. */
+export const polishDayOf = (iso: string) => {
+  const at = new Date(iso);
+  return Number.isNaN(at.getTime()) ? "" : polishDay.format(at);
+};
+
+const calendarMonth = new Intl.DateTimeFormat("pl-PL", { month: "long", year: "numeric", timeZone: "UTC" });
+/** "grudzień 2026" for a calendar date. */
+export const sayCalendarMonth = (date: string) => calendarMonth.format(new Date(`${date}T00:00:00Z`));

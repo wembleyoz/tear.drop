@@ -31,6 +31,9 @@ export const config = {
     return key;
   },
 
+  /** Orders the card of the day (lib/daily.ts). Keep it forever: a new value reshuffles every day, past ones too. */
+  dailySeed: () => required("TEARDROP_DAILY_SEED"),
+
   /** Set to 0 to switch the chat off at once. The text pages for other assistants keep working. */
   chatEnabled: () => process.env.TEARDROP_CHAT_ENABLED !== "0",
 

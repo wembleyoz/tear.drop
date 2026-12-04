@@ -17,6 +17,7 @@ import {
   type UiCard,
   type UiTear,
 } from "./deck";
+import { cardOfToday, todaysCardText } from "./daily";
 import { removedCounts } from "./removals";
 import type { SessionsApi } from "./session-removal";
 import type { SessionReader } from "./session-state";
@@ -140,6 +141,10 @@ async function runTool(sessionId: string, name: string, input: Record<string, un
     case "draw_card": {
       const card = drawCard();
       return [renderCard(card), [{ type: "card", card: cardForUi(card) }]];
+    }
+    case "todays_card": {
+      const { date, card } = cardOfToday();
+      return [todaysCardText(date, card), [{ type: "card", card: cardForUi(card) }]];
     }
     case "open_card": {
       const card = getCard(String(input.id ?? ""));

@@ -11,6 +11,7 @@ import { Item } from "./chat-parts";
 import { keepTear, onNewChatWanted, TOKEN_KEY, touchHistory } from "./chat-storage";
 import TearsOffer from "./tears-offer";
 import Starters from "./starters";
+import TodayCard from "./today-card";
 import { useConversation } from "./use-conversation";
 
 const PAUSE_MS = 6000;
@@ -183,6 +184,14 @@ export default function Chat({ welcome }: { welcome: ReactNode }) {
       {items.length === 0 && ready && <TearsOffer />}
       <main ref={scroller} aria-live={quiet ? "off" : "polite"}>
         {items.length === 0 && (loading ? <p className="welcome">Wczytuję rozmowę…</p> : welcome)}
+        {items.length === 0 && ready && !loading && (
+          <TodayCard
+            onOpen={(text) => {
+              setInput(text);
+              field.current?.focus();
+            }}
+          />
+        )}
         {items.map((item, i) => (
           <Item
             key={item.kind === "witness" ? item.id : i}
@@ -229,7 +238,6 @@ export default function Chat({ welcome }: { welcome: ReactNode }) {
           ref={field}
           rows={1}
           value={input}
-          placeholder="Napisz, z czym przychodzisz…"
           onChange={(e) => setInput(e.target.value)}
           onKeyDown={onKeyDown}
           autoFocus

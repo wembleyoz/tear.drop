@@ -590,3 +590,75 @@ main::-webkit-scrollbar-thumb, .entries::-webkit-scrollbar-thumb { background: #
 @media (prefers-reduced-motion: no-preference) {
   .starters { animation: arrive 1.6s ease-out; }
 }
+
+/* The card of the day on the welcome screen: lying on the table, smaller than a card in a conversation. */
+.today {
+  --tint: #d8bd8426;
+  max-width: 24rem;
+  margin: 0.4rem auto 1.6rem;
+  padding: 1rem 1.2rem 0.9rem;
+  background: linear-gradient(160deg, var(--tint), transparent 75%), var(--glass);
+  border: 1px solid var(--gold-line);
+  border-radius: 1.3rem;
+  box-shadow: var(--lift);
+}
+.today[data-group="roots"] { --tint: #2b4bab4d; }
+.today[data-group="flow"] { --tint: #2b7a943d; }
+.today[data-group="void"] { --tint: #05040a6b; }
+.today[data-group="light"] { --tint: #a68a3a45; }
+.today[data-group="archetypes"] { --tint: #6d2f9c4d; }
+.today-label { margin: 0; font-size: 0.74rem; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold-soft); text-align: center; }
+.today-body { display: flex; align-items: center; gap: 1rem; margin-top: 0.75rem; }
+.today .letter { flex: none; width: 2.6rem; font-family: var(--hebrew); font-size: 2.4rem; line-height: 1; text-align: center; color: var(--gold); text-shadow: 0 0 1rem #f0d79455; }
+.today .title { margin: 0; font-family: var(--display); font-size: 1.02rem; font-weight: 400; letter-spacing: 0.16em; text-transform: uppercase; color: var(--parchment); }
+.today .motto { margin: 0.3rem 0 0; font-style: italic; font-size: 1.02rem; line-height: 1.45; color: var(--parchment); text-wrap: pretty; }
+.today-actions { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-top: 0.9rem; }
+.today-actions button {
+  padding: 0.35rem 0.95rem;
+  font: inherit;
+  font-size: 0.92rem;
+  color: var(--gold-soft);
+  background: #ffffff0a;
+  border: 1px solid var(--gold-line);
+  border-radius: 2rem;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+.today-actions button:hover, .today-actions button:focus-visible { background: #d8bd841f; outline: none; }
+.today-actions a { font-size: 0.92rem; color: var(--muted); }
+.today-actions a:hover { color: var(--gold-soft); }
+@media (prefers-reduced-motion: no-preference) {
+  .today { animation: arrive 1.4s ease-out; }
+}
+
+/* Karty dni: one row per day, newest first, a drop where a tear was kept. */
+.days { max-width: 34rem; margin: 0 auto; text-align: left; }
+.days .section { text-align: center; }
+.days ol { list-style: none; margin: 0; padding: 0; }
+.day {
+  --tint: transparent;
+  display: grid;
+  grid-template-columns: 5.6rem 2.2rem 1fr 1.6rem;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.85rem 1rem;
+  border-radius: 1.1rem;
+  background: linear-gradient(100deg, var(--tint), transparent 60%);
+}
+.day + .day { margin-top: 0.35rem; }
+.day[data-group="roots"] { --tint: #2b4bab26; }
+.day[data-group="flow"] { --tint: #2b7a941f; }
+.day[data-group="void"] { --tint: #05040a40; }
+.day[data-group="light"] { --tint: #a68a3a24; }
+.day[data-group="archetypes"] { --tint: #6d2f9c26; }
+.day.today-row { border: 1px solid var(--gold-line); box-shadow: var(--lift); }
+.day .when { display: flex; flex-direction: column; font-size: 0.88rem; line-height: 1.35; color: var(--muted); }
+.day .when span:first-child { color: var(--parchment); }
+.day .letter { font-family: var(--hebrew); font-size: 1.9rem; line-height: 1; text-align: center; color: var(--gold); }
+.day .title { font-family: var(--display); font-size: 0.9rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--parchment); }
+.day .motto { margin-top: 0.15rem; font-style: italic; font-size: 0.98rem; line-height: 1.4; color: var(--muted); text-wrap: pretty; }
+.day-tear { display: flex; justify-content: center; }
+.day-tear .drop { width: 0.95rem; }
+@media (max-width: 30rem) {
+  .day { grid-template-columns: 4.6rem 1.8rem 1fr 1.2rem; gap: 0.6rem; padding: 0.75rem 0.7rem; }
+}

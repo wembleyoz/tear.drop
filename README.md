@@ -21,6 +21,7 @@ Ustawienia są w `.env.local` (nie trafia do gita). Zmienne opisuje tabela niże
 | `TEARDROP_AGENT_ID` | wymagana | agent Świadka |
 | `TEARDROP_ENVIRONMENT_ID` | wymagana | środowisko, w którym działają sesje |
 | `TEARDROP_SESSION_SECRET` | wymagana | sekret do podpisywania tokenów rozmów (`openssl rand -base64 32`) |
+| `TEARDROP_DAILY_SEED` | wymagana | ustala kolejność kart dnia (`openssl rand -base64 32`); zmiana przetasowuje wszystkie dni, także minione, więc ustaw ją raz i nie zmieniaj |
 | `TEARDROP_CHAT_ENABLED` | `1` | `0` od razu wyłącza rozmowę; strony dla asystentów AI działają dalej |
 | `TEARDROP_SESSION_BUDGET_CENTS` | `20` | twardy limit kosztu jednej rozmowy w centach USD, pilnowany przez platformę |
 | `TEARDROP_SESSIONS_PER_HOUR` | `20` | nowe rozmowy w ostatniej godzinie (wszyscy odwiedzający razem) |
@@ -172,6 +173,7 @@ vercel env add ANTHROPIC_API_KEY production
 vercel env add TEARDROP_AGENT_ID production
 vercel env add TEARDROP_ENVIRONMENT_ID production
 vercel env add TEARDROP_SESSION_SECRET production
+vercel env add TEARDROP_DAILY_SEED production
 vercel --prod
 ```
 
@@ -185,6 +187,7 @@ Zwykłe adresy GET zwracają tekst i nie wywołują agenta, więc nic nie kosztu
 
 - `/llms.txt`: metoda Świadka i adresy talii (z adresem strony wstawionym automatycznie)
 - `/card/draw?n=LOSOWA`: losowanie karty (losuje serwer)
+- `/card/today`: karta dnia, ta sama dla wszystkich do północy czasu polskiego (`lib/daily.ts`)
 - `/card/ID`, `/cards`, `/search?q=...`, `/manifest.txt`
 
 Asystent, któremu użytkownik poda adres strony, czyta `/llms.txt` i prowadzi rozmowę sam.
