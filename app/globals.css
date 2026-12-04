@@ -557,3 +557,36 @@ button.primary:disabled, button.quiet:disabled { opacity: 0.4; box-shadow: none;
 main::-webkit-scrollbar, .entries::-webkit-scrollbar { width: 6px; }
 main::-webkit-scrollbar-track, .entries::-webkit-scrollbar-track { background: transparent; }
 main::-webkit-scrollbar-thumb, .entries::-webkit-scrollbar-thumb { background: #d8bd8440; border-radius: 3px; }
+
+/* Conversation starters: one quiet row above the input, swiped on a phone, never moving by itself. */
+.starters { width: 100%; max-width: 42rem; margin: 0 auto; }
+.starters ul {
+  display: flex;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0.3rem 1rem 0.1rem;
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: 1rem;
+  scrollbar-width: none;
+  mask-image: linear-gradient(90deg, transparent, #000 1rem calc(100% - 1rem), transparent);
+}
+.starters ul::-webkit-scrollbar { display: none; }
+.starters li { flex: none; scroll-snap-align: start; }
+.starters button {
+  padding: 0.4rem 1rem;
+  font: inherit;
+  font-size: 0.95rem;
+  white-space: nowrap;
+  color: var(--muted);
+  background: #ffffff0a;
+  border: 1px solid var(--glass-edge);
+  border-radius: 2rem;
+  cursor: pointer;
+  transition: color 0.3s, border-color 0.3s;
+}
+.starters button:hover, .starters button:focus-visible { color: var(--gold-soft); border-color: var(--gold-line); outline: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .starters { animation: arrive 1.6s ease-out; }
+}

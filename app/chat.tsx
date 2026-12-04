@@ -10,6 +10,7 @@ import type { UiEvent } from "@/lib/witness";
 import { Item } from "./chat-parts";
 import { keepTear, onNewChatWanted, TOKEN_KEY, touchHistory } from "./chat-storage";
 import TearsOffer from "./tears-offer";
+import Starters from "./starters";
 import { useConversation } from "./use-conversation";
 
 const PAUSE_MS = 6000;
@@ -210,6 +211,15 @@ export default function Chat({ welcome }: { welcome: ReactNode }) {
             </button>
           )}
         </div>
+      )}
+
+      {items.length === 0 && ready && !loading && (
+        <Starters
+          onPick={(text) => {
+            setInput(text);
+            field.current?.focus();
+          }}
+        />
       )}
 
       <form className={`composer${paused ? " resting" : ""}`} onSubmit={submit} autoComplete="off">
