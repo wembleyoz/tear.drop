@@ -246,6 +246,8 @@ export default function Chat({ welcome }: { welcome: ReactNode }) {
           <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 16V4.5M5 9.25L10 4.25l5 5" /></svg>
         </button>
       </form>
+      {/* The EU AI Act asks that people know from the first message that they talk to an AI. */}
+      <p className="ai-note">Świadek to sztuczna inteligencja, a nie człowiek. W kryzysie: 116 123 albo 112.</p>
     </div>
   );
 }
