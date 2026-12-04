@@ -273,7 +273,8 @@ export default function Chat({ welcome, cardTitles }: { welcome: ReactNode; card
             <p id="terms-question">
               Zanim zaczniesz: rozmowę prowadzi model Claude firmy Anthropic (Stany Zjednoczone) i tam trafia to, co
               piszesz, także to, co dotyczy wiary i zdrowia psychicznego. Rozmowa, której nie zapisujesz na koncie, jest
-              usuwana po 7 dniach. <Link href="/prywatnosc#rozmowa">Więcej</Link>
+              usuwana po 7 dniach. Zgadzając się, potwierdzasz też, że masz co najmniej 16 lat.{" "}
+              <Link href="/prywatnosc#rozmowa">Więcej</Link>
             </p>
             <div>
               <button ref={termsButton} type="button" className="primary" onClick={agreeAndSend}>

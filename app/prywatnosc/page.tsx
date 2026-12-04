@@ -122,7 +122,10 @@ export default function PrivacyPage() {
         </p>
 
         <h3>Wiek</h3>
-        <p>[Do decyzji: od ilu lat można korzystać ze strony, na przykład od 16.]</p>
+        <p>
+          Ze strony mogą korzystać osoby, które mają co najmniej 16 lat. Zgadzając się na rozmowę, potwierdzasz, że
+          masz co najmniej 16 lat. Jeśli dowiemy się, że z rozmowy albo konta korzysta osoba młodsza, usuniemy jej dane.
+        </p>
 
         <h3>W kryzysie</h3>
         <p>Świadek to model językowy, nie pomoc kryzysowa. W kryzysie zadzwoń na 116 123 albo 112.</p>
