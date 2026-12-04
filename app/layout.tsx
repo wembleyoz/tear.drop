@@ -12,9 +12,16 @@ const display = Marcellus({ variable: "--font-marcellus", subsets: ["latin", "la
 const text = Ysabeau({ variable: "--font-ysabeau", subsets: ["latin", "latin-ext"], style: ["normal", "italic"] });
 const hebrew = Frank_Ruhl_Libre({ variable: "--font-frank-ruhl", subsets: ["hebrew"], weight: "400" });
 
+const description = "Kontemplacyjna rozmowa z kartami Teardrop. Łza, która nie płynie z bólu, a z rozpoznania prawdy.";
+// The picture a shared link shows: public/og.jpg, a lighter 1200 px copy of public/og.png.
+const preview = { url: "/og.jpg", width: 1200, height: 675, alt: "Teardrop: złota kropla na fioletowym tle" };
+
 export const metadata: Metadata = {
+  metadataBase: new URL("https://teardrop-liart.vercel.app"),
   title: "Teardrop · Świadek",
-  description: "Kontemplacyjna rozmowa z kartami Teardrop. Łza, która nie płynie z bólu, a z rozpoznania prawdy.",
+  description,
+  openGraph: { type: "website", locale: "pl_PL", siteName: "Teardrop", title: "Teardrop", description, images: [preview] },
+  twitter: { card: "summary_large_image", title: "Teardrop", description, images: [preview] },
   // For AI assistants that read this page: instructions for holding the conversation themselves.
   alternates: { types: { "text/plain": "/llms.txt" } },
   applicationName: "Teardrop",
