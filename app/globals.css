@@ -671,7 +671,7 @@ button.day-tear[aria-expanded="true"] .drop { filter: drop-shadow(0 0 0.4rem #f0
 .day-highlight-label { margin: 0; font-family: var(--sans); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold-soft); }
 .day-highlight .card { margin: 1rem auto 1.2rem; }
 .day-highlight-actions { display: flex; justify-content: center; align-items: center; gap: 0.9rem; }
-.day-highlight-actions .talk {
+.day-highlight-actions .talk, .card-tears-actions .talk {
   padding: 0.45rem 1.2rem;
   color: var(--gold-soft);
   text-decoration: none;
@@ -680,7 +680,8 @@ button.day-tear[aria-expanded="true"] .drop { filter: drop-shadow(0 0 0.4rem #f0
   border-radius: 2rem;
   transition: border-color 0.3s;
 }
-.day-highlight-actions .talk:hover, .day-highlight-actions .talk:focus-visible { border-color: var(--gold-soft); outline: none; }
+.day-highlight-actions .talk:hover, .day-highlight-actions .talk:focus-visible,
+.card-tears-actions .talk:hover, .card-tears-actions .talk:focus-visible { border-color: var(--gold-soft); outline: none; }
 .day-highlight-actions .day-tear .drop { width: 1.1rem; }
 
 /* Talia: every card as a small arched window, tinted by its group. */
@@ -707,3 +708,16 @@ button.day-tear[aria-expanded="true"] .drop { filter: drop-shadow(0 0 0.4rem #f0
 .mini-card .letter { font-family: var(--hebrew); font-size: 1.8rem; line-height: 1; color: var(--gold); text-shadow: 0 0 0.9rem #f0d79455; }
 .mini-card .title { margin-top: 0.2rem; font-family: var(--display); font-size: 0.82rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--parchment); }
 .mini-card .motto { font-style: italic; font-size: 0.92rem; line-height: 1.4; color: var(--muted); text-wrap: balance; }
+/* A card with the person's tears: a little more light, and a drop that opens them. */
+.deck-grid { grid-auto-flow: row dense; }
+.mini-card.has-tears { border-color: #d8bd8473; box-shadow: 0 0 1.4rem #f0d79414, inset 0 0 1.2rem #f0d7940d; }
+.card-tear { display: inline-flex; align-items: center; gap: 0.3rem; margin-top: 0.35rem; padding: 0.3rem 0.5rem; color: var(--gold-soft); background: none; border: 0; border-radius: 1rem; cursor: pointer; }
+.card-tear:hover, .card-tear:focus-visible { background: #d8bd841f; outline: none; }
+.card-tear[aria-expanded="true"] .drop { filter: drop-shadow(0 0 0.4rem #f0d794aa); }
+.card-tear .drop { width: 0.95rem; }
+.card-tear .count { font-size: 0.8rem; }
+/* The opened tears take the whole row under their card; the dense grid fills the row above. */
+.card-tears { grid-column: 1 / -1; list-style: none; }
+.card-tears .day-tears { max-width: 30rem; margin: 0.4rem auto 0.8rem; }
+.card-tears-actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.9rem; }
+.deck-tears-note { margin-top: -0.4rem; }

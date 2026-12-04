@@ -1,10 +1,14 @@
 import Link from "next/link";
+import { drawableCards } from "@/lib/deck";
 import Chat from "./chat";
 import Drop from "./drop";
+
+const cardTitles = Object.fromEntries(drawableCards.map((c) => [c.id, c.title]));
 
 export default function Home() {
   return (
     <Chat
+      cardTitles={cardTitles}
       welcome={
         <section className="welcome">
           <Drop />

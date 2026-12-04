@@ -6,54 +6,22 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { authClient } from "@/lib/auth/client";
 import type { UiDay } from "@/lib/daily";
-import type { AccountTear } from "@/lib/records";
-import { parseTears, useKeptTears } from "../chat-storage";
 import { Card } from "../chat-parts";
-import { polishDayOf, sayCalendarDay, sayCalendarMonth, sayWeekday } from "../dates";
+import { sayCalendarDay, sayCalendarMonth, sayWeekday } from "../dates";
 import Drop from "../drop";
-import { TODAYS_CARD_HASH } from "../todays-card-link";
-import { useAccountRecord } from "../use-account-record";
+import { TODAYS_CARD_HASH } from "../card-links";
+import { useTears, type PersonTear } from "../use-tears";
 
-type DayTear = { at: string; sentence: string; cardTitle?: string };
-type TearsByDay = Map<string, DayTear[]>;
-
-/** Tears by day in Poland, oldest first within a day. The same sentence on the same day is one tear:
- *  a tear kept in this browser and later saved to the account is not shown twice. */
-function byDay(tears: DayTear[]): TearsByDay {
-  const days: TearsByDay = new Map();
-  const seen = new Set<string>();
-  for (const tear of [...tears].sort((a, b) => a.at.localeCompare(b.at))) {
-    const day = polishDayOf(tear.at);
-    const key = `${day}\n${tear.sentence.trim()}`;
-    if (!day || seen.has(key)) continue;
-    seen.add(key);
-    days.set(day, [...(days.get(day) ?? []), tear]);
-  }
-  return days;
-}
+type TearsByDay = Map<string, PersonTear[]>;
 
 export default function Days({ days }: { days: UiDay[] }) {
-  const { data: session } = authClient.useSession();
-  const browser = useKeptTears();
-  const kept = useMemo(
-    () => parseTears(browser ?? null).map((t) => ({ at: t.at, sentence: t.sentence, cardTitle: t.card_title })),
-    [browser],
-  );
-  return session ? <WithAccount days={days} kept={kept} /> : <List days={days} tears={byDay(kept)} />;
-}
-
-function WithAccount({ days, kept }: { days: UiDay[]; kept: DayTear[] }) {
-  const { data } = useAccountRecord<{ tears: AccountTear[] }>("/api/tears");
-  const tears = useMemo(
-    () =>
-      byDay([
-        ...kept,
-        ...(data?.tears ?? []).map((t) => ({ at: t.at, sentence: t.tear.sentence, cardTitle: t.tear.card_title })),
-      ]),
-    [kept, data],
-  );
+  const all = useTears();
+  const tears = useMemo(() => {
+    const byDay: TearsByDay = new Map();
+    for (const tear of all) byDay.set(tear.day, [...(byDay.get(tear.day) ?? []), tear]);
+    return byDay;
+  }, [all]);
   return <List days={days} tears={tears} />;
 }
 

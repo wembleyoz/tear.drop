@@ -11,7 +11,7 @@ import { Item } from "./chat-parts";
 import { keepTear, onNewChatWanted, TOKEN_KEY, touchHistory } from "./chat-storage";
 import TearsOffer from "./tears-offer";
 import Starters from "./starters";
-import { ASK_FOR_TODAYS_CARD, TODAYS_CARD_HASH } from "./todays-card-link";
+import { requestForHash } from "./card-links";
 import { useConversation } from "./use-conversation";
 
 const PAUSE_MS = 6000;
@@ -42,7 +42,8 @@ async function errorMessage(res: Response): Promise<string> {
   }
 }
 
-export default function Chat({ welcome }: { welcome: ReactNode }) {
+/** `cardTitles` (id to title) lets a link from the deck name the card the person returns to. */
+export default function Chat({ welcome, cardTitles }: { welcome: ReactNode; cardTitles: Record<string, string> }) {
   const { items, ready, loading, quiet, startTurn, reset } = useConversation();
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
@@ -54,13 +55,15 @@ export default function Chat({ welcome }: { welcome: ReactNode }) {
   const newButton = useRef<HTMLButtonElement>(null);
   const returnFocus = useRef(false);
 
-  // Arriving from the calendar's "Porozmawiaj przy niej" (/#karta-dnia): the request waits in the box.
+  // Arriving from the calendar's "Porozmawiaj przy niej" or the deck's "Wróć do tej karty": the
+  // request waits in the box, and the person sends it.
   useEffect(() => {
-    if (location.hash !== `#${TODAYS_CARD_HASH}`) return;
+    const request = requestForHash(location.hash.slice(1), cardTitles);
+    if (!request) return;
     history.replaceState(null, "", location.pathname + location.search);
-    setInput(ASK_FOR_TODAYS_CARD);
+    setInput(request);
     field.current?.focus();
-  }, []);
+  }, [cardTitles]);
 
   useEffect(() => {
     scroller.current?.scrollTo({ top: scroller.current.scrollHeight, behavior: "smooth" });

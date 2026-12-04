@@ -7,8 +7,8 @@ import { useEffect, useState } from "react";
 
 const FAILED = "Nie udało się połączyć. Spróbuj jeszcze raz za chwilę.";
 
-/** `version` is anything that changes when the record may have changed. */
-export function useAccountRecord<T>(url: string, version = "") {
+/** `version` is anything that changes when the record may have changed. Without a url nothing is asked. */
+export function useAccountRecord<T>(url: string | null, version = "") {
   const [data, setData] = useState<T | null>(null);
   /** The server has no such record for this account. */
   const [missing, setMissing] = useState(false);
@@ -16,6 +16,7 @@ export function useAccountRecord<T>(url: string, version = "") {
   const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
+    if (!url) return;
     let live = true;
     void (async () => {
       const response = await fetch(url, { cache: "no-store" }).catch(() => null);
