@@ -8,7 +8,7 @@ export default function Home() {
       welcome={
         <section className="welcome">
           <Drop />
-          <p className="essence">Łza, która nie płynie z bólu, tylko z rozpoznania prawdy.</p>
+          <p className="essence">Łza, która nie płynie z bólu, a z rozpoznania prawdy.</p>
           <div className="divider" aria-hidden="true" />
           <p>Każda karta jest lustrem. Każde słowo — spotkaniem.</p>
           <p>Z czym przychodzisz?</p>

@@ -7,7 +7,7 @@ export default function manifest(): MetadataRoute.Manifest {
     id: "/",
     name: "Teardrop",
     short_name: "Teardrop",
-    description: "Kontemplacyjna rozmowa z kartami Teardrop. Łza, która nie płynie z bólu, tylko z rozpoznania prawdy.",
+    description: "Kontemplacyjna rozmowa z kartami Teardrop. Łza, która nie płynie z bólu, a z rozpoznania prawdy.",
     lang: "pl",
     start_url: "/",
     scope: "/",

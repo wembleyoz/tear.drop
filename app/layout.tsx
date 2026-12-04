@@ -14,7 +14,7 @@ const hebrew = Frank_Ruhl_Libre({ variable: "--font-frank-ruhl", subsets: ["hebr
 
 export const metadata: Metadata = {
   title: "Teardrop · Świadek",
-  description: "Kontemplacyjna rozmowa z kartami Teardrop. Łza, która nie płynie z bólu, tylko z rozpoznania prawdy.",
+  description: "Kontemplacyjna rozmowa z kartami Teardrop. Łza, która nie płynie z bólu, a z rozpoznania prawdy.",
   // For AI assistants that read this page: instructions for holding the conversation themselves.
   alternates: { types: { "text/plain": "/llms.txt" } },
   applicationName: "Teardrop",
