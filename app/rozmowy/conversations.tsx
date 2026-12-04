@@ -88,8 +88,9 @@ function Row({ conversation, onRemove }: { conversation: ConversationSummary; on
   const kept = conversation.hasTear ? " Łzy z niej zostaną na stronie „Twoje łzy”." : "";
   return (
     <article className="record">
-      <Link id={id} href={`/rozmowy/${conversation.id}`}>{sayDayAndTime(conversation.at)}</Link>
+      <Link id={id} href={`/rozmowy/${conversation.id}`}>{conversation.title ?? sayDayAndTime(conversation.at)}</Link>
       <div className="meta">
+        {conversation.title && `${sayDayAndTime(conversation.at)} · `}
         {conversation.cardTitle ? `Karta: ${conversation.cardTitle}` : "Bez karty"}
         {" · "}
         {conversation.hasTear ? "ze łzą" : "bez łzy"}

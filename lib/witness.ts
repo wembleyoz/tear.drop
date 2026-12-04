@@ -50,7 +50,7 @@ type RawEvent = {
 };
 
 let client: Anthropic | undefined;
-const anthropic = () => (client ??= new Anthropic({ apiKey: config.apiKey() }));
+export const anthropic = () => (client ??= new Anthropic({ apiKey: config.apiKey() }));
 
 /** Counts items across pages, stopping as soon as the cap is reached. */
 async function countUpTo(items: AsyncIterable<unknown>, cap: number): Promise<number> {

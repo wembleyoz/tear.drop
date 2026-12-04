@@ -5,6 +5,13 @@ import type { UiTear } from "./deck";
 
 export type AccountTear = { id: string; at: string; conversationId: string | null; tear: UiTear };
 
-export type ConversationSummary = { id: string; at: string; cardTitle: string | null; hasTear: boolean };
+export type ConversationSummary = {
+  id: string;
+  at: string;
+  /** The name Claude gave it, null until then. */
+  title: string | null;
+  cardTitle: string | null;
+  hasTear: boolean;
+};
 
-export type ConversationDetail = { id: string; at: string; ended: boolean; items: ChatItem[] };
+export type ConversationDetail = { id: string; at: string; title: string | null; ended: boolean; items: ChatItem[] };

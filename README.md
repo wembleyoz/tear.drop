@@ -63,7 +63,7 @@ W obu adresach bazy warto zmienić `sslmode=require` na `sslmode=verify-full` (t
 - Wycofanie: `/ustawienia`. Usuwa z bazy zapisane rozmowy i łzy tego konta i zleca usunięcie tych rozmów u Anthropic; zostaje ślad, kiedy zgoda była.
 - Treść zgody ma wersję (`CONSENT_VERSION` w `lib/consent.ts`). Po zmianie tego, na co ktoś się godzi, trzeba ją podnieść: stara zgoda przestaje wtedy działać.
 - `/api/consent`: `GET`, `POST`, `DELETE`, zawsze dla użytkownika z sesji po stronie serwera.
-- Zdania łez i treść rozmów są w bazie zaszyfrowane (AES-256-GCM, `lib/crypto.ts`, klucz `TEARDROP_DATA_KEY`).
+- Zdania łez, treść i tytuły rozmów są w bazie zaszyfrowane (AES-256-GCM, `lib/crypto.ts`, klucz `TEARDROP_DATA_KEY`).
 - Polityka prywatności `/prywatnosc` to **szkic do sprawdzenia przez prawnika**. Przed publikacją trzeba uzupełnić miejsca w nawiasach kwadratowych.
 
 ### Zapis rozmów i łez
@@ -77,7 +77,7 @@ W obu adresach bazy warto zmienić `sslmode=require` na `sslmode=verify-full` (t
 ### Strony i usuwanie danych
 
 - `/lzy`: łzy z konta, od najnowszej, i osobno te, które są tylko w przeglądarce. Bez logowania tylko z przeglądarki.
-- `/rozmowy` i `/rozmowy/:id`: lista zapisanych rozmów i podgląd z przyciskiem powrotu. Wymagają konta.
+- `/rozmowy` i `/rozmowy/:id`: lista zapisanych rozmów i podgląd z przyciskiem powrotu i usunięcia. Wymagają konta. Tytuł rozmowy nadaje Claude (Haiku, `lib/title.ts`) z pierwszej wiadomości, która mówi, o czym jest rozmowa; bez tytułu rozmowa nosi nazwę karty.
 - `/ustawienia`: pobranie wszystkich danych konta jako JSON (`/api/account/export`), wycofanie zgody, usunięcie konta.
 - API: `GET /api/tears`, `DELETE /api/tears/:id`, `GET /api/conversations`, `GET` i `DELETE /api/conversations/:id`, `DELETE /api/account`. Zawsze dla użytkownika z sesji; cudzy identyfikator daje 404.
 

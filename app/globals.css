@@ -465,7 +465,9 @@ button.primary:disabled, button.quiet:disabled { opacity: 0.4; box-shadow: none;
 .records .tear { margin: 1.2rem auto 0; animation: none; }
 .record { max-width: 26rem; margin: 1.2rem auto 0; padding: 1.2rem 1.2rem 1.1rem; border-radius: 1.4rem; }
 /* A date, so the text face: the zero of the display face reads like a letter O. */
-.record > a { font-size: 1.15rem; font-weight: 500; }
+.record > a { font-size: 1.15rem; font-weight: 500; overflow-wrap: anywhere; }
+/* The title Claude gave a saved conversation, above its transcript. */
+.called { margin: 0 0 0.3rem; text-align: center; font-family: var(--display); font-size: 1.35rem; font-weight: 400; color: var(--parchment); overflow-wrap: anywhere; text-wrap: balance; }
 .record .meta { margin: 0.25rem 0 0.8rem; }
 
 /* The way back into a saved conversation stays within reach while a long one is read. */

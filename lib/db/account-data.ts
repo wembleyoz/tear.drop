@@ -25,12 +25,14 @@ export async function exportData(userId: string) {
   const cards = new Map((await listConversations(userId)).map((c) => [c.id, c.cardTitle]));
   const saved = [];
   for (const row of rows) {
-    const items = (await readConversationById(userId, row.id))?.items ?? [];
+    const read = await readConversationById(userId, row.id);
+    const items = read?.items ?? [];
     saved.push({
       id: row.id,
       agentSessionId: row.agentSessionId,
       createdAt: row.createdAt,
       endedAt: row.endedAt,
+      title: read?.title ?? null,
       card: cards.get(row.id) ?? null,
       items: items.map((item) => {
         if (item.kind === "witness") return { kind: item.kind, text: item.text };

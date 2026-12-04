@@ -3,7 +3,7 @@
 
 import { and, asc, desc, eq, isNull, max } from "drizzle-orm";
 import type { ChatItem, SavedConversation } from "../chat-items";
-import { itemContext, seal, tearContext, unseal } from "../crypto";
+import { itemContext, seal, tearContext, titleContext, unseal, type Sealed } from "../crypto";
 import { cardForUi, getCard, tearForUi } from "../deck";
 import type { Entry, TurnWriter } from "../record";
 import type { ConversationDetail, ConversationSummary } from "../records";
@@ -72,8 +72,12 @@ export async function endConversation(userId: string, conversationId: string): P
   return ended ?? false;
 }
 
-/** A writer that also says whether the whole conversation is kept, or only its tears. */
-export type AccountWriter = TurnWriter & { keepsConversation: boolean };
+/** A writer that also says whether the whole conversation is kept, or only its tears. `name` gives an
+ *  untitled conversation the title `make` comes up with; it does nothing for one already named. */
+export type AccountWriter = TurnWriter & {
+  keepsConversation: boolean;
+  name(make: () => Promise<string | null>): Promise<void>;
+};
 
 /** For a conversation that is not on the account: its tears still go there, under the consent to
  *  saving tears, but nothing else from it is kept. */
@@ -86,7 +90,21 @@ function tearsOnly(userId: string): AccountWriter {
       return id !== null;
     },
     end: async () => false,
+    name: async () => {},
   };
+}
+
+async function nameOnce(userId: string, conversationId: string, make: () => Promise<string | null>): Promise<void> {
+  const [found] = await db().select({ title: conversations.title }).from(conversations).where(ownById(userId, conversationId));
+  if (!found || found.title) return;
+  const title = await make();
+  if (!title) return;
+  await whileConsented(userId, (tx) =>
+    tx
+      .update(conversations)
+      .set({ title: seal(title, titleContext(userId, conversationId)) })
+      .where(and(ownById(userId, conversationId), isNull(conversations.title))),
+  );
 }
 
 /** A writer for this user's turn, or null when consent does not stand. A conversation that is not on
@@ -108,8 +126,12 @@ export async function conversationWriter(
     keepsConversation: true,
     add: (entry) => addEntry(userId, found.id, entry),
     end: () => endConversation(userId, found.id),
+    name: (make) => nameOnce(userId, found.id, make),
   };
 }
+
+const openTitle = (userId: string, conversationId: string, title: Sealed | null) =>
+  title ? unseal(title, titleContext(userId, conversationId)) : null;
 
 type ItemRow = typeof conversationItems.$inferSelect;
 
@@ -174,13 +196,14 @@ export async function findToContinue(userId: string, conversationId: string) {
 /** One saved conversation for reading, or null when this user has none by that id. */
 export async function readConversationById(userId: string, conversationId: string): Promise<ConversationDetail | null> {
   const [found] = await db()
-    .select({ createdAt: conversations.createdAt, endedAt: conversations.endedAt })
+    .select({ createdAt: conversations.createdAt, endedAt: conversations.endedAt, title: conversations.title })
     .from(conversations)
     .where(ownById(userId, conversationId));
   if (!found) return null;
   return {
     id: conversationId,
     at: found.createdAt.toISOString(),
+    title: openTitle(userId, conversationId, found.title),
     ended: found.endedAt !== null,
     items: await readItems(userId, conversationId),
   };
@@ -203,18 +226,24 @@ export async function listConversations(userId: string): Promise<ConversationSum
   const latestTear = new Map(savedTears.map((t) => [t.conversationId, t]));
 
   const drawn = new Map<string, string>();
-  const found = new Map<string, Date>();
+  const found = new Map<string, { createdAt: Date; title: Sealed | null }>();
   for (const { conversation, item } of rows) {
-    found.set(conversation.id, conversation.createdAt);
+    found.set(conversation.id, conversation);
     if (item.kind !== "card") continue;
     const card = getCard(openItem(item).cardId ?? "");
     // Letter key cards are looked up beside the card in play, so they do not name a conversation.
     if (card && card.group !== "script") drawn.set(conversation.id, card.id);
   }
-  return [...found].map(([id, createdAt]) => {
+  return [...found].map(([id, { createdAt, title }]) => {
     const tear = latestTear.get(id);
     const card = getCard(tear?.cardId ?? drawn.get(id) ?? "");
-    return { id, at: createdAt.toISOString(), cardTitle: card?.title ?? null, hasTear: Boolean(tear) };
+    return {
+      id,
+      at: createdAt.toISOString(),
+      title: openTitle(userId, id, title),
+      cardTitle: card?.title ?? null,
+      hasTear: Boolean(tear),
+    };
   });
 }
 

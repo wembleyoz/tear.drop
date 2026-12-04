@@ -1,11 +1,15 @@
 "use client";
 
-// A saved conversation, to read, with the way back into it.
+// A saved conversation, to read, with the way back into it and the way to delete it.
 
+import { useRouter } from "next/navigation";
+import { useState } from "react";
 import type { ConversationDetail } from "@/lib/records";
+import { markDataChanged } from "../../chat-storage";
 import { Item } from "../../chat-parts";
+import ConfirmDelete from "../../confirm-delete";
 import { sayDayAndTime } from "../../dates";
-import { useAccountRecord } from "../../use-account-record";
+import { requestDeletion, useAccountRecord } from "../../use-account-record";
 import SignedIn from "../signed-in";
 import Continue from "./continue";
 
@@ -21,6 +25,22 @@ function Transcript({ id }: { id: string }) {
   const { data, missing, problem, retry } = useAccountRecord<ConversationDetail>(
     `/api/conversations/${encodeURIComponent(id)}`,
   );
+  const router = useRouter();
+  const [failed, setFailed] = useState("");
+
+  async function remove() {
+    setFailed("");
+    const error = await requestDeletion(`/api/conversations/${encodeURIComponent(id)}`);
+    if (error) {
+      setFailed(error);
+      return false;
+    }
+    // The menu and a chat that holds this conversation read again.
+    markDataChanged();
+    router.push("/rozmowy");
+    return true;
+  }
+
   if (missing) return <p className="lead" role="status">Nie ma takiej rozmowy.</p>;
   if (problem) {
     return (
@@ -33,6 +53,7 @@ function Transcript({ id }: { id: string }) {
   if (!data) return <p className="lead">Chwila…</p>;
   return (
     <>
+      {data.title && <h2 className="called">{data.title}</h2>}
       <p className="lead">{sayDayAndTime(data.at)}</p>
       <div className="transcript">
         {data.items.map((item, i) => (
@@ -40,6 +61,18 @@ function Transcript({ id }: { id: string }) {
         ))}
       </div>
       {data.ended ? <p className="lead">Ta rozmowa doszła do swojego końca. Można ją tylko czytać.</p> : <Continue id={id} />}
+      <div className="form">
+        {failed && <p className="problem" role="alert">{failed}</p>}
+        <ConfirmDelete
+          label="Usuń rozmowę"
+          question={`Usunąć tę rozmowę razem z jej zapisem po stronie Anthropic?${
+            data.items.some((item) => item.kind === "tear") ? " Łzy z niej zostaną na stronie „Twoje łzy”." : ""
+          } Tego nie da się cofnąć.`}
+          keep="Zostaw"
+          confirm="Usuń rozmowę"
+          onConfirm={remove}
+        />
+      </div>
     </>
   );
 }

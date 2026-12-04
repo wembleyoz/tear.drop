@@ -75,7 +75,7 @@ function Saved() {
             {group.entries.map(({ item, when }) => (
               <li key={item.id}>
                 <NavLink href={`/rozmowy/${item.id}`} className="entry">
-                  <span className="name">{item.cardTitle ?? "Rozmowa bez karty"}</span>
+                  <span className="name">{item.title ?? item.cardTitle ?? "Rozmowa"}</span>
                   <span className="when">{when}</span>
                   {item.hasTear && (
                     <>

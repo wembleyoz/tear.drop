@@ -38,6 +38,8 @@ export const conversations = pgTable(
     agentSessionId: text("agent_session_id").notNull().unique(),
     createdAt: moment("created_at").notNull().defaultNow(),
     endedAt: moment("ended_at"),
+    /** A few words naming the conversation, given by Claude after its first message. */
+    title: text("title").$type<Sealed>(),
   },
   (t) => [index("conversations_user_created_idx").on(t.userId, t.createdAt)],
 );

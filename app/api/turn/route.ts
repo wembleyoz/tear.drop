@@ -7,6 +7,8 @@ import { config } from "@/lib/config";
 import { jsonError, sameOrigin } from "@/lib/guard";
 import { recordTurn } from "@/lib/record";
 import { writerFor } from "@/lib/saving";
+import { titleFor } from "@/lib/title";
+import { logFailure } from "@/lib/log";
 import { sessionFromToken } from "@/lib/token";
 import { runTurn, type UiEvent } from "@/lib/witness";
 
@@ -32,6 +34,11 @@ export async function POST(request: Request) {
   }
 
   const writer = await writerFor(sessionId);
+  // An untitled saved conversation is named from this message while the Witness answers. It is
+  // waited for before the stream closes, so the history the browser reads next already has it.
+  const naming = writer?.keepsConversation
+    ? writer.name(() => titleFor(text)).catch((error) => logFailure("naming a conversation", error))
+    : null;
 
   const encoder = new TextEncoder();
   const stream = new ReadableStream({
@@ -58,6 +65,7 @@ export async function POST(request: Request) {
           emit({ type: "error", message: "Coś przerwało rozmowę. Spróbuj napisać jeszcze raz." });
         }
       } finally {
+        await naming;
         if (open) controller.close();
       }
     },

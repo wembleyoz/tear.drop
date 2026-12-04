@@ -28,6 +28,7 @@ export function seal(plain: string, context: string): Sealed {
 // The contexts of the stored values: whose it is, and which row.
 export const tearContext = (userId: string, tearId: string) => `tear:${userId}:${tearId}`;
 export const itemContext = (conversationId: string, position: number) => `item:${conversationId}:${position}`;
+export const titleContext = (userId: string, conversationId: string) => `title:${userId}:${conversationId}`;
 
 /** Throws when the value was changed, belongs to another context or was sealed with another key.
  *  The error never carries any of the content. */

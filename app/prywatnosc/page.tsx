@@ -50,8 +50,9 @@ export default function PrivacyPage() {
         <h3>Zapis rozmów i łez</h3>
         <p>
           Tylko po zalogowaniu i wyraźnej zgodzie (art. 6 ust. 1 lit. a i art. 9 ust. 2 lit. a RODO). Zapisywane są
-          wiadomości, odpowiedzi Świadka, karty i łzy, w bazie Neon w Unii Europejskiej (Frankfurt). Treść rozmów i
-          zdania łez są szyfrowane przez stronę przed zapisem (AES-256-GCM). Nie są szyfrowane dane porządkowe:
+          wiadomości, odpowiedzi Świadka, karty i łzy oraz krótki tytuł rozmowy, który model Claude nadaje jej na
+          podstawie Twojej pierwszej wiadomości, w bazie Neon w Unii Europejskiej (Frankfurt). Treść i tytuły rozmów
+          oraz zdania łez są szyfrowane przez stronę przed zapisem (AES-256-GCM). Nie są szyfrowane dane porządkowe:
           identyfikatory, daty, rodzaj wpisu i to, z której karty jest łza. Prowadzący stronę ma bazę i klucz, więc
           technicznie może odczytać treść.
         </p>
