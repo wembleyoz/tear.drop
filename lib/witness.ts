@@ -166,7 +166,9 @@ async function runTool(sessionId: string, name: string, input: Record<string, un
       const card = await currentCard(sessionId);
       if (!card) {
         return [
-          "W tej rozmowie nie ma bieżącej karty, więc nie ma czego pokazać. Nie cytuj Ewangelii z pamięci.",
+          "Aplikacja zapisała zdanie jako łzę. W tej rozmowie nie było karty, więc łza zostaje bez Ewangelii i afirmacji, " +
+            "i tak jest dobrze: nie cytuj ich z pamięci i nie proponuj karty, żeby coś do niej dodać. Zapisu nie musisz " +
+            "potwierdzać. Jeśli coś piszesz, to najwyżej jedno krótkie zdanie, które oddaje człowiekowi jego własne zdanie.",
           [{ type: "tear", ...tearForUi(sentence) }],
         ];
       }
