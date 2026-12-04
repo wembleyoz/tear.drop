@@ -10,6 +10,7 @@ import type { ConversationSummary } from "@/lib/records";
 import { useDataRevision, useHistoryRevision } from "./chat-storage";
 import { groupByDay } from "./dates";
 import Drop from "./drop";
+import Install from "./install";
 import { useAccountRecord } from "./use-account-record";
 
 /** A link that knows whether its page is the one on screen. The address of some pages is known only
@@ -101,6 +102,7 @@ export function MenuLinks() {
       {session && <NavLink href="/rozmowy">Wszystkie rozmowy</NavLink>}
       {session && <NavLink href="/ustawienia">Ustawienia</NavLink>}
       <NavLink href="/prywatnosc">Prywatność</NavLink>
+      <Install />
     </nav>
   );
 }

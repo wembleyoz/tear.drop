@@ -212,6 +212,19 @@ button.icon svg { width: 1.3rem; height: 1.3rem; fill: none; stroke: currentColo
 .links a { padding: 0.18rem 0.6rem; border-radius: 0.8rem; font-size: 1.02rem; text-decoration: none; color: var(--muted); }
 .links a:hover { color: var(--parchment); background: #ffffff0c; }
 .links a[aria-current="page"] { color: var(--gold); }
+.install-button {
+  padding: 0.18rem 0.6rem;
+  font: inherit;
+  font-size: 1.02rem;
+  text-align: left;
+  color: var(--gold-soft);
+  background: none;
+  border: 0;
+  border-radius: 0.8rem;
+  cursor: pointer;
+}
+.install-button:hover, .install-button:focus-visible { color: var(--gold); background: #ffffff0c; outline: none; }
+.install-help { margin: 0.2rem 0.6rem 0.4rem; font-size: 0.9rem; line-height: 1.45; color: var(--muted); text-wrap: pretty; }
 
 .account {
   display: flex;
