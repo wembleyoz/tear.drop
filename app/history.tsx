@@ -99,6 +99,7 @@ export function MenuLinks() {
     <nav className="links" aria-label="Strony">
       <NavLink href="/lzy">Twoje łzy</NavLink>
       <NavLink href="/dni">Karty dni</NavLink>
+      <NavLink href="/talia">Talia</NavLink>
       {session && <NavLink href="/rozmowy">Wszystkie rozmowy</NavLink>}
       {session && <NavLink href="/ustawienia">Ustawienia</NavLink>}
       <NavLink href="/prywatnosc">Prywatność</NavLink>

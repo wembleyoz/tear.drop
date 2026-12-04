@@ -660,3 +660,28 @@ main::-webkit-scrollbar-thumb, .entries::-webkit-scrollbar-thumb { background: #
 }
 .day-highlight-actions .talk:hover, .day-highlight-actions .talk:focus-visible { border-color: var(--gold-soft); outline: none; }
 .day-highlight-actions .day-tear .drop { width: 1.1rem; }
+
+/* Talia: every card as a small arched window, tinted by its group. */
+.deck-group { max-width: 46rem; margin: 0 auto; }
+.deck-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); gap: 0.8rem; margin: 0.6rem 0 0; padding: 0; list-style: none; }
+.mini-card {
+  --tint: #d8bd8426;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 1.3rem 0.8rem 1rem;
+  text-align: center;
+  background: linear-gradient(175deg, var(--tint), transparent 75%), var(--glass);
+  border: 1px solid var(--gold-line);
+  border-radius: 5rem 5rem 1rem 1rem;
+}
+.mini-card[data-group="roots"] { --tint: #2b4bab5c; }
+.mini-card[data-group="flow"] { --tint: #2b7a9445; }
+.mini-card[data-group="void"] { --tint: #05040a80; }
+.mini-card[data-group="light"] { --tint: #a68a3a4d; }
+.mini-card[data-group="archetypes"] { --tint: #6d2f9c5c; }
+.mini-card[data-group="script"] { --tint: #96303f4d; }
+.mini-card .letter { font-family: var(--hebrew); font-size: 1.8rem; line-height: 1; color: var(--gold); text-shadow: 0 0 0.9rem #f0d79455; }
+.mini-card .title { margin-top: 0.2rem; font-family: var(--display); font-size: 0.82rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--parchment); }
+.mini-card .motto { font-style: italic; font-size: 0.92rem; line-height: 1.4; color: var(--muted); text-wrap: balance; }

@@ -130,6 +130,22 @@ export function cardForUi(card: Card): UiCard {
   };
 }
 
+/** The whole deck as the person may see it: groups in deck order, each with its cards. */
+export function deckForUi(): { id: string; name: string; name_pl: string; cards: UiCard[] }[] {
+  return [...groups.values()]
+    .sort((a, b) => a.order - b.order)
+    .map((g) => ({
+      id: g.id,
+      name: g.name,
+      name_pl: g.name_pl,
+      cards: cards
+        .filter((c) => c.group === g.id)
+        .sort((a, b) => a.order - b.order)
+        .map(cardForUi),
+    }))
+    .filter((g) => g.cards.length > 0);
+}
+
 export type UiTear = {
   sentence: string;
   /** Which card the texts below come from. A saved tear keeps only this and the sentence. */
