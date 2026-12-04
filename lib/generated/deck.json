@@ -3,8 +3,8 @@
   "name": "Teardrop",
   "essence": "Łza, która nie płynie z bólu, tylko z rozpoznania prawdy.",
   "gospel_translation": {
-   "status": "roboczy",
-   "note": "Cytaty w polu gospel to przekład roboczy, bliski oryginałowi, ale nie przepisany z żadnego wydania. Przed drukiem trzeba wybrać przekład (np. Biblia Tysiąclecia, Biblia Paulistów) i uzyskać zgodę wydawcy albo zostać przy własnym przekładzie."
+   "status": "Biblia Tysiąclecia",
+   "note": "Cytaty w polu gospel pochodzą dosłownie z Biblii Tysiąclecia. 4 grudnia 2026 każdy z 52 fragmentów został sprawdzony słowo w słowo z tekstem BT: skróty oznacza (...), a słowa w nawiasach kwadratowych dodał tłumacz BT. Prawa do przekładu ma Wydawnictwo Pallottinum: przed drukiem i szerszą publikacją trzeba uzyskać jego zgodę."
   },
   "groups": [
    {
@@ -959,7 +959,7 @@
     "Przestrzeń wokół jako nienazwana"
    ],
    "gospel": {
-    "text": "Z królestwem Bożym jest tak, jak gdyby ktoś wrzucił ziarno w ziemię. Czy śpi, czy czuwa, ziarno kiełkuje i rośnie, a on sam nie wie jak.",
+    "text": "Z królestwem Bożym dzieje się tak, jak gdyby ktoś nasienie wrzucił w ziemię. Czy śpi, czy czuwa, we dnie i w nocy nasienie kiełkuje i rośnie, on sam nie wie jak.",
     "ref": "Mk 4,26-27",
     "speaker": "Jezus",
     "note": "Ziarno rośnie w ukryciu, zanim ktokolwiek to zobaczy. Początek jest ukryty, ale prawdziwy."
@@ -994,7 +994,7 @@
     "Głębia, brak światła w górze"
    ],
    "gospel": {
-    "text": "Ziarno w żyznej ziemi to ci, którzy usłyszawszy słowo, zachowują je w szlachetnym i dobrym sercu i wydają owoc dzięki wytrwałości.",
+    "text": "Ziarno w żyznej ziemi oznacza tych, którzy wysłuchawszy słowa sercem szlachetnym i dobrym, zatrzymują je i wydają owoc przez swą wytrwałość.",
     "ref": "Łk 8,15",
     "speaker": "Jezus",
     "note": "Gleba nie jest bierna: zachowuje i przemienia, a owoc przychodzi przez wytrwałość."
@@ -1029,7 +1029,7 @@
     "Motyw morza lub żywiołów wokół"
    ],
    "gospel": {
-    "text": "Trwajcie we Mnie, a Ja w was.",
+    "text": "Wytrwajcie we Mnie, a Ja [będę trwał] w was.",
     "ref": "J 15,4",
     "speaker": "Jezus",
     "note": "Trwanie, które nie jest zatrzymaniem, tylko zakotwiczeniem w Kimś większym niż emocje."
@@ -1064,7 +1064,7 @@
     "Półcień i połysk"
    ],
    "gospel": {
-    "text": "Ile razy chciałem zgromadzić twoje dzieci, jak ptak zbiera swoje pisklęta pod skrzydła, a nie chcieliście.",
+    "text": "Ile razy chciałem zgromadzić twoje dzieci, jak ptak swe pisklęta zbiera pod skrzydła, a nie chcieliście.",
     "ref": "Mt 23,37",
     "speaker": "Jezus",
     "note": "Obie strony karty w jednym zdaniu: osłona, która chroni, i zamknięcie, które nie pozwala się zgromadzić."
@@ -1099,7 +1099,7 @@
     "Promieniowanie od środka"
    ],
    "gospel": {
-    "text": "Królestwo Boże jest pośród was.",
+    "text": "Oto bowiem królestwo Boże pośród was jest.",
     "ref": "Łk 17,21",
     "speaker": "Jezus",
     "note": "To, co najważniejsze, jest ukryte w środku, a nie słabe. Greckie entos hymon można czytać także: w was."
@@ -1134,7 +1134,7 @@
     "Rzeźba lub wyryty symbol"
    ],
    "gospel": {
-    "text": "Kamień, który odrzucili budujący, stał się kamieniem węgielnym.",
+    "text": "Ten kamień, który odrzucili budujący, stał się głowicą węgła.",
     "ref": "Mt 21,42",
     "speaker": "Jezus",
     "note": "Ciężar, który ktoś odrzucił, staje się fundamentem."
@@ -1169,7 +1169,7 @@
     "Kierunek w ruchu"
    ],
    "gospel": {
-    "text": "Ja jestem krzewem winnym, wy latoroślami. Kto trwa we Mnie, a Ja w nim, ten przynosi owoc obfity.",
+    "text": "Ja jestem krzewem winnym, wy - latoroślami. Kto trwa we Mnie, a Ja w nim, ten przynosi owoc obfity.",
     "ref": "J 15,5",
     "speaker": "Jezus",
     "note": "Afirmacja karty mówi: jestem gałęzią, ale pamiętam korzeń. To jest ten korzeń."
@@ -1204,7 +1204,7 @@
     "Światło rozchodzące się przez strukturę"
    ],
    "gospel": {
-    "text": "Ziarnko gorczycy jest najmniejsze ze wszystkich nasion, a gdy wyrośnie, staje się drzewem, tak że ptaki niebieskie przylatują i gnieżdżą się na jego gałęziach.",
+    "text": "Królestwo niebieskie podobne jest do ziarnka gorczycy (...). Jest ono najmniejsze ze wszystkich nasion, lecz gdy wyrośnie, (...) staje się drzewem, tak że ptaki przylatują z powietrza i gnieżdżą się na jego gałęziach.",
     "ref": "Mt 13,31-32",
     "speaker": "Jezus",
     "note": "Drzewo, które wyrasta z ziemi i przyjmuje ptaki nieba: łączy niebo i ziemię."
@@ -1239,8 +1239,8 @@
     "Elementy przejrzystości"
    ],
    "gospel": {
-    "text": "Kto we Mnie wierzy, z jego wnętrza popłyną strumienie wody żywej.",
-    "ref": "J 7,38",
+    "text": "Jeśli ktoś jest spragniony, a wierzy we Mnie - niech przyjdzie do Mnie i pije! Jak rzekło Pismo: Strumienie wody żywej popłyną z jego wnętrza.",
+    "ref": "J 7,37-38",
     "speaker": "Jezus",
     "note": "Strumień wypływa z wnętrza i nie musi znać celu, by był święty."
    },
@@ -1309,7 +1309,7 @@
     "Fale odchodzące"
    ],
    "gospel": {
-    "text": "Pójdźcie sami osobno na miejsce pustynne i odpocznijcie nieco.",
+    "text": "Pójdźcie wy sami osobno na miejsce pustynne i wypocznijcie nieco!",
     "ref": "Mk 6,31",
     "speaker": "Jezus",
     "note": "Wycofanie, które nie jest ucieczką, tylko troską i zebraniem sił."
@@ -1344,7 +1344,7 @@
     "Delikatność"
    ],
    "gospel": {
-    "text": "Wiatr wieje tam, gdzie chce, i słyszysz jego szum, ale nie wiesz, skąd przychodzi i dokąd idzie. Tak jest z każdym, kto narodził się z Ducha.",
+    "text": "Wiatr wieje tam, gdzie chce, i szum jego słyszysz, lecz nie wiesz, skąd przychodzi i dokąd podąża. Tak jest z każdym, który narodził się z Ducha.",
     "ref": "J 3,8",
     "speaker": "Jezus",
     "note": "Utrata kontroli, która nie jest upadkiem, tylko oddaniem się prowadzeniu Ducha."
@@ -1379,7 +1379,7 @@
     "Światło wśród chaosu"
    ],
    "gospel": {
-    "text": "Zabierzcie to stąd, a z domu mojego Ojca nie róbcie targowiska!",
+    "text": "Weźcie to stąd, a nie róbcie z domu mego Ojca targowiska!",
     "ref": "J 2,16",
     "speaker": "Jezus",
     "note": "Jezus też pozwala się porwać świętej sile. Gniew, który oczyszcza."
@@ -1414,7 +1414,7 @@
     "Motyw powietrza lub głosu"
    ],
    "gospel": {
-    "text": "Co mówię wam w ciemności, powiedzcie na świetle, a co słyszycie na ucho, głoście na dachach.",
+    "text": "Co mówię wam w ciemności, powtarzajcie na świetle, a co słyszycie na ucho, rozgłaszajcie na dachach!",
     "ref": "Mt 10,27",
     "speaker": "Jezus",
     "note": "Najcichszy szept niesie prawdę, która ma wybrzmieć."
@@ -1484,7 +1484,7 @@
     "Symbol yin-yang lub odbicia"
    ],
    "gospel": {
-    "text": "Wtedy Pan obrócił się i spojrzał na Piotra. (...) Piotr wyszedł na zewnątrz i gorzko zapłakał.",
+    "text": "A Pan obrócił się i spojrzał na Piotra. (...) Wyszedł na zewnątrz i gorzko zapłakał.",
     "ref": "Łk 22,61-62",
     "speaker": "Ewangelista",
     "note": "Spotkanie z tym, czego się wyparliśmy. Pierwsza łza rozpoznania w Ewangelii."
@@ -1519,7 +1519,7 @@
     "Tło: cisza, przestrzeń"
    ],
    "gospel": {
-    "text": "Marto, Marto, martwisz się i niepokoisz o wiele rzeczy, a potrzeba tylko jednego. Maria wybrała najlepszą cząstkę, której nie będzie pozbawiona.",
+    "text": "Marto, Marto, troszczysz się i niepokoisz o wiele, a potrzeba tylko jednego. Maria obrała najlepszą cząstkę, której nie będzie pozbawiona.",
     "ref": "Łk 10,41-42",
     "speaker": "Jezus",
     "note": "Maria siedzi u stóp i słucha. Zatrzymanie, które jest ruchem do środka."
@@ -1589,7 +1589,7 @@
     "Warstwy niewidzialnego"
    ],
    "gospel": {
-    "text": "Tego, co Ja czynię, ty teraz nie rozumiesz, ale zrozumiesz później.",
+    "text": "Tego, co Ja czynię, ty teraz nie rozumiesz, ale później będziesz to wiedział.",
     "ref": "J 13,7",
     "speaker": "Jezus",
     "note": "Nie widzisz, ale jesteś prowadzony. Zrozumienie przyjdzie później."
@@ -1624,7 +1624,7 @@
     "Biel i czerń"
    ],
    "gospel": {
-    "text": "Modląc się, nie bądźcie gadatliwi (...). Wie bowiem Ojciec wasz, czego wam potrzeba, zanim Go poprosicie.",
+    "text": "Na modlitwie nie bądźcie gadatliwi jak poganie. (...) Albowiem wie Ojciec wasz, czego wam potrzeba, wpierw zanim Go poprosicie.",
     "ref": "Mt 6,7-8",
     "speaker": "Jezus",
     "note": "Cisza nie jest brakiem. To obecność, która nie potrzebuje słów."
@@ -1659,7 +1659,7 @@
     "Osamotniony krajobraz"
    ],
    "gospel": {
-    "text": "Pozostańcie w mieście, aż zostaniecie przyobleczeni mocą z wysoka.",
+    "text": "Wy zaś pozostańcie w mieście, aż będziecie przyobleczeni mocą z wysoka.",
     "ref": "Łk 24,49",
     "speaker": "Jezus",
     "note": "Bezruch przed Pięćdziesiątnicą: cisza przed ogniem. Litera karty, Shin, to właśnie ogień."
@@ -1694,7 +1694,7 @@
     "Warstwa między światami"
    ],
    "gospel": {
-    "text": "Jeszcze wiele mam wam do powiedzenia, ale teraz nie możecie tego unieść.",
+    "text": "Jeszcze wiele mam wam do powiedzenia, ale teraz [jeszcze] znieść nie możecie.",
     "ref": "J 16,12",
     "speaker": "Jezus",
     "note": "Zasłona jest po coś: chroni przed tym, czego jeszcze nie da się unieść."
@@ -1729,7 +1729,7 @@
     "Motyw zorzy, promieni"
    ],
    "gospel": {
-    "text": "Światło w ciemności świeci, a ciemność go nie ogarnęła.",
+    "text": "A światłość w ciemności świeci i ciemność jej nie ogarnęła.",
     "ref": "J 1,5",
     "speaker": "Ewangelista",
     "note": "Pierwsze światło po ciemności, z prologu Jana, który zaczyna się od Początku, jak Alef."
@@ -1976,7 +1976,7 @@
     "Kolory: złamana biel, róż, głęboka czerń"
    ],
    "gospel": {
-    "text": "Panie, nie jestem godzien, abyś wszedł pod mój dach, ale powiedz tylko słowo, a mój sługa będzie uzdrowiony.",
+    "text": "Panie, nie jestem godzien, abyś wszedł pod dach mój, ale powiedz tylko słowo, a mój sługa odzyska zdrowie.",
     "ref": "Mt 8,8",
     "speaker": "Setnik",
     "note": "Źródło hasła karty. Słowa setnika, które Kościół powtarza przed Komunią."
@@ -2087,7 +2087,7 @@
     "Kolory: granat, fiolet, gołębia szarość"
    ],
    "gospel": {
-    "text": "Ty, gdy chcesz się modlić, wejdź do swej izdebki, zamknij drzwi i módl się do Ojca twego, który jest w ukryciu.",
+    "text": "Ty zaś, gdy chcesz się modlić, wejdź do swej izdebki, zamknij drzwi i módl się do Ojca twego, który jest w ukryciu.",
     "ref": "Mt 6,6",
     "speaker": "Jezus",
     "note": "Komnata ciszy. Wejdź. Nikt cię nie szuka."
@@ -2161,7 +2161,7 @@
     "Kolory: ciemna czerwień, stal, głęboki błękit"
    ],
    "gospel": {
-    "text": "Ktoś Mnie dotknął, bo poczułem, że moc wyszła ode Mnie.",
+    "text": "Ktoś się Mnie dotknął, bo poznałem, że moc wyszła ode Mnie.",
     "ref": "Łk 8,46",
     "speaker": "Jezus",
     "note": "Ruch ukryty pod powierzchnią, którego nikt nie widział, a Jezus poczuł. Czujesz to?"
@@ -2198,7 +2198,7 @@
     "Kolory: purpura, czerwień, czysta biel"
    ],
    "gospel": {
-    "text": "Przyszedłem rzucić ogień na ziemię i jakże pragnę, by już zapłonął.",
+    "text": "Przyszedłem rzucić ogień na ziemię i jakże bardzo pragnę, żeby on już zapłonął.",
     "ref": "Łk 12,49",
     "speaker": "Jezus",
     "note": "Ogień, który nie głaszcze, tylko wypala to, co fałszywe."
@@ -2235,7 +2235,7 @@
     "Kolory: złoto, biel, indygo"
    ],
    "gospel": {
-    "text": "Wtedy Jezus spojrzał na niego z miłością.",
+    "text": "Wtedy Jezus spojrzał z miłością na niego.",
     "ref": "Mk 10,21",
     "speaker": "Ewangelista",
     "note": "Patrzenie jako akt miłości, także wtedy, gdy prawda boli. Chwilę później młodzieniec odchodzi smutny."
@@ -2309,7 +2309,7 @@
     "Kolory: srebro, indygo, ametyst"
    ],
    "gospel": {
-    "text": "Czyż nie sprzedaje się dwóch wróbli za asa? A żaden z nich nie spadnie na ziemię bez woli waszego Ojca. U was zaś nawet włosy na głowie wszystkie są policzone.",
+    "text": "Czyż nie sprzedają dwóch wróbli za asa? A przecież żaden z nich bez woli Ojca waszego nie spadnie na ziemię. U was zaś nawet włosy na głowie wszystkie są policzone.",
     "ref": "Mt 10,29-30",
     "speaker": "Jezus",
     "note": "Wszystko jest ze sobą połączone, nawet to, co najmniejsze."
@@ -2346,7 +2346,7 @@
     "Kolory: biel, błękit, piaskowy beż"
    ],
    "gospel": {
-    "text": "Smutna jest moja dusza aż do śmierci. Zostańcie tu i czuwajcie ze Mną.",
+    "text": "Smutna jest moja dusza aż do śmierci; zostańcie tu i czuwajcie ze Mną!",
     "ref": "Mt 26,38",
     "speaker": "Jezus",
     "note": "Jezus nie prosi w Ogrójcu o działanie, tylko o obecność. Jestem przy tobie."
@@ -2383,7 +2383,7 @@
     "Kolory: srebro, błękit, czerń, światło księżyca"
    ],
    "gospel": {
-    "text": "Czemu widzisz drzazgę w oku swego brata, a belki we własnym oku nie dostrzegasz?",
+    "text": "Czemu to widzisz drzazgę w oku swego brata, a belki we własnym oku nie dostrzegasz?",
     "ref": "Mt 7,3",
     "speaker": "Jezus",
     "note": "To, co widzisz w drugim, mówi coś o tobie."
@@ -2420,10 +2420,10 @@
     "Kolory: złoto, czerń, granat"
    ],
    "gospel": {
-    "text": "Wtedy wszedł w siebie i powiedział: (...) Wstanę i pójdę do mojego ojca.",
+    "text": "Wtedy zastanowił się i rzekł: (...) Zabiorę się i pójdę do mego ojca.",
     "ref": "Łk 15,17-18",
     "speaker": "Jezus",
-    "note": "Syn marnotrawny najpierw wraca do siebie, a dopiero potem do domu. Brama do wewnątrz."
+    "note": "Syn marnotrawny najpierw wraca do siebie, a dopiero potem do domu. BT mówi „zastanowił się”, ale grecki tekst (eis heauton elthōn) znaczy dosłownie: przyszedł do siebie. Brama do wewnątrz."
    },
    "status": "draft"
   },
@@ -2494,7 +2494,7 @@
     "Kolory: mgła, grafit, błękit, srebro"
    ],
    "gospel": {
-    "text": "Już nie jestem na świecie, ale oni są na świecie, a Ja idę do Ciebie.",
+    "text": "Już nie jestem na świecie, ale oni są jeszcze na świecie, a Ja idę do Ciebie.",
     "ref": "J 17,11",
     "speaker": "Jezus",
     "note": "Jezus sam mówi z miejsca pomiędzy: już nie tam, jeszcze nie tutaj."
@@ -2531,7 +2531,7 @@
     "Kolory: miedź, czerwień, głęboka biel"
    ],
    "gospel": {
-    "text": "Moja nauka nie jest moja, ale Tego, który Mnie posłał.",
+    "text": "Moja nauka nie jest moją, lecz Tego, który Mnie posłał.",
     "ref": "J 7,16",
     "speaker": "Jezus",
     "note": "To nie ty jesteś przesłaniem, ale to przez ciebie przechodzi."
@@ -2568,7 +2568,7 @@
     "Kolory: czerń, złoto, ciemny szafir"
    ],
    "gospel": {
-    "text": "Szymonie, Szymonie, oto szatan domagał się, żeby was przesiać jak pszenicę. Ale Ja prosiłem za tobą, żeby nie ustała twoja wiara.",
+    "text": "Szymonie, Szymonie, oto szatan domagał się, żeby was przesiać jak pszenicę; ale Ja prosiłem za tobą, żeby nie ustała twoja wiara.",
     "ref": "Łk 22,31-32",
     "speaker": "Jezus",
     "note": "Piotr nie wiedział, że jest chroniony. Ale był."
@@ -2605,7 +2605,7 @@
     "Kolory: bursztyn, mosiądz, nocna czerń"
    ],
    "gospel": {
-    "text": "Niech nie wie twoja lewa ręka, co czyni prawa, aby twoja jałmużna pozostała w ukryciu. A twój Ojciec, który widzi w ukryciu, odda tobie.",
+    "text": "Niech nie wie lewa twoja ręka, co czyni prawa, aby twoja jałmużna pozostała w ukryciu. A Ojciec twój, który widzi w ukryciu, odda tobie.",
     "ref": "Mt 6,3-4",
     "speaker": "Jezus",
     "note": "Światło nie potrzebuje widza, by być prawdziwe."
@@ -2642,7 +2642,7 @@
     "Kolory: złoto, brąz, szmaragd, błękit głębi"
    ],
    "gospel": {
-    "text": "Po raz trzeci powiedział do niego: Szymonie, synu Jana, czy kochasz Mnie?",
+    "text": "Powiedział mu po raz trzeci: Szymonie, synu Jana, czy kochasz Mnie?",
     "ref": "J 21,17",
     "speaker": "Jezus",
     "note": "Trzy pytania nad jeziorem odpowiadają trzem zaparciom. Ten sam punkt, ale głębiej."
@@ -2679,7 +2679,7 @@
     "Kolory: brąz, czerń, ciemna zieleń, złote światło"
    ],
    "gospel": {
-    "text": "Jeżeli ziarno pszenicy, które wpadło w ziemię, nie obumrze, zostanie samo. Jeżeli zaś obumrze, przynosi plon obfity.",
+    "text": "Jeżeli ziarno pszenicy wpadłszy w ziemię nie obumrze, zostanie tylko samo, ale jeżeli obumrze, przynosi plon obfity.",
     "ref": "J 12,24",
     "speaker": "Jezus",
     "note": "Zanim wyrośniesz, musisz zniknąć."
@@ -2716,7 +2716,7 @@
     "Kolory: czerń, biel, subtelne złoto"
    ],
    "gospel": {
-    "text": "Zanim Abraham stał się, Ja jestem.",
+    "text": "Zanim Abraham stał się, JA JESTEM.",
     "ref": "J 8,58",
     "speaker": "Jezus",
     "note": "Tu Bóg już nie mówi. Tu jest. Imię Boga z krzewu gorejącego w ustach Jezusa."
@@ -2753,7 +2753,7 @@
     "Kolory: błękit, srebro, głęboka purpura"
    ],
    "gospel": {
-    "text": "Jezus powiedział do niej: Mario! A ona, odwróciwszy się, rzekła do Niego po hebrajsku: Rabbuni!",
+    "text": "Jezus rzekł do niej: Mario! A ona obróciwszy się powiedziała do Niego po hebrajsku: Rabbuni, to znaczy: Nauczycielu!",
     "ref": "J 20,16",
     "speaker": "Jezus",
     "note": "Maria Magdalena płacze przy grobie i rozpoznaje Go, gdy słyszy swoje imię. Ta łza zna twoje imię."
