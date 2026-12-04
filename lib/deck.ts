@@ -132,6 +132,8 @@ export function cardForUi(card: Card): UiCard {
 
 export type UiTear = {
   sentence: string;
+  /** Which card the texts below come from. A saved tear keeps only this and the sentence. */
+  card_id?: string;
   card_title?: string;
   gospel_text?: string;
   gospel_ref?: string;
@@ -144,6 +146,7 @@ export function tearForUi(sentence: string, card?: Card): UiTear {
   if (!card) return { sentence };
   return {
     sentence,
+    card_id: card.id,
     card_title: card.title,
     gospel_text: card.gospel?.text,
     gospel_ref: card.gospel?.ref,

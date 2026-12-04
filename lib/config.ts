@@ -19,6 +19,18 @@ export const config = {
   /** Signs session tokens, so a browser can only continue a session this server started for it. */
   sessionSecret: () => required("TEARDROP_SESSION_SECRET"),
 
+  /** Pooled connection, used by the app. Migrations use DATABASE_URL_UNPOOLED (drizzle.config.ts). */
+  databaseUrl: () => required("DATABASE_URL"),
+  /** Neon Auth of the same database branch, and the secret that signs its cached session cookie. */
+  authBaseUrl: () => required("NEON_AUTH_BASE_URL"),
+  authCookieSecret: () => required("NEON_AUTH_COOKIE_SECRET"),
+  /** Encrypts saved private content (lib/crypto.ts): 32 random bytes, base64. */
+  dataKey: () => {
+    const key = Buffer.from(required("TEARDROP_DATA_KEY"), "base64");
+    if (key.length !== 32) throw new Error("TEARDROP_DATA_KEY must be 32 bytes, base64 encoded");
+    return key;
+  },
+
   /** Set to 0 to switch the chat off at once. The text pages for other assistants keep working. */
   chatEnabled: () => process.env.TEARDROP_CHAT_ENABLED !== "0",
 

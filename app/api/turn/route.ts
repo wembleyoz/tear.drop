@@ -1,8 +1,11 @@
 // POST /api/turn { token, text }: sends one message to the Witness and streams the reply back
-// as Server-Sent Events (see UiEvent in lib/witness.ts).
+// as Server-Sent Events (see UiEvent in lib/witness.ts). For a signed-in person who agreed to saving,
+// the turn is saved on the way, and the X-Teardrop-Saved header says so.
 
 import { config } from "@/lib/config";
 import { jsonError, sameOrigin } from "@/lib/guard";
+import { recordTurn } from "@/lib/record";
+import { writerFor } from "@/lib/saving";
 import { sessionFromToken } from "@/lib/token";
 import { runTurn, type UiEvent } from "@/lib/witness";
 
@@ -27,6 +30,8 @@ export async function POST(request: Request) {
     return jsonError(413, `Wiadomość jest za długa (najwyżej ${config.maxMessageChars()} znaków).`);
   }
 
+  const writer = await writerFor(sessionId);
+
   const encoder = new TextEncoder();
   const stream = new ReadableStream({
     async start(controller) {
@@ -40,11 +45,17 @@ export async function POST(request: Request) {
         }
       };
       try {
-        for await (const event of runTurn(sessionId, text)) emit(event);
+        const turn = runTurn(sessionId, text);
+        for await (const event of writer ? recordTurn(text, turn, writer) : turn) emit(event);
       } catch (error) {
         // Never log the person's message: only the error itself.
         console.error("turn failed:", (error as Error).message);
-        emit({ type: "error", message: "Coś przerwało rozmowę. Spróbuj napisać jeszcze raz." });
+        // A session deleted since, for example from another device, will never answer again.
+        if ((error as { status?: unknown }).status === 404) {
+          emit({ type: "error", ended: true, message: "Ta rozmowa została usunięta. Możesz zacząć nową." });
+        } else {
+          emit({ type: "error", message: "Coś przerwało rozmowę. Spróbuj napisać jeszcze raz." });
+        }
       } finally {
         if (open) controller.close();
       }
@@ -59,6 +70,7 @@ export async function POST(request: Request) {
       "Content-Type": "text/event-stream; charset=utf-8",
       "Cache-Control": "no-store, no-transform",
       "X-Accel-Buffering": "no",
+      "X-Teardrop-Saved": writer ? "1" : "0",
     },
   });
 }

@@ -1,0 +1,203 @@
+// Saved conversations. Every query is limited to the user id taken from the server-side session:
+// an agent session id alone never opens or changes anything.
+
+import { and, asc, desc, eq, isNull, max } from "drizzle-orm";
+import type { ChatItem, SavedConversation } from "../chat-items";
+import { itemContext, seal, tearContext, unseal } from "../crypto";
+import { cardForUi, getCard, tearForUi } from "../deck";
+import type { Entry, TurnWriter } from "../record";
+import type { ConversationDetail, ConversationSummary } from "../records";
+import { consentStatus, whileConsented } from "./consents";
+import { db } from "./client";
+import { conversationItems, conversations, tears } from "./schema";
+import { queueRemovals } from "./session-removals";
+import { insertTear } from "./tears";
+
+/** What an item's encrypted payload holds, by kind. */
+type Payload = { text?: string; cardId?: string; tearId?: string };
+
+const own = (userId: string, agentSessionId: string) =>
+  and(eq(conversations.userId, userId), eq(conversations.agentSessionId, agentSessionId));
+
+/** Records that this conversation belongs to this user, if they agree to saving. */
+export async function startConversation(userId: string, agentSessionId: string): Promise<boolean> {
+  const started = await whileConsented(userId, async (tx) => {
+    await tx.insert(conversations).values({ userId, agentSessionId }).onConflictDoNothing();
+    return true;
+  });
+  return started ?? false;
+}
+
+async function addEntry(userId: string, conversationId: string, entry: Entry): Promise<boolean> {
+  const added = await whileConsented(userId, async (tx) => {
+    const [conversation] = await tx
+      .select({ id: conversations.id })
+      .from(conversations)
+      .where(and(eq(conversations.id, conversationId), eq(conversations.userId, userId)))
+      .for("update");
+    if (!conversation) return false;
+
+    const [{ last }] = await tx
+      .select({ last: max(conversationItems.position) })
+      .from(conversationItems)
+      .where(eq(conversationItems.conversationId, conversationId));
+    const position = last === null ? 0 : last + 1;
+
+    let payload: Payload;
+    if (entry.kind === "tear") {
+      // The sentence lives in tears only, so deleting the tear really removes it.
+      payload = { tearId: await insertTear(tx, userId, { conversationId, sentence: entry.sentence, cardId: entry.cardId }) };
+    } else {
+      payload = entry.kind === "card" ? { cardId: entry.cardId } : { text: entry.text };
+    }
+    await tx.insert(conversationItems).values({
+      conversationId,
+      position,
+      kind: entry.kind,
+      payload: seal(JSON.stringify(payload), itemContext(conversationId, position)),
+    });
+    return true;
+  });
+  return added ?? false;
+}
+
+export async function endConversation(userId: string, conversationId: string): Promise<boolean> {
+  const ended = await whileConsented(userId, async (tx) => {
+    await tx
+      .update(conversations)
+      .set({ endedAt: new Date() })
+      .where(and(eq(conversations.id, conversationId), eq(conversations.userId, userId), isNull(conversations.endedAt)));
+    return true;
+  });
+  return ended ?? false;
+}
+
+/** A writer for this conversation, or null when it is not this user's or consent does not stand. */
+export async function conversationWriter(userId: string, agentSessionId: string): Promise<TurnWriter | null> {
+  const [found] = await db().select({ id: conversations.id }).from(conversations).where(own(userId, agentSessionId));
+  if (!found || !(await consentStatus(userId)).given) return null;
+  return {
+    add: (entry) => addEntry(userId, found.id, entry),
+    end: () => endConversation(userId, found.id),
+  };
+}
+
+type ItemRow = typeof conversationItems.$inferSelect;
+
+const openItem = (row: ItemRow): Payload => JSON.parse(unseal(row.payload, itemContext(row.conversationId, row.position)));
+
+/** A conversation's items as the screen shows them. The caller has checked whose it is. */
+async function readItems(userId: string, conversationId: string): Promise<ChatItem[]> {
+  const rows = await db()
+    .select()
+    .from(conversationItems)
+    .where(eq(conversationItems.conversationId, conversationId))
+    .orderBy(asc(conversationItems.position));
+  const savedTears = await db()
+    .select()
+    .from(tears)
+    .where(and(eq(tears.conversationId, conversationId), eq(tears.userId, userId)));
+  const tearById = new Map(savedTears.map((t) => [t.id, t]));
+
+  return rows.flatMap((row): ChatItem[] => {
+    const payload = openItem(row);
+    switch (row.kind) {
+      case "person":
+        return [{ kind: "person", text: payload.text ?? "" }];
+      case "witness":
+        return [{ kind: "witness", id: `saved-${row.position}`, text: payload.text ?? "", final: true }];
+      case "card": {
+        const card = getCard(payload.cardId ?? "");
+        return card ? [{ kind: "card", card: cardForUi(card) }] : [];
+      }
+      case "tear": {
+        const tear = tearById.get(payload.tearId ?? "");
+        if (!tear) return []; // deleted since
+        const sentence = unseal(tear.sentence, tearContext(userId, tear.id));
+        return [{ kind: "tear", tear: tearForUi(sentence, tear.cardId ? getCard(tear.cardId) : undefined) }];
+      }
+    }
+  });
+}
+
+/** The saved conversation behind an agent session, or null when this user has none. */
+export async function readConversation(userId: string, agentSessionId: string): Promise<SavedConversation | null> {
+  const [found] = await db()
+    .select({ id: conversations.id, endedAt: conversations.endedAt })
+    .from(conversations)
+    .where(own(userId, agentSessionId));
+  if (!found) return null;
+  return { items: await readItems(userId, found.id), ended: found.endedAt !== null };
+}
+
+const ownById = (userId: string, conversationId: string) =>
+  and(eq(conversations.id, conversationId), eq(conversations.userId, userId));
+
+/** What continuing a saved conversation needs, or null when this user has none by that id. */
+export async function findToContinue(userId: string, conversationId: string) {
+  const [found] = await db()
+    .select({ agentSessionId: conversations.agentSessionId, endedAt: conversations.endedAt })
+    .from(conversations)
+    .where(ownById(userId, conversationId));
+  return found ? { agentSessionId: found.agentSessionId, ended: found.endedAt !== null } : null;
+}
+
+/** One saved conversation for reading, or null when this user has none by that id. */
+export async function readConversationById(userId: string, conversationId: string): Promise<ConversationDetail | null> {
+  const [found] = await db()
+    .select({ createdAt: conversations.createdAt, endedAt: conversations.endedAt })
+    .from(conversations)
+    .where(ownById(userId, conversationId));
+  if (!found) return null;
+  return {
+    id: conversationId,
+    at: found.createdAt.toISOString(),
+    ended: found.endedAt !== null,
+    items: await readItems(userId, conversationId),
+  };
+}
+
+/** This user's conversations that hold anything, the newest first. A conversation's card is the one
+ *  its latest tear came from, or without a tear the last one drawn or opened. */
+export async function listConversations(userId: string): Promise<ConversationSummary[]> {
+  const rows = await db()
+    .select({ conversation: conversations, item: conversationItems })
+    .from(conversations)
+    .innerJoin(conversationItems, eq(conversationItems.conversationId, conversations.id))
+    .where(eq(conversations.userId, userId))
+    .orderBy(desc(conversations.createdAt), conversations.id, asc(conversationItems.position));
+  const savedTears = await db()
+    .select({ conversationId: tears.conversationId, cardId: tears.cardId })
+    .from(tears)
+    .where(eq(tears.userId, userId))
+    .orderBy(asc(tears.createdAt));
+  const latestTear = new Map(savedTears.map((t) => [t.conversationId, t]));
+
+  const drawn = new Map<string, string>();
+  const found = new Map<string, Date>();
+  for (const { conversation, item } of rows) {
+    found.set(conversation.id, conversation.createdAt);
+    if (item.kind !== "card") continue;
+    const card = getCard(openItem(item).cardId ?? "");
+    // Letter key cards are looked up beside the card in play, so they do not name a conversation.
+    if (card && card.group !== "script") drawn.set(conversation.id, card.id);
+  }
+  return [...found].map(([id, createdAt]) => {
+    const tear = latestTear.get(id);
+    const card = getCard(tear?.cardId ?? drawn.get(id) ?? "");
+    return { id, at: createdAt.toISOString(), cardTitle: card?.title ?? null, hasTear: Boolean(tear) };
+  });
+}
+
+/** Deletes one conversation and queues its agent session for deletion at Anthropic. Its tears stay,
+ *  no longer tied to it. False when this user has no such conversation. */
+export async function deleteConversation(userId: string, conversationId: string): Promise<boolean> {
+  return db().transaction(async (tx) => {
+    const gone = await tx
+      .delete(conversations)
+      .where(ownById(userId, conversationId))
+      .returning({ agentSessionId: conversations.agentSessionId, createdAt: conversations.createdAt });
+    await queueRemovals(tx, gone);
+    return gone.length > 0;
+  });
+}

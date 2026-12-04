@@ -3,32 +3,16 @@
 // Chat with the Teardrop Witness. The server holds the API key and answers the agent's tools;
 // this component only sends the person's words and renders what comes back.
 
-import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent, type ReactNode } from "react";
-import type { UiCard, UiTear } from "@/lib/deck";
+import Link from "next/link";
+import { useEffect, useEffectEvent, useLayoutEffect, useRef, useState, type FormEvent, type KeyboardEvent, type ReactNode } from "react";
+import { endedWithTear } from "@/lib/chat-items";
 import type { UiEvent } from "@/lib/witness";
-
-type Item =
-  | { kind: "person"; text: string }
-  | { kind: "witness"; id: string; text: string; final: boolean }
-  | { kind: "card"; card: UiCard }
-  | { kind: "tear"; tear: UiTear }
-  | { kind: "error"; text: string };
+import { Item } from "./chat-parts";
+import { keepTear, onNewChatWanted, TOKEN_KEY, touchHistory } from "./chat-storage";
+import TearsOffer from "./tears-offer";
+import { useConversation } from "./use-conversation";
 
 const PAUSE_MS = 6000;
-const TOKEN_KEY = "teardrop-session";
-
-/** The agent may use **bold** and *italic*. Render just those, as React nodes, never as HTML. */
-function richText(text: string): ReactNode[] {
-  const out: ReactNode[] = [];
-  let last = 0;
-  for (const m of text.matchAll(/\*\*(.+?)\*\*|\*(.+?)\*/g)) {
-    out.push(text.slice(last, m.index));
-    out.push(m[1] !== undefined ? <strong key={m.index}>{m[1]}</strong> : <em key={m.index}>{m[2]}</em>);
-    last = m.index! + m[0].length;
-  }
-  out.push(text.slice(last));
-  return out;
-}
 
 /** Reads `data: {...}` blocks from a streamed response. */
 async function* readEvents(res: Response): AsyncGenerator<UiEvent> {
@@ -56,45 +40,17 @@ async function errorMessage(res: Response): Promise<string> {
   }
 }
 
-// Tears stay on this device only: they are the person's most private sentences.
-function keepTear(tear: UiTear) {
-  const tears = JSON.parse(localStorage.getItem("teardrop-tears") ?? "[]");
-  tears.push({ ...tear, at: new Date().toISOString() });
-  localStorage.setItem("teardrop-tears", JSON.stringify(tears));
-}
-
-function Card({ card }: { card: UiCard }) {
-  return (
-    <figure className="card" data-group={card.group.toLowerCase()}>
-      <div className="letter">{card.letter}</div>
-      <div className="title">{card.title}</div>
-      <div className="group">{`${card.group} · ${card.group_pl} · ${card.letter_name}`}</div>
-      {card.motto && <div className="motto">{card.motto}</div>}
-      {card.symbol && <div className="symbol">{card.symbol}</div>}
-    </figure>
-  );
-}
-
-function Tear({ tear }: { tear: UiTear }) {
-  const speaker = tear.gospel_speaker && tear.gospel_speaker !== "Jezus" ? `, ${tear.gospel_speaker}` : "";
-  return (
-    <section className="tear">
-      <div className="drop" aria-hidden="true">💧</div>
-      <div className="sentence">{tear.sentence}</div>
-      {tear.gospel_text && <div className="gospel">„{tear.gospel_text}”</div>}
-      {tear.gospel_ref && <div className="ref">{tear.gospel_ref + speaker}</div>}
-      {tear.affirmation && <div className="affirmation">{tear.affirmation}</div>}
-    </section>
-  );
-}
-
 export default function Chat({ welcome }: { welcome: ReactNode }) {
-  const [items, setItems] = useState<Item[]>([]);
+  const { items, ready, loading, quiet, startTurn, reset } = useConversation();
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
   const [paused, setPaused] = useState(false);
+  const [asking, setAsking] = useState(false);
   const scroller = useRef<HTMLElement>(null);
   const field = useRef<HTMLTextAreaElement>(null);
+  const keepButton = useRef<HTMLButtonElement>(null);
+  const newButton = useRef<HTMLButtonElement>(null);
+  const returnFocus = useRef(false);
 
   useEffect(() => {
     scroller.current?.scrollTo({ top: scroller.current.scrollHeight, behavior: "smooth" });
@@ -109,59 +65,93 @@ export default function Chat({ welcome }: { welcome: ReactNode }) {
     return () => clearTimeout(t);
   }, [paused]);
 
-  const add = (item: Item) => setItems((list) => [...list, item]);
+  // A question left open should not be waiting on return from another page.
+  useLayoutEffect(() => () => setAsking(false), []);
 
-  const writeWitness = (id: string, text: string, final: boolean) =>
-    setItems((list) => {
-      const at = list.findIndex((i) => i.kind === "witness" && i.id === id);
-      if (at < 0) return [...list, { kind: "witness", id, text, final }];
-      const prev = list[at] as Extract<Item, { kind: "witness" }>;
-      const next = [...list];
-      next[at] = { kind: "witness", id, text: final ? text : prev.text + text, final };
-      return next;
-    });
+  // The safe answer gets the focus when the question opens, and the button it came from when it closes.
+  useEffect(() => {
+    if (asking) keepButton.current?.focus();
+    else if (returnFocus.current) {
+      // On a wide screen the button below the conversation is hidden: the menu has its own.
+      if (newButton.current?.offsetParent) newButton.current.focus();
+      else field.current?.focus();
+    }
+    returnFocus.current = false;
+  }, [asking]);
 
-  async function session(): Promise<string> {
-    const saved = sessionStorage.getItem(TOKEN_KEY);
-    if (saved) return saved;
-    const res = await fetch("/api/session", { method: "POST" });
-    if (!res.ok) throw new Error(await errorMessage(res));
-    const { token } = await res.json();
-    sessionStorage.setItem(TOKEN_KEY, token);
-    return token;
+  function beginAgain() {
+    setAsking(false);
+    setPaused(false);
+    reset();
+    field.current?.focus();
   }
 
+  function askToBeginAgain() {
+    if (endedWithTear(items)) beginAgain();
+    else setAsking(true);
+  }
+
+  function stay() {
+    returnFocus.current = true;
+    setAsking(false);
+  }
+
+  const wantedFromMenu = useEffectEvent(() => {
+    if (busy) return;
+    if (items.some((item) => item.kind === "person")) askToBeginAgain();
+    else field.current?.focus();
+  });
+
+  // Only once the earlier conversation is back, so that it is the one asked about.
+  useEffect(() => {
+    if (ready) return onNewChatWanted(() => wantedFromMenu());
+  }, [ready]);
+
   async function send(text: string) {
+    const turn = startTurn();
     setBusy(true);
-    add({ kind: "person", text });
+    setAsking(false);
+    turn.add({ kind: "person", text });
+    let saved = false;
     try {
-      const token = await session();
+      let token = sessionStorage.getItem(TOKEN_KEY);
+      if (!token) {
+        const started = await fetch("/api/session", { method: "POST" });
+        if (!started.ok) throw new Error(await errorMessage(started));
+        token = (await started.json()).token as string;
+        if (turn.current()) sessionStorage.setItem(TOKEN_KEY, token);
+      }
       const res = await fetch("/api/turn", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ token, text }),
       });
-      if (res.status === 401) sessionStorage.removeItem(TOKEN_KEY);
+      if (res.status === 401 && turn.current()) sessionStorage.removeItem(TOKEN_KEY);
       if (!res.ok) throw new Error(await errorMessage(res));
+      saved = res.headers.get("X-Teardrop-Saved") === "1";
+      turn.setSaved(saved);
 
       for await (const ev of readEvents(res)) {
-        if (ev.type === "delta") writeWitness(ev.id, ev.text, false);
-        else if (ev.type === "message") writeWitness(ev.id, ev.text, true);
-        else if (ev.type === "card") add({ kind: "card", card: ev.card });
-        else if (ev.type === "pause") setPaused(true);
-        else if (ev.type === "tear") {
-          const tear: UiTear = { ...ev };
-          delete (tear as Partial<typeof ev>).type;
-          keepTear(tear);
-          add({ kind: "tear", tear });
+        if (ev.type === "delta") turn.writeWitness(ev.id, ev.text, false);
+        else if (ev.type === "message") turn.writeWitness(ev.id, ev.text, true);
+        else if (ev.type === "card") turn.add({ kind: "card", card: ev.card });
+        else if (ev.type === "pause") {
+          if (turn.current()) setPaused(true);
+        } else if (ev.type === "tear") {
+          const { type, saved, ...tear } = ev;
+          void type;
+          // A tear that did not reach an account stays in this browser.
+          if (!saved) keepTear(tear);
+          turn.add({ kind: "tear", tear });
         } else if (ev.type === "error") {
-          add({ kind: "error", text: ev.message });
-          if (ev.ended) sessionStorage.removeItem(TOKEN_KEY);
+          turn.add({ kind: "error", text: ev.message });
+          if (ev.ended && turn.current()) sessionStorage.removeItem(TOKEN_KEY);
         }
       }
     } catch (error) {
-      add({ kind: "error", text: (error as Error).message || "Coś poszło nie tak." });
+      turn.add({ kind: "error", text: (error as Error).message || "Coś poszło nie tak." });
     } finally {
+      if (saved) touchHistory();
       setBusy(false);
       field.current?.focus();
     }
@@ -170,7 +160,7 @@ export default function Chat({ welcome }: { welcome: ReactNode }) {
   function submit(e: FormEvent) {
     e.preventDefault();
     const text = input.trim();
-    if (!text || busy) return;
+    if (!text || busy || !ready) return;
     setInput("");
     void send(text);
   }
@@ -184,29 +174,43 @@ export default function Chat({ welcome }: { welcome: ReactNode }) {
 
   const last = items[items.length - 1];
   const waiting = busy && !(last?.kind === "witness" && !last.final);
+  const started = items.some((item) => item.kind === "person");
 
   return (
     <div className="chat">
-      <main ref={scroller} aria-live="polite">
-        {items.length === 0 && welcome}
-        {items.map((item, i) => {
-          switch (item.kind) {
-            case "person":
-              return <div key={i} className="msg person"><span>{item.text}</span></div>;
-            case "witness":
-              return <div key={item.id} className="msg witness">{richText(item.text)}</div>;
-            case "card":
-              return <Card key={i} card={item.card} />;
-            case "tear":
-              return <Tear key={i} tear={item.tear} />;
-            case "error":
-              return <div key={i} className="msg error">{item.text}</div>;
-          }
-        })}
+      <h1 className="sr-only">Rozmowa ze Świadkiem</h1>
+      {items.length === 0 && ready && <TearsOffer />}
+      <main ref={scroller} aria-live={quiet ? "off" : "polite"}>
+        {items.length === 0 && (loading ? <p className="welcome">Wczytuję rozmowę…</p> : welcome)}
+        {items.map((item, i) => (
+          <Item
+            key={item.kind === "witness" ? item.id : i}
+            item={item}
+            underTear={<Link className="more" href="/lzy">Twoje łzy</Link>}
+          />
+        ))}
         {waiting && <div className="msg witness pending" aria-label="Świadek pisze" />}
       </main>
 
       <div className={`veil${paused ? " on" : ""}`} aria-hidden="true" />
+
+      {started && (
+        <div className="chat-bar">
+          {asking ? (
+            <div className="confirm" role="group" aria-labelledby="new-question" onKeyDown={(e) => e.key === "Escape" && stay()}>
+              <p id="new-question">Ta rozmowa nie skończyła się łzą. Zacząć nową?</p>
+              <div>
+                <button ref={keepButton} type="button" className="primary" onClick={stay}>Zostań przy tej</button>
+                <button type="button" className="quiet" onClick={beginAgain}>Zacznij nową</button>
+              </div>
+            </div>
+          ) : (
+            <button ref={newButton} type="button" className="quiet" onClick={askToBeginAgain} disabled={busy}>
+              Nowa rozmowa
+            </button>
+          )}
+        </div>
+      )}
 
       <form className={`composer${paused ? " resting" : ""}`} onSubmit={submit} autoComplete="off">
         <label htmlFor="input" className="sr-only">Twoja wiadomość</label>
@@ -220,7 +224,9 @@ export default function Chat({ welcome }: { welcome: ReactNode }) {
           onKeyDown={onKeyDown}
           autoFocus
         />
-        <button type="submit" aria-label="Wyślij" disabled={busy || !input.trim()}>→</button>
+        <button type="submit" aria-label="Wyślij" disabled={busy || !ready || !input.trim()}>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 16V4.5M5 9.25L10 4.25l5 5" /></svg>
+        </button>
       </form>
     </div>
   );

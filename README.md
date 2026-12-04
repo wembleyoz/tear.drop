@@ -27,8 +27,131 @@ Ustawienia są w `.env.local` (nie trafia do gita). Zmienne opisuje tabela niże
 | `TEARDROP_SESSIONS_PER_DAY` | `100` | nowe rozmowy w ostatnich 24 godzinach |
 | `TEARDROP_MAX_TURNS` | `40` | wiadomości w jednej rozmowie |
 | `TEARDROP_MAX_MESSAGE_CHARS` | `2000` | najdłuższa wiadomość |
+| `DATABASE_URL` | wymagana dla kont | Postgres na Neon przez pooler (host z `-pooler`); tego połączenia używa aplikacja |
+| `DATABASE_URL_UNPOOLED` | wymagana dla migracji | bezpośrednie połączenie z tą samą gałęzią; używa go tylko `drizzle-kit` |
+| `NEON_AUTH_BASE_URL` | wymagana dla kont | adres Neon Auth tej samej gałęzi (każda gałąź ma własny) |
+| `NEON_AUTH_COOKIE_SECRET` | wymagana dla kont | sekret podpisujący ciasteczko sesji, co najmniej 32 znaki (`openssl rand -base64 32`) |
+| `TEARDROP_DATA_KEY` | wymagana dla zapisu | klucz szyfrujący prywatną treść w bazie, 32 bajty w base64 (`openssl rand -base64 32`); jego utrata oznacza utratę zapisanej treści |
 
-Najgorszy przypadek przy domyślnych ustawieniach to 100 rozmów po 0,20 USD, czyli około **20 USD na dobę**. Liczniki rozmów pyta bezpośrednio API sesji, więc działają na wszystkich instancjach Vercela bez bazy danych.
+Najgorszy przypadek przy domyślnych ustawieniach to 100 nowych rozmów po 0,20 USD, czyli około **20 USD na dobę**. Do tego wznowione rozmowy z wcześniejszych dni mogą wydać to, co zostało z ich budżetu. Żadna rozmowa nie przekroczy łącznie swoich 0,20 USD. Liczniki rozmów pyta bezpośrednio API sesji, więc działają na wszystkich instancjach Vercela bez bazy danych. Rozmowy usunięte później (patrz „Usuwanie danych”) znikają z listy API, więc ich daty strona trzyma w bazie przez około dobę i dolicza do limitów. Gdy baza nie odpowiada, liczone są tylko rozmowy z listy API.
+
+Bez zmiennych kont rozmowa działa, nie działa tylko logowanie.
+
+## Baza i logowanie
+
+Projekt Neon `teardrop` (`steep-poetry-90864965`), region `aws-eu-central-1` (Frankfurt). Lokalnie pracuje się na gałęzi `dev`, produkcja będzie używać `main`.
+
+- Logowanie: Neon Auth, jednorazowy kod z e-maila. Pierwsze logowanie zakłada konto. Strona `/logowanie`, konto na dole menu po lewej.
+- `/api/auth/*` przepuszcza tylko to, czego używa aplikacja: wysłanie kodu, logowanie kodem, odczyt sesji i wylogowanie.
+- Nie ma globalnego `proxy.ts`. Rozmowa i strony tekstowe są publiczne.
+- Schemat bazy: `lib/db/schema.ts`. Po zmianie: `npm run db:generate`, przejrzenie SQL w `drizzle/`, potem `npm run db:migrate` (gałąź z `.env.local`).
+
+Ustawienie `.env.local` na gałąź `dev` (zapisuje `DATABASE_URL`, `DATABASE_URL_UNPOOLED` i `NEON_AUTH_BASE_URL`, resztę pliku zostawia):
+
+```bash
+neon env pull --project-id steep-poetry-90864965 --branch dev --file .env.local -e DATABASE_URL -e DATABASE_URL_UNPOOLED -e NEON_AUTH_BASE_URL
+```
+
+W obu adresach bazy warto zmienić `sslmode=require` na `sslmode=verify-full` (to samo zachowanie, bez ostrzeżenia `pg`).
+
+### Zgoda i zapisane dane
+
+Łzy i rozmowy to dane szczególnej kategorii (RODO art. 9), więc przed pierwszym zapisem potrzebna jest wyraźna zgoda.
+
+- Ekran zgody: `/zgoda`, pokazywany po zalogowaniu, jeśli zgody brak. Pole wyboru jest domyślnie puste.
+- Wycofanie: `/ustawienia`. Usuwa z bazy zapisane rozmowy i łzy tego konta i zleca usunięcie tych rozmów u Anthropic; zostaje ślad, kiedy zgoda była.
+- Treść zgody ma wersję (`CONSENT_VERSION` w `lib/consent.ts`). Po zmianie tego, na co ktoś się godzi, trzeba ją podnieść: stara zgoda przestaje wtedy działać.
+- `/api/consent`: `GET`, `POST`, `DELETE`, zawsze dla użytkownika z sesji po stronie serwera.
+- Zdania łez i treść rozmów są w bazie zaszyfrowane (AES-256-GCM, `lib/crypto.ts`, klucz `TEARDROP_DATA_KEY`).
+- Polityka prywatności `/prywatnosc` to **szkic do sprawdzenia przez prawnika**. Przed publikacją trzeba uzupełnić miejsca w nawiasach kwadratowych.
+
+### Zapis rozmów i łez
+
+- Zapisywana jest rozmowa, którą zaczyna zalogowana osoba z ważną zgodą: `/api/session` zakłada wtedy wiersz w `conversations`. Rozmowa zaczęta bez konta albo przed zgodą nie trafia do bazy.
+- `/api/turn` zapisuje po stronie serwera, w kolejności: wiadomość osoby, końcowe wiadomości Świadka, karty i łzy (`lib/record.ts`). Odpowiada nagłówkiem `X-Teardrop-Saved`. Błąd zapisu nie przerywa rozmowy: reszta tej tury nie jest zapisywana, a niezapisana łza zostaje w przeglądarce.
+- Po odświeżeniu zapisana rozmowa wraca z bazy (`/api/conversation`), a pozostałe z `sessionStorage`. Bieżąca rozmowa należy do jednej karty przeglądarki. Rozmowa z konta znika z ekranu po wylogowaniu.
+- Łzy z `localStorage` trafiają na konto tylko na prośbę (`/api/tears/import`). Przeglądarka podaje zdanie, datę i kartę. Fragment Ewangelii i afirmację serwer bierze z talii.
+- „Nowa rozmowa” (w menu, a na wąskim ekranie także pod rozmową) czyści bieżącą rozmowę. Zapisana rozmowa zostaje na koncie.
+
+### Strony i usuwanie danych
+
+- `/lzy`: łzy z konta, od najnowszej, i osobno te, które są tylko w przeglądarce. Bez logowania tylko z przeglądarki.
+- `/rozmowy` i `/rozmowy/:id`: lista zapisanych rozmów i podgląd z przyciskiem powrotu. Wymagają konta.
+- `/ustawienia`: pobranie wszystkich danych konta jako JSON (`/api/account/export`), wycofanie zgody, usunięcie konta.
+- API: `GET /api/tears`, `DELETE /api/tears/:id`, `GET /api/conversations`, `GET` i `DELETE /api/conversations/:id`, `DELETE /api/account`. Zawsze dla użytkownika z sesji; cudzy identyfikator daje 404.
+
+### Wracanie do rozmowy
+
+`POST /api/conversations/:id/resume` wydaje nowy token do tej samej sesji u Anthropic. Nie zakłada nowej sesji i niczego nie wysyła do agenta. Działa tylko dla własnej rozmowy (cudza daje 404) i przy ważnej zgodzie na zapis (bez niej 409). Rozmowa, której nie da się już kontynuować, daje 410 i zostaje do czytania: wyczerpany budżet, limit wiadomości, przerwana tura, zakończona albo nieistniejąca sesja (`lib/session-state.ts`).
+
+Na ekranie wznowiona rozmowa zastępuje bieżącą. Strona pyta o to tylko wtedy, gdy bieżąca nie jest zapisana na koncie i nie skończyła się łzą.
+
+Każde usunięcie kasuje wiersze z bazy. Co dzieje się z zapisem rozmowy u Anthropic:
+
+| Co usuwasz | W bazie | U Anthropic |
+|---|---|---|
+| jedną łzę | łza i jej miejsce w zapisanej rozmowie | nic (zdanie zostaje w zapisie rozmowy) |
+| jedną rozmowę | rozmowa i jej wpisy; łzy zostają bez powiązania | sesja usuwana |
+| zgodę (wycofanie) | wszystkie rozmowy i łzy konta | te sesje usuwane |
+| konto | wszystko, razem ze śladem zgód i kontem w `neon_auth` | te sesje usuwane |
+
+Usunięcie sesji u Anthropic jest trwałe. Idzie przez kolejkę `session_removals`: wpis powstaje w tej samej transakcji co usunięcie z bazy, a sesja jest kasowana po wysłaniu odpowiedzi (trwającą najpierw się przerywa). Jeśli się nie uda, strona próbuje ponownie przy kolejnych rozmowach i usunięciach; sama z siebie, bez ruchu, nie próbuje. Po udanym usunięciu zostają tylko daty, do limitów.
+
+Rozmów, które nie były zapisane na koncie (bez logowania, bez zgody), nic nie wiąże z osobą, więc te działania ich nie obejmują.
+
+Konto jest usuwane bezpośrednio w tabelach `neon_auth` (`lib/db/accounts.ts`), w jednej transakcji z danymi. Ten schemat należy do Neona: po większych zmianach w Neon Auth warto sprawdzić usuwanie konta na gałęzi `dev`.
+
+Testy bez bazy i bez agenta:
+
+```bash
+npm test
+```
+
+### Trusted domains
+
+Neon Auth przyjmuje logowanie tylko z dozwolonych adresów. Localhost jest dozwolony na gałęzi `dev`. Każdy adres podglądu na Vercelu trzeba dodać osobno, dokładnie, na gałęzi, której używa ten podgląd:
+
+```bash
+neon neon-auth domain add https://ADRES-PODGLADU.vercel.app --project-id steep-poetry-90864965 --branch dev
+```
+
+Nie dodawaj `https://*.vercel.app`: to zaufanie do każdej strony na Vercelu.
+
+### Gałąź produkcyjna (przed pierwszym wdrożeniem z kontami)
+
+Neon Auth na `main` jest włączony. Lokalny `.env.local` zostaje na gałęzi `dev`, a adres Neon Auth gałęzi `main` trafia tylko do zmiennych produkcyjnych na Vercelu. Ustawione są też: weryfikacja e-maila kodem, dwie domeny produkcyjne i wyłączony localhost. Polecenia, które to ustawiają:
+
+```bash
+neon neon-auth config email-password update --project-id steep-poetry-90864965 --branch main --require-email-verification --email-verification-method otp
+```
+
+```bash
+neon neon-auth domain add https://teardrop-liart.vercel.app --project-id steep-poetry-90864965 --branch main
+```
+
+```bash
+neon neon-auth domain add https://teardrop-wembleyozs-projects.vercel.app --project-id steep-poetry-90864965 --branch main
+```
+
+```bash
+neon neon-auth domain allow-localhost disable --project-id steep-poetry-90864965 --branch main
+```
+
+Migracje na `main` (dopiero tuż przed wdrożeniem, świadomie; zmienna z polecenia ma pierwszeństwo przed `.env.local`):
+
+```bash
+DATABASE_URL_UNPOOLED="$(neon connection-string main --project-id steep-poetry-90864965)" npm run db:migrate
+```
+
+W konsoli Neon (Settings, Better Auth) trzeba jeszcze ustawić własny serwer SMTP i nazwę aplikacji `Teardrop`. Wspólny nadawca `auth@mail.myneon.app` ma niskie limity i służy do prób. Zmienne dla Vercela (produkcja: gałąź `main`) dodaje się przez `vercel env add`.
+
+## Wygląd
+
+- Ciemne tło o barwie zmierzchu, złoto, dużo powietrza i szklane powierzchnie (`backdrop-filter`) rozdzielane cienkimi liniami z rombem (`.divider`). Style są w `app/globals.css`.
+- Fonty (`next/font`): Ysabeau do tekstu, Marcellus do nagłówków i nazw kart, Frank Ruhl Libre do liter hebrajskich. Daty w nagłówkach zostają w Ysabeau, bo zero w Marcellusie wygląda jak litera O.
+- Menu po lewej: „Nowa rozmowa”, historia zapisanych rozmów pogrupowana po dniach, strony i konto. Poniżej 60rem wysuwa się z boku; zamyka je Escape, tło, przycisk i wybranie odnośnika.
+- Wpis w historii otwiera podgląd. „Wróć do tej rozmowy” pozwala ją kontynuować (patrz „Wracanie do rozmowy”).
+- Przy ograniczonej przezroczystości i bez `backdrop-filter` powierzchnie są nieprzezroczyste, a przy ograniczonym ruchu animacje są wyłączone.
 
 ## Zabezpieczenia
 
@@ -36,7 +159,9 @@ Najgorszy przypadek przy domyślnych ustawieniach to 100 rozmów po 0,20 USD, cz
 - Przeglądarka dostaje token rozmowy podpisany HMAC, a nie samo id sesji. Nie da się pisać do cudzej rozmowy.
 - `/api/*` przyjmuje tylko żądania ze strony tej samej domeny (nagłówek `Origin`).
 - Każda sesja ma budżet ustawiony w API (`budget.max_list_cost`). Po jego wyczerpaniu rozmowa się kończy.
-- Wiadomości osób nie są logowane. Zapisane łzy zostają w `localStorage` przeglądarki.
+- Wiadomości osób nie są logowane. Łzy, których nie ma na koncie, zostają w `localStorage` przeglądarki. Błędy zapisu i logowania trafiają do logu bez treści (`lib/log.ts`).
+- Zapis, odczyt i usuwanie dotyczą zawsze użytkownika z sesji po stronie serwera. Bez sesji jest 401, a cudza rozmowa albo łza daje 404.
+- Kody logowania wysyła Neon Auth. Dla `/api/auth/email-otp/send-verification-otp` warto też ustawić limit w Vercel Firewall.
 - Limit na adres IP najlepiej ustawić w Vercel Firewall (Rate Limiting) dla `/api/session`, np. 5 rozmów na godzinę z jednego IP.
 
 ## Wdrożenie na Vercel
@@ -49,6 +174,8 @@ vercel env add TEARDROP_ENVIRONMENT_ID production
 vercel env add TEARDROP_SESSION_SECRET production
 vercel --prod
 ```
+
+Funkcje serwera działają we Frankfurcie (`regions` w `vercel.json`), w tym samym regionie co baza. Polityka prywatności mówi to samo, więc zmianę regionu trzeba wpisać w obu miejscach.
 
 `/api/turn` ma `maxDuration = 60` sekund. Zwykła tura trwa 5 do 20 sekund.
 
@@ -64,11 +191,24 @@ Asystent, któremu użytkownik poda adres strony, czyta `/llms.txt` i prowadzi r
 
 ## Pliki
 
-- `app/page.tsx`, `app/chat.tsx`: interfejs rozmowy
+- `app/page.tsx`, `app/chat.tsx`, `app/use-conversation.ts`, `app/chat-storage.ts`, `app/tears-offer.tsx`: interfejs rozmowy
+- `app/layout.tsx`, `app/shell.tsx`, `app/history.tsx`, `app/drop.tsx`, `app/globals.css`: układ, menu z historią i wygląd
 - `app/api/session`, `app/api/turn`: API rozmowy z limitami
 - `app/llms.txt`, `app/card`, `app/cards`, `app/search`, `app/manifest.txt`: strony tekstowe
 - `lib/deck.ts`: talia, losowanie, wyszukiwanie BM25; tekst kart identyczny z `losuj.py` skilla
 - `lib/witness.ts`: sesje, przekazywanie tur, narzędzia agenta
 - `lib/token.ts`, `lib/guard.ts`, `lib/config.ts`: tokeny, sprawdzanie źródła, ustawienia
+- `lib/auth`, `app/api/auth`, `app/logowanie`: konto i logowanie
+- `lib/db`, `drizzle`, `drizzle.config.ts`: baza (Drizzle) i migracje
+- `lib/consent.ts`, `app/api/consent`, `app/zgoda`, `app/ustawienia`, `app/use-consent.ts`: zgoda na zapis
+- `lib/record.ts`, `lib/saving.ts`, `lib/db/conversations.ts`, `lib/db/tears.ts`, `lib/chat-items.ts`: zapis i odczyt rozmów i łez
+- `app/api/conversation`, `app/api/tears/import`, `lib/tear-import.ts`, `lib/tear-limits.ts`: bieżąca rozmowa i przeniesienie łez
+- `app/lzy`, `app/rozmowy`, `app/api/tears`, `app/api/conversations`, `app/chat-parts.tsx`, `app/confirm-delete.tsx`, `app/use-account-record.ts`, `app/dates.ts`, `lib/records.ts`: strony zapisanych łez i rozmów
+- `app/api/conversations/[id]/resume`, `app/rozmowy/[id]/continue.tsx`, `lib/session-state.ts`: wracanie do rozmowy
+- `app/api/account`, `lib/db/account-data.ts`, `lib/db/accounts.ts`: pobranie danych i usunięcie konta
+- `lib/session-removal.ts`, `lib/removals.ts`, `lib/db/session-removals.ts`: usuwanie sesji u Anthropic
+- `lib/crypto.ts`, `lib/log.ts`, `tests`: szyfrowanie, logi bez treści, testy
+- `app/prywatnosc`: szkic polityki prywatności
+- `vercel.json`: region funkcji serwera
 
 Definicję agenta (prompt, narzędzia) trzyma `../app/`: zmiany wysyła `../app/agent.py --apply`.

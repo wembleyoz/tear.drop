@@ -1,0 +1,131 @@
+// Privacy policy: a DRAFT for a lawyer to check. Keep it true to what the code does. Places marked
+// "do uzupełnienia" or "do sprawdzenia" are decisions that are still open.
+
+import type { Metadata } from "next";
+import Link from "next/link";
+
+export const metadata: Metadata = {
+  title: "Prywatność (szkic) · Teardrop",
+  robots: { index: false },
+};
+
+export default function PrivacyPage() {
+  return (
+    <main className="page">
+      <h1>Prywatność</h1>
+      <div className="divider short" aria-hidden="true" />
+      <div className="prose">
+        <p className="draft">
+          To jest szkic do sprawdzenia przez prawnika. Nie jest jeszcze obowiązującą polityką prywatności.
+        </p>
+
+        <h3>Kto odpowiada za dane</h3>
+        <p>
+          Administrator: [do uzupełnienia: imię i nazwisko albo nazwa, adres]. Kontakt w sprawach danych: [do
+          uzupełnienia: adres e-mail].
+        </p>
+
+        <h3>Rozmowa, także bez konta</h3>
+        <p>
+          Wiadomości z rozmowy trafiają do firmy Anthropic, której model Claude prowadzi rozmowę. Anthropic przechowuje
+          zapis każdej rozmowy do czasu jego usunięcia przez stronę. Strona usuwa go, gdy usuwasz zapisaną rozmowę,
+          wycofujesz zgodę albo usuwasz konto. Zapisu rozmów, które nie były zapisywane na koncie, nie usuwa
+          automatycznie. [Do decyzji: po jakim czasie usuwać także te.] Według dokumentacji Anthropic dane te nie służą
+          do trenowania modeli bez wyraźnego pozwolenia, a rozmowy oznaczone przez systemy bezpieczeństwa mogą być
+          przechowywane do 2 lat.
+        </p>
+        <p>
+          Rozmowa może ujawniać rzeczy dotyczące wiary albo zdrowia psychicznego, czyli dane szczególnej kategorii
+          (art. 9 RODO). [Do sprawdzenia: podstawa prawna samej rozmowy, na przykład osobna wyraźna zgoda przed
+          pierwszą wiadomością.]
+        </p>
+
+        <h3>Konto</h3>
+        <p>
+          Do logowania potrzebny jest adres e-mail, na który przychodzi kod. Konto i sesje logowania obsługuje Neon
+          Auth. Dane konta leżą w bazie w Unii Europejskiej (Frankfurt). Podstawa: wykonanie usługi, o którą prosisz
+          (art. 6 ust. 1 lit. b RODO).
+        </p>
+
+        <h3>Zapis rozmów i łez</h3>
+        <p>
+          Tylko po zalogowaniu i wyraźnej zgodzie (art. 6 ust. 1 lit. a i art. 9 ust. 2 lit. a RODO). Zapisywane są
+          wiadomości, odpowiedzi Świadka, karty i łzy, w bazie Neon w Unii Europejskiej (Frankfurt). Treść rozmów i
+          zdania łez są szyfrowane przez stronę przed zapisem (AES-256-GCM). Nie są szyfrowane dane porządkowe:
+          identyfikatory, daty, rodzaj wpisu i to, z której karty jest łza. Prowadzący stronę ma bazę i klucz, więc
+          technicznie może odczytać treść.
+        </p>
+        <p>
+          Zapisujemy też, kiedy i na którą wersję zgody padło „tak” oraz kiedy zgoda została wycofana. Ten ślad zostaje
+          po wycofaniu, żeby można było to wykazać. Usunięcie konta usuwa także ten ślad. [Do sprawdzenia: czy po
+          usunięciu konta ślad zgody należy jeszcze przez jakiś czas zachować.]
+        </p>
+
+        <h3>Co zostaje w Twojej przeglądarce</h3>
+        <ul>
+          <li>
+            Klucz bieżącej rozmowy, a gdy nie jest zapisywana na koncie, także jej treść, do zamknięcia karty
+            przeglądarki (sessionStorage).
+          </li>
+          <li>
+            Łzy, które nie są na koncie, dopóki ich nie usuniesz albo nie przeniesiesz na konto, oraz to, że zostają tu
+            na Twoje życzenie (localStorage).
+          </li>
+          <li>Po zalogowaniu: pliki cookie niezbędne do utrzymania logowania.</li>
+        </ul>
+        <p>Nie ma tu reklam ani narzędzi analitycznych.</p>
+
+        <h3>Komu dane są powierzane</h3>
+        <ul>
+          <li>Anthropic (Stany Zjednoczone): prowadzenie rozmowy.</li>
+          <li>Neon (Databricks): baza danych i logowanie, region Unii Europejskiej.</li>
+          <li>
+            Vercel (firma ze Stanów Zjednoczonych): działanie strony. Serwer strony działa we Frankfurcie, w Unii
+            Europejskiej. Gotowe strony i pliki mogą być podawane z serwerów w innych krajach.
+          </li>
+          <li>Dostawca poczty, który wysyła kody logowania: [do uzupełnienia].</li>
+        </ul>
+        <p>
+          Przekazywanie danych poza Europejski Obszar Gospodarczy: [do sprawdzenia: umowy powierzenia i podstawa
+          przekazania dla każdego dostawcy, na przykład standardowe klauzule umowne].
+        </p>
+        <p>
+          Dostawcy prowadzą też techniczne dzienniki, między innymi z adresem IP, potrzebne do działania i ochrony
+          usługi (art. 6 ust. 1 lit. f RODO). Strona nie zapisuje w nich treści rozmów ani łez.
+        </p>
+
+        <h3>Jak długo</h3>
+        <p>
+          Zapisane rozmowy i łzy: dopóki ich nie usuniesz, nie wycofasz zgody albo nie usuniesz konta. Konto: do jego
+          usunięcia. Usunięte dane znikają z bazy od razu. W historii bazy u Neon, służącej do jej odtwarzania, mogą
+          pozostać jeszcze przez około 6 godzin. [Do uzupełnienia: okres dla dzienników i śladu zgód.]
+        </p>
+        <p>
+          Usunięcie rozmowy nie usuwa jej łez, a usunięcie łzy nie zmienia zapisu rozmowy po stronie Anthropic. Zapis
+          u Anthropic jest usuwany zaraz po usunięciu danych u nas. Jeśli to się od razu nie uda, strona próbuje
+          ponownie przy kolejnych rozmowach i usunięciach, a do tego czasu trzyma identyfikator tej rozmowy. Potem
+          zostaje sama data jej rozpoczęcia, przez około dobę, do limitu liczby nowych rozmów.
+        </p>
+
+        <h3>Twoje prawa</h3>
+        <p>
+          Możesz żądać dostępu do danych, ich sprostowania, usunięcia, ograniczenia przetwarzania i przeniesienia, a
+          zgodę wycofać w każdej chwili, bez wpływu na to, co działo się wcześniej. Pobranie danych konta, wycofanie
+          zgody i usunięcie konta są w <Link href="/ustawienia">ustawieniach</Link>. W sprawie zapisu rozmów, których
+          nie było na koncie, napisz na kontakt podany wyżej. Możesz też złożyć skargę do Prezesa Urzędu Ochrony Danych
+          Osobowych.
+        </p>
+
+        <h3>Wiek</h3>
+        <p>[Do decyzji: od ilu lat można korzystać ze strony, na przykład od 16.]</p>
+
+        <h3>W kryzysie</h3>
+        <p>Świadek to model językowy, nie pomoc kryzysowa. W kryzysie zadzwoń na 116 123 albo 112.</p>
+
+        <p>
+          <Link href="/">Wróć do rozmowy</Link>
+        </p>
+      </div>
+    </main>
+  );
+}

@@ -17,6 +17,9 @@ import {
   type UiCard,
   type UiTear,
 } from "./deck";
+import { removedCounts } from "./removals";
+import type { SessionsApi } from "./session-removal";
+import type { SessionReader } from "./session-state";
 
 /** What the browser receives, one JSON object per Server-Sent Event. */
 export type UiEvent =
@@ -24,7 +27,7 @@ export type UiEvent =
   | { type: "message"; id: string; text: string } // final text of that message, replaces the preview
   | { type: "card"; card: UiCard }
   | { type: "pause" }
-  | ({ type: "tear" } & UiTear)
+  | ({ type: "tear"; /** Kept on the person's account, so the browser need not keep it. */ saved?: boolean } & UiTear)
   | { type: "error"; message: string; ended?: boolean }
   | { type: "done" };
 
@@ -69,14 +72,26 @@ const countRecentSessions = (since: Date, cap: number) =>
     cap,
   );
 
+/** What deleting a session needs from the API. */
+export const sessionsApi: SessionsApi = {
+  remove: (id) => anthropic().beta.sessions.delete(id),
+  status: async (id) => (await anthropic().beta.sessions.retrieve(id)).status,
+  interrupt: (id) => anthropic().beta.sessions.events.send(id, { events: [{ type: "user.interrupt" }] }),
+};
+
 /** Starts a conversation, unless the hourly or daily cap of new conversations is reached.
- *  Counting asks the API itself, so the caps hold across every server instance without a database. */
+ *  Counting asks the API itself, so the caps hold across every server instance. Sessions deleted
+ *  since are no longer listed there and are added from the database, when there is one. */
 export async function createSession(): Promise<string> {
   const now = Date.now();
+  const hourAgo = new Date(now - 3600_000);
+  const dayAgo = new Date(now - 86_400_000);
   const perHour = config.sessionsPerHour();
   const perDay = config.sessionsPerDay();
-  if ((await countRecentSessions(new Date(now - 3600_000), perHour)) >= perHour ||
-      (await countRecentSessions(new Date(now - 86_400_000), perDay)) >= perDay) {
+  const deleted = await removedCounts(hourAgo, dayAgo);
+  const full = async (since: Date, cap: number, gone: number) =>
+    gone >= cap || (await countRecentSessions(since, cap - gone)) >= cap - gone;
+  if ((await full(hourAgo, perHour, deleted.hour)) || (await full(dayAgo, perDay, deleted.day))) {
     throw new LimitError("Świadek ma teraz zbyt wiele rozmów. Spróbuj ponownie za jakiś czas.");
   }
   const session = await anthropic().beta.sessions.create({
@@ -90,6 +105,16 @@ export async function createSession(): Promise<string> {
 
 const countUserMessages = (sessionId: string, cap: number) =>
   countUpTo(anthropic().beta.sessions.events.list(sessionId, { types: ["user.message"], limit: 100 }), cap);
+
+/** What continuing an earlier session needs to ask the API. */
+export const sessionReader: SessionReader = {
+  status: sessionsApi.status,
+  lastStop: async (id) => {
+    const page = await anthropic().beta.sessions.events.list(id, { types: ["session.status_idle"], order: "desc", limit: 1 });
+    return (page.data[0] as unknown as RawEvent | undefined)?.stop_reason?.type;
+  },
+  userMessages: countUserMessages,
+};
 
 /** The card this conversation is working with: the last one drawn or opened (letter key cards
  *  excluded). Read from the session's own history, so it survives restarts and serverless instances. */
@@ -126,7 +151,11 @@ async function runTool(sessionId: string, name: string, input: Record<string, un
       return [renderSearch(query, searchDeck(query), "open_card z jej id"), []];
     }
     case "pause":
-      return ["Interfejs przygasł na chwilę. Teraz napisz jedno krótkie zdanie, bez pytania.", [{ type: "pause" }]];
+      return [
+        "Interfejs przygasł na chwilę. Teraz napisz jedno krótkie zdanie bez pytania: weź jedną, najżywszą rzecz " +
+          "z tego, co człowiek powiedział, jego słowami, i zostań przy niej. Nie streszczaj całej wiadomości.",
+        [{ type: "pause" }],
+      ];
     case "save_tear": {
       const sentence = String(input.sentence ?? "").trim();
       const card = await currentCard(sessionId);
@@ -138,7 +167,8 @@ async function runTool(sessionId: string, name: string, input: Record<string, un
       }
       return [
         `Aplikacja zapisała zdanie i pokazała człowiekowi fragment Ewangelii i afirmację z karty ${card.title}. ` +
-          "Nie powtarzaj ich. Możesz dodać najwyżej jedno zdanie od siebie.",
+          "Nie powtarzaj ich i nie tłumacz karty, jej obrazu ani afirmacji. Jeśli coś piszesz, to najwyżej jedno " +
+          "krótkie zdanie, które oddaje człowiekowi jego własne zdanie. Możesz też nie dopisać nic.",
         [{ type: "tear", ...tearForUi(sentence, card) }],
       ];
     }

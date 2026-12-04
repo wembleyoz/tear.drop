@@ -1,0 +1,175 @@
+// What this browser keeps. sessionStorage holds the current conversation until the tab closes:
+// its token, and its content only while it is not saved to an account. localStorage holds the tears
+// that are not on an account.
+
+import { useSyncExternalStore } from "react";
+import { endedWithTear, type ChatItem } from "@/lib/chat-items";
+import type { UiTear } from "@/lib/deck";
+
+export const TOKEN_KEY = "teardrop-session";
+const CHAT_KEY = "teardrop-chat";
+const TEARS_KEY = "teardrop-tears";
+const DECLINED_KEY = "teardrop-tears-kept-here";
+
+export type Snapshot = {
+  /** The account this conversation was held under, or null if nobody was signed in. */
+  owner: string | null;
+  /** Saved to the account: then the content is read from there and not kept here. */
+  saved: boolean;
+  items: ChatItem[];
+};
+
+function readJson(storage: () => Storage, key: string): unknown {
+  try {
+    return JSON.parse(storage().getItem(key) ?? "null");
+  } catch {
+    return null;
+  }
+}
+
+export function readSnapshot(): Snapshot | null {
+  const found = readJson(() => sessionStorage, CHAT_KEY) as Partial<Snapshot> | null;
+  return found && Array.isArray(found.items)
+    ? { owner: found.owner ?? null, saved: Boolean(found.saved), items: found.items }
+    : null;
+}
+
+export function writeSnapshot(snapshot: Snapshot): void {
+  try {
+    sessionStorage.setItem(CHAT_KEY, JSON.stringify(snapshot.saved ? { ...snapshot, items: [] } : snapshot));
+  } catch {
+    // No room or no storage: the conversation goes on, it just will not survive a reload.
+  }
+}
+
+/** Puts a saved conversation in this tab, in place of the one there. The chat reads it from the
+ *  account when the page is loaded again. */
+export function continueSaved(token: string, owner: string): void {
+  sessionStorage.setItem(TOKEN_KEY, token);
+  writeSnapshot({ owner, saved: true, items: [] });
+}
+
+/** Whether replacing the conversation in this tab would lose something: one that is not saved to
+ *  the account and has not come to a tear. */
+export function wouldLoseCurrent(owner: string): boolean {
+  const current = readSnapshot();
+  if (!current || current.saved || (current.owner && current.owner !== owner)) return false;
+  return current.items.some((item) => item.kind === "person") && !endedWithTear(current.items);
+}
+
+export function forgetConversation(): void {
+  sessionStorage.removeItem(TOKEN_KEY);
+  sessionStorage.removeItem(CHAT_KEY);
+}
+
+/** A tear kept in this browser. */
+export type KeptTear = UiTear & { at: string };
+
+const allTears = (): unknown[] => {
+  const found = readJson(() => localStorage, TEARS_KEY);
+  return Array.isArray(found) ? found : [];
+};
+
+const isTear = (t: unknown): t is KeptTear =>
+  typeof (t as KeptTear | null)?.sentence === "string" && !!(t as KeptTear).sentence.trim();
+
+export const readTears = (): KeptTear[] => allTears().filter(isTear);
+
+/** The tears in what useKeptTears() gave. */
+export function parseTears(raw: string | null): KeptTear[] {
+  try {
+    const found: unknown = JSON.parse(raw ?? "null");
+    return Array.isArray(found) ? found.filter(isTear) : [];
+  } catch {
+    return [];
+  }
+}
+
+export function keepTear(tear: UiTear): void {
+  localStorage.setItem(TEARS_KEY, JSON.stringify([...allTears(), { ...tear, at: new Date().toISOString() }]));
+}
+
+/** Takes tears out of this browser once they are safely elsewhere. */
+export function removeTears(gone: KeptTear[]): void {
+  const isGone = (t: KeptTear) => gone.some((g) => g.at === t.at && g.sentence === t.sentence);
+  const left = readTears().filter((t) => !isGone(t));
+  if (left.length) localStorage.setItem(TEARS_KEY, JSON.stringify(left));
+  else localStorage.removeItem(TEARS_KEY);
+}
+
+/** The person chose to leave the tears in this browser, so the offer is not repeated. */
+export const offerDeclined = (userId: string) => localStorage.getItem(DECLINED_KEY) === userId;
+export const declineOffer = (userId: string) => localStorage.setItem(DECLINED_KEY, userId);
+
+// Deletions made on other pages. The chat, which may be waiting out of sight with an older copy,
+// reads again when this number has grown.
+
+let revision = 0;
+const listeners = new Set<() => void>();
+
+export function markDataChanged(): void {
+  revision++;
+  listeners.forEach((listener) => listener());
+}
+
+function subscribe(listener: () => void) {
+  listeners.add(listener);
+  window.addEventListener("storage", listener);
+  return () => {
+    listeners.delete(listener);
+    window.removeEventListener("storage", listener);
+  };
+}
+
+export const useDataRevision = () => useSyncExternalStore(subscribe, () => revision, () => 0);
+
+/** What localStorage holds under the tears, as text, kept up to date. Undefined before the page runs
+ *  in the browser. */
+export const useKeptTears = () =>
+  useSyncExternalStore<string | null | undefined>(
+    subscribe,
+    () => {
+      try {
+        return localStorage.getItem(TEARS_KEY);
+      } catch {
+        return null;
+      }
+    },
+    () => undefined,
+  );
+
+// The history in the side menu is read again after a turn that was saved.
+
+let historyRevision = 0;
+
+export function touchHistory(): void {
+  historyRevision++;
+  listeners.forEach((listener) => listener());
+}
+
+export const useHistoryRevision = () => useSyncExternalStore(subscribe, () => historyRevision, () => 0);
+
+// "Nowa rozmowa" pressed in the side menu. The chat may not be on screen at that moment, so the
+// wish waits until it is.
+
+let newChatWanted = false;
+const chats = new Set<() => void>();
+
+export function askForNewChat(): void {
+  newChatWanted = true;
+  chats.forEach((take) => take());
+}
+
+export function onNewChatWanted(begin: () => void): () => void {
+  const take = () => {
+    if (!newChatWanted) return;
+    newChatWanted = false;
+    begin();
+  };
+  chats.add(take);
+  const waiting = setTimeout(take, 0);
+  return () => {
+    clearTimeout(waiting);
+    chats.delete(take);
+  };
+}
