@@ -4,5 +4,10 @@
  *  given to an older wording then stops counting and the screen is shown again. */
 export const CONSENT_VERSION = "2026-12-04";
 
+/** Version of the consent to the conversation itself, asked once in a browser before the first
+ *  message: what a person writes may reveal faith or health (art. 9 GDPR) and goes to Anthropic.
+ *  Change it whenever that wording changes, and the question is asked again. */
+export const TERMS_VERSION = "2026-12-04";
+
 /** What /api/consent answers. */
 export type ConsentStatus = { given: boolean; givenAt: string | null };

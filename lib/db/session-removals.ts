@@ -17,6 +17,15 @@ export async function queueRemovals(
     .onConflictDoNothing();
 }
 
+/** Queues sessions outside any transaction, for those that no account holds. */
+export async function queueUnsaved(sessions: { id: string; createdAt: Date }[]): Promise<void> {
+  if (!sessions.length) return;
+  await db()
+    .insert(sessionRemovals)
+    .values(sessions.map((s) => ({ agentSessionId: s.id, sessionCreatedAt: s.createdAt })))
+    .onConflictDoNothing();
+}
+
 /** Sessions still waiting, the ones not tried for longest first. */
 export async function pendingRemovals(limit: number): Promise<string[]> {
   const rows = await db()

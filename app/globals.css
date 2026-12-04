@@ -475,6 +475,11 @@ button.primary:disabled, button.quiet:disabled { opacity: 0.4; box-shadow: none;
 .continue > * { pointer-events: auto; }
 .continue > button { padding: 0.65rem 1.6rem; box-shadow: var(--lift); }
 .continue .confirm { padding: 0.9rem 1.1rem; background: #1d1928; border: 1px solid var(--glass-edge); border-radius: 1.4rem; box-shadow: var(--lift); }
+/* A consent given in this browser and the button that withdraws it, on the privacy page. */
+.choice-line button { margin-left: 0.3rem; }
+/* The consent to the conversation, asked once in a browser above the first message. */
+.terms { max-width: 34rem; padding: 0.9rem 1.1rem; background: #1d1928; border: 1px solid var(--glass-edge); border-radius: 1.4rem; box-shadow: var(--lift); }
+.terms p { font-size: 0.95rem; }
 .continue .problem { max-width: 28rem; margin: 0; padding: 0.4rem 0.9rem; text-align: center; background: #1d1928; border-radius: 1rem; }
 .continue .problem:empty { padding: 0; background: none; }
 

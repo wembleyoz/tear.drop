@@ -1,7 +1,7 @@
 // Saved conversations. Every query is limited to the user id taken from the server-side session:
 // an agent session id alone never opens or changes anything.
 
-import { and, asc, desc, eq, isNull, max } from "drizzle-orm";
+import { and, asc, desc, eq, inArray, isNull, max } from "drizzle-orm";
 import type { ChatItem, SavedConversation } from "../chat-items";
 import { itemContext, seal, tearContext, titleContext, unseal, type Sealed } from "../crypto";
 import { cardForUi, getCard, tearForUi } from "../deck";
@@ -258,4 +258,15 @@ export async function deleteConversation(userId: string, conversationId: string)
     await queueRemovals(tx, gone);
     return gone.length > 0;
   });
+}
+
+/** Which of these agent sessions belong to a saved conversation, whoever's it is. Used only to keep
+ *  them from the deletion of old unsaved conversations. */
+export async function savedAmong(agentSessionIds: string[]): Promise<Set<string>> {
+  if (!agentSessionIds.length) return new Set();
+  const rows = await db()
+    .select({ id: conversations.agentSessionId })
+    .from(conversations)
+    .where(inArray(conversations.agentSessionId, agentSessionIds));
+  return new Set(rows.map((row) => row.id));
 }

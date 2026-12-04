@@ -3,6 +3,7 @@
 
 import type { Metadata } from "next";
 import Link from "next/link";
+import TermsChoice from "./terms-choice";
 
 export const metadata: Metadata = {
   title: "Prywatność (szkic)",
@@ -21,24 +22,26 @@ export default function PrivacyPage() {
 
         <h3>Kto odpowiada za dane</h3>
         <p>
-          Administrator: [do uzupełnienia: imię i nazwisko albo nazwa, adres]. Kontakt w sprawach danych: [do
-          uzupełnienia: adres e-mail].
+          Administrator: Michał Porydzaj. Kontakt w sprawach danych:{" "}
+          <a href="mailto:tsadespeaks@duck.com">tsadespeaks@duck.com</a>.
         </p>
 
-        <h3>Rozmowa, także bez konta</h3>
+        <h3 id="rozmowa">Rozmowa, także bez konta</h3>
         <p>
           Wiadomości z rozmowy trafiają do firmy Anthropic, której model Claude prowadzi rozmowę. Anthropic przechowuje
-          zapis każdej rozmowy do czasu jego usunięcia przez stronę. Strona usuwa go, gdy usuwasz zapisaną rozmowę,
-          wycofujesz zgodę albo usuwasz konto. Zapisu rozmów, które nie były zapisywane na koncie, nie usuwa
-          automatycznie. [Do decyzji: po jakim czasie usuwać także te.] Według dokumentacji Anthropic dane te nie służą
-          do trenowania modeli bez wyraźnego pozwolenia, a rozmowy oznaczone przez systemy bezpieczeństwa mogą być
-          przechowywane do 2 lat.
+          zapis każdej rozmowy do czasu jego usunięcia przez stronę. Rozmowę, która nie jest zapisana na koncie, strona
+          usuwa po 7 dniach od jej rozpoczęcia. Zapisaną rozmowę usuwa, gdy ją usuwasz, wycofujesz zgodę na zapis albo
+          usuwasz konto. Według dokumentacji Anthropic dane te nie służą do trenowania modeli bez wyraźnego pozwolenia,
+          a rozmowy oznaczone przez systemy bezpieczeństwa mogą być przechowywane do 2 lat.
         </p>
         <p>
           Rozmowa może ujawniać rzeczy dotyczące wiary albo zdrowia psychicznego, czyli dane szczególnej kategorii
-          (art. 9 RODO). [Do sprawdzenia: podstawa prawna samej rozmowy, na przykład osobna wyraźna zgoda przed
-          pierwszą wiadomością.]
+          (art. 9 RODO). Dlatego przed pierwszą wiadomością strona prosi o wyraźną zgodę na rozmowę (art. 6 ust. 1
+          lit. a i art. 9 ust. 2 lit. a RODO). Bez niej rozmowa się nie zaczyna. Zgodę można wycofać w każdej chwili,
+          tutaj, bez wpływu na to, co działo się wcześniej. Rozmowy sprzed wycofania strona usuwa jak zwykle, a na
+          prośbę wysłaną na adres kontaktowy także wcześniej.
         </p>
+        <TermsChoice />
 
         <h3>Konto</h3>
         <p>
@@ -68,6 +71,7 @@ export default function PrivacyPage() {
             Klucz bieżącej rozmowy, a gdy nie jest zapisywana na koncie, także jej treść, do zamknięcia karty
             przeglądarki (sessionStorage).
           </li>
+          <li>Twoja zgoda na rozmowę: jej wersja i chwila udzielenia (localStorage).</li>
           <li>
             Łzy, które nie są na koncie, dopóki ich nie usuniesz albo nie przeniesiesz na konto, oraz to, że zostają tu
             na Twoje życzenie (localStorage).
@@ -84,7 +88,7 @@ export default function PrivacyPage() {
             Vercel (firma ze Stanów Zjednoczonych): działanie strony. Serwer strony działa we Frankfurcie, w Unii
             Europejskiej. Gotowe strony i pliki mogą być podawane z serwerów w innych krajach.
           </li>
-          <li>Dostawca poczty, który wysyła kody logowania: [do uzupełnienia].</li>
+          <li>Neon: wysyłanie kodów logowania na Twój adres e-mail, w ramach Neon Auth.</li>
         </ul>
         <p>
           Przekazywanie danych poza Europejski Obszar Gospodarczy: [do sprawdzenia: umowy powierzenia i podstawa
@@ -97,8 +101,8 @@ export default function PrivacyPage() {
 
         <h3>Jak długo</h3>
         <p>
-          Zapisane rozmowy i łzy: dopóki ich nie usuniesz, nie wycofasz zgody albo nie usuniesz konta. Konto: do jego
-          usunięcia. Usunięte dane znikają z bazy od razu. W historii bazy u Neon, służącej do jej odtwarzania, mogą
+          Rozmowy niezapisane na koncie: 7 dni od rozpoczęcia. Zapisane rozmowy i łzy: dopóki ich nie usuniesz, nie
+          wycofasz zgody albo nie usuniesz konta. Konto: do jego usunięcia. Usunięte dane znikają z bazy od razu. W historii bazy u Neon, służącej do jej odtwarzania, mogą
           pozostać jeszcze przez około 6 godzin. [Do uzupełnienia: okres dla dzienników i śladu zgód.]
         </p>
         <p>
@@ -112,8 +116,8 @@ export default function PrivacyPage() {
         <p>
           Możesz żądać dostępu do danych, ich sprostowania, usunięcia, ograniczenia przetwarzania i przeniesienia, a
           zgodę wycofać w każdej chwili, bez wpływu na to, co działo się wcześniej. Pobranie danych konta, wycofanie
-          zgody i usunięcie konta są w <Link href="/ustawienia">ustawieniach</Link>. W sprawie zapisu rozmów, których
-          nie było na koncie, napisz na kontakt podany wyżej. Możesz też złożyć skargę do Prezesa Urzędu Ochrony Danych
+          zgody i usunięcie konta są w <Link href="/ustawienia">ustawieniach</Link>. W sprawie rozmów, których nie było
+          na koncie, napisz na adres kontaktowy podany wyżej. Możesz też złożyć skargę do Prezesa Urzędu Ochrony Danych
           Osobowych.
         </p>
 

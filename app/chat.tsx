@@ -8,7 +8,8 @@ import { useEffect, useEffectEvent, useLayoutEffect, useRef, useState, type Form
 import { endedWithTear } from "@/lib/chat-items";
 import type { UiEvent } from "@/lib/witness";
 import { Item } from "./chat-parts";
-import { keepTear, onNewChatWanted, TOKEN_KEY, touchHistory } from "./chat-storage";
+import { TERMS_VERSION } from "@/lib/consent";
+import { acceptTerms, keepTear, onNewChatWanted, termsAccepted, TOKEN_KEY, touchHistory } from "./chat-storage";
 import TearsOffer from "./tears-offer";
 import Starters from "./starters";
 import { requestForHash } from "./card-links";
@@ -49,6 +50,9 @@ export default function Chat({ welcome, cardTitles }: { welcome: ReactNode; card
   const [busy, setBusy] = useState(false);
   const [paused, setPaused] = useState(false);
   const [asking, setAsking] = useState(false);
+  /** The consent to the conversation is being asked, before the first message from this browser. */
+  const [askingTerms, setAskingTerms] = useState(false);
+  const termsButton = useRef<HTMLButtonElement>(null);
   const scroller = useRef<HTMLElement>(null);
   const field = useRef<HTMLTextAreaElement>(null);
   const keepButton = useRef<HTMLButtonElement>(null);
@@ -129,7 +133,11 @@ export default function Chat({ welcome, cardTitles }: { welcome: ReactNode; card
     try {
       let token = sessionStorage.getItem(TOKEN_KEY);
       if (!token) {
-        const started = await fetch("/api/session", { method: "POST" });
+        const started = await fetch("/api/session", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ terms: TERMS_VERSION }),
+        });
         if (!started.ok) throw new Error(await errorMessage(started));
         token = (await started.json()).token as string;
         if (turn.current()) sessionStorage.setItem(TOKEN_KEY, token);
@@ -174,9 +182,29 @@ export default function Chat({ welcome, cardTitles }: { welcome: ReactNode; card
     e.preventDefault();
     const text = input.trim();
     if (!text || busy || !ready) return;
+    // The message waits in the box until the person has answered.
+    if (!termsAccepted()) return setAskingTerms(true);
     setInput("");
     void send(text);
   }
+
+  function agreeAndSend() {
+    acceptTerms();
+    setAskingTerms(false);
+    const text = input.trim();
+    if (!text || busy || !ready) return field.current?.focus();
+    setInput("");
+    void send(text);
+  }
+
+  function notNow() {
+    setAskingTerms(false);
+    field.current?.focus();
+  }
+
+  useEffect(() => {
+    if (askingTerms) termsButton.current?.focus();
+  }, [askingTerms]);
 
   function onKeyDown(e: KeyboardEvent<HTMLTextAreaElement>) {
     if (e.key === "Enter" && !e.shiftKey) {
@@ -232,6 +260,29 @@ export default function Chat({ welcome, cardTitles }: { welcome: ReactNode; card
             field.current?.focus();
           }}
         />
+      )}
+
+      {askingTerms && (
+        <div className="chat-bar">
+          <section
+            className="confirm terms"
+            role="group"
+            aria-labelledby="terms-question"
+            onKeyDown={(e) => e.key === "Escape" && notNow()}
+          >
+            <p id="terms-question">
+              Zanim zaczniesz: rozmowę prowadzi model Claude firmy Anthropic (Stany Zjednoczone) i tam trafia to, co
+              piszesz, także to, co dotyczy wiary i zdrowia psychicznego. Rozmowa, której nie zapisujesz na koncie, jest
+              usuwana po 7 dniach. <Link href="/prywatnosc#rozmowa">Więcej</Link>
+            </p>
+            <div>
+              <button ref={termsButton} type="button" className="primary" onClick={agreeAndSend}>
+                Zgadzam się i zaczynam
+              </button>
+              <button type="button" className="quiet" onClick={notNow}>Nie teraz</button>
+            </div>
+          </section>
+        </div>
       )}
 
       <form className={`composer${paused ? " resting" : ""}`} onSubmit={submit} autoComplete="off">

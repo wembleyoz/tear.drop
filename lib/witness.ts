@@ -73,6 +73,18 @@ const countRecentSessions = (since: Date, cap: number) =>
     cap,
   );
 
+/** The agent's sessions created before a moment, the oldest first, deleted ones aside. */
+export async function* sessionsCreatedBefore(before: Date): AsyncGenerator<{ id: string; createdAt: Date }> {
+  const list = anthropic().beta.sessions.list({
+    agent_id: config.agentId(),
+    "created_at[lt]": before.toISOString(),
+    include_archived: true,
+    order: "asc",
+    limit: 100,
+  });
+  for await (const session of list) yield { id: session.id, createdAt: new Date(session.created_at) };
+}
+
 /** What deleting a session needs from the API. */
 export const sessionsApi: SessionsApi = {
   remove: (id) => anthropic().beta.sessions.delete(id),

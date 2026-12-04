@@ -1,12 +1,14 @@
 // What this browser keeps. sessionStorage holds the current conversation until the tab closes:
 // its token, and its content only while it is not saved to an account. localStorage holds the tears
-// that are not on an account.
+// that are not on an account, and the consent to the conversation given in this browser.
 
 import { useSyncExternalStore } from "react";
 import { endedWithTear, type ChatItem } from "@/lib/chat-items";
+import { TERMS_VERSION } from "@/lib/consent";
 import type { UiTear } from "@/lib/deck";
 
 export const TOKEN_KEY = "teardrop-session";
+const TERMS_KEY = "teardrop-conversation-terms";
 const CHAT_KEY = "teardrop-chat";
 const TEARS_KEY = "teardrop-tears";
 const DECLINED_KEY = "teardrop-tears-kept-here";
@@ -55,6 +57,27 @@ export function wouldLoseCurrent(owner: string): boolean {
   const current = readSnapshot();
   if (!current || current.saved || (current.owner && current.owner !== owner)) return false;
   return current.items.some((item) => item.kind === "person") && !endedWithTear(current.items);
+}
+
+// The consent to the conversation, given in this browser: which wording, and when.
+
+export function termsAccepted(): boolean {
+  const found = readJson(() => localStorage, TERMS_KEY) as { version?: unknown } | null;
+  return found?.version === TERMS_VERSION;
+}
+
+export function acceptTerms(): void {
+  localStorage.setItem(TERMS_KEY, JSON.stringify({ version: TERMS_VERSION, at: new Date().toISOString() }));
+  markDataChanged();
+}
+
+/** Whether it is given in this browser, kept up to date. Null before the page runs in the browser. */
+export const useTermsAccepted = () => useSyncExternalStore<boolean | null>(subscribe, termsAccepted, () => null);
+
+/** Withdraws it in this browser. The next message asks again. */
+export function withdrawTerms(): void {
+  localStorage.removeItem(TERMS_KEY);
+  markDataChanged();
 }
 
 export function forgetConversation(): void {
