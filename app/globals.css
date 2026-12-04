@@ -639,6 +639,28 @@ main::-webkit-scrollbar-thumb, .entries::-webkit-scrollbar-thumb { background: #
 .day .title { font-family: var(--display); font-size: 0.9rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--parchment); }
 .day .motto { margin-top: 0.15rem; font-style: italic; font-size: 0.98rem; line-height: 1.4; color: var(--muted); text-wrap: pretty; }
 .day-tear { display: flex; justify-content: center; }
+button.day-tear { padding: 0.3rem; background: none; border: 0; border-radius: 50%; cursor: pointer; }
+button.day-tear:hover, button.day-tear:focus-visible { background: #d8bd841f; outline: none; }
+button.day-tear[aria-expanded="true"] .drop { filter: drop-shadow(0 0 0.4rem #f0d794aa); }
+/* A day's tears, opened under it: the person's own sentences, in the face of a tear. */
+.day-tears { grid-column: 1 / -1; display: flex; flex-direction: column; align-items: center; margin: 0.5rem 0 0.2rem; padding: 0 0.4rem 0.3rem; text-align: center; }
+/* A fine gold thread fading at both ends: between the card and its tears, and between the tears. */
+.day-tears::before, .day-tears figure + figure::before {
+  content: "";
+  display: block;
+  width: min(12rem, 60%);
+  height: 1px;
+  margin: 0 auto 1rem;
+  background: linear-gradient(90deg, transparent, #d8bd8480, transparent);
+}
+.day-tears::before { margin-bottom: 1.1rem; }
+.day-tears figure { width: 100%; margin: 0 0 1rem; }
+.day-tears figure + figure::before { width: 2.5rem; }
+.day-tears blockquote { margin: 0; font-family: var(--display); font-size: 1.15rem; line-height: 1.45; color: var(--parchment); overflow-wrap: anywhere; text-wrap: balance; }
+.day-tears figcaption { margin-top: 0.3rem; font-size: 0.82rem; color: var(--muted); }
+.day-tears .more { font-size: 0.9rem; color: var(--muted); }
+.day-tears .more:hover { color: var(--gold-soft); }
+.day-highlight .day-tears { max-width: 26rem; margin: 1rem auto 0; }
 .day-tear .drop { width: 0.95rem; }
 @media (max-width: 30rem) {
   .day { grid-template-columns: 4.6rem 1.8rem 1fr 1.2rem; gap: 0.6rem; padding: 0.75rem 0.7rem; }
