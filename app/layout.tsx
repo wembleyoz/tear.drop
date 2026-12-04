@@ -13,8 +13,8 @@ const text = Ysabeau({ variable: "--font-ysabeau", subsets: ["latin", "latin-ext
 const hebrew = Frank_Ruhl_Libre({ variable: "--font-frank-ruhl", subsets: ["hebrew"], weight: "400" });
 
 const description = "Kontemplacyjna rozmowa z kartami Teardrop. Łza, która nie płynie z bólu, a z rozpoznania prawdy.";
-// The picture a shared link shows: public/og.jpg, a lighter 1200 px copy of public/og.png.
-const preview = { url: "/og.jpg", width: 1200, height: 675, alt: "Teardrop: złota kropla na fioletowym tle" };
+// The picture a shared link shows: public/og.jpg, a lighter 1200 x 630 copy of public/og.png, cut to the Open Graph shape.
+const preview = { url: "/og.jpg", width: 1200, height: 630, alt: "Teardrop: złota kropla na fioletowym tle" };
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://teardrop-liart.vercel.app"),
