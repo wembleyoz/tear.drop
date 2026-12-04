@@ -18,7 +18,7 @@ function richText(text: string): ReactNode[] {
   return out;
 }
 
-function Card({ card }: { card: UiCard }) {
+export function Card({ card }: { card: UiCard }) {
   return (
     <figure className="card" data-group={card.group.toLowerCase()}>
       <div className="letter">{card.letter}</div>

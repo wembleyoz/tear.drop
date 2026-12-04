@@ -242,17 +242,6 @@ main {
 /* The welcome. */
 .welcome { max-width: 31rem; margin: clamp(0.5rem, 6vh, 4rem) auto 1rem; text-align: center; color: var(--muted); }
 .welcome .drop { width: 1.7rem; }
-.welcome .wordmark {
-  margin: 0.7rem 0 0;
-  padding-left: 0.3em; /* balances the tracking after the last letter */
-  font-family: var(--display);
-  font-size: clamp(1.9rem, 7.5vw, 3rem);
-  line-height: 1.25;
-  letter-spacing: 0.3em;
-  text-transform: uppercase;
-  color: var(--parchment);
-  text-shadow: 0 0 2.5rem #d8bd8440;
-}
 .welcome .essence { margin: 0.5rem auto 0; max-width: 24rem; font-style: italic; font-size: 1.18rem; color: var(--gold-soft); text-wrap: balance; }
 .welcome p { text-wrap: pretty; }
 .welcome .honest { font-size: 0.97rem; margin: 0.7rem 0; }
@@ -558,23 +547,17 @@ main::-webkit-scrollbar, .entries::-webkit-scrollbar { width: 6px; }
 main::-webkit-scrollbar-track, .entries::-webkit-scrollbar-track { background: transparent; }
 main::-webkit-scrollbar-thumb, .entries::-webkit-scrollbar-thumb { background: #d8bd8440; border-radius: 3px; }
 
-/* Conversation starters: one quiet row above the input, swiped on a phone, never moving by itself. */
-.starters { width: 100%; max-width: 42rem; margin: 0 auto; }
-.starters ul {
-  display: flex;
-  gap: 0.5rem;
-  margin: 0;
-  padding: 0.3rem 1rem 0.1rem;
-  list-style: none;
-  overflow-x: auto;
-  scroll-snap-type: x proximity;
-  scroll-padding-inline: 1rem;
-  scrollbar-width: none;
-  mask-image: linear-gradient(90deg, transparent, #000 1rem calc(100% - 1rem), transparent);
-}
-.starters ul::-webkit-scrollbar { display: none; }
-.starters li { flex: none; scroll-snap-align: start; }
-.starters button {
+/* Conversation starters: one quiet row above the input, a carousel moved by hand (swipe, drag,
+   arrows), never by itself. */
+.starters { display: flex; align-items: center; gap: 0.3rem; width: 100%; max-width: 42rem; margin: 0 auto; padding: 0.3rem 0.4rem 0.1rem; }
+.starters-viewport { flex: 1; min-width: 0; overflow: hidden; cursor: grab; }
+.starters-viewport:active { cursor: grabbing; }
+.starters-viewport.fade-start { mask-image: linear-gradient(90deg, transparent, #000 1.2rem); }
+.starters-viewport.fade-end { mask-image: linear-gradient(90deg, #000 calc(100% - 1.2rem), transparent); }
+.starters-viewport.fade-start.fade-end { mask-image: linear-gradient(90deg, transparent, #000 1.2rem calc(100% - 1.2rem), transparent); }
+.starters ul { display: flex; gap: 0.5rem; margin: 0; padding: 0.1rem 0; list-style: none; touch-action: pan-y pinch-zoom; }
+.starters li { flex: none; }
+.starter {
   padding: 0.4rem 1rem;
   font: inherit;
   font-size: 0.95rem;
@@ -584,51 +567,35 @@ main::-webkit-scrollbar-thumb, .entries::-webkit-scrollbar-thumb { background: #
   border: 1px solid var(--glass-edge);
   border-radius: 2rem;
   cursor: pointer;
+  user-select: none;
   transition: color 0.3s, border-color 0.3s;
 }
-.starters button:hover, .starters button:focus-visible { color: var(--gold-soft); border-color: var(--gold-line); outline: none; }
-@media (prefers-reduced-motion: no-preference) {
-  .starters { animation: arrive 1.6s ease-out; }
-}
-
-/* The card of the day on the welcome screen: lying on the table, smaller than a card in a conversation. */
-.today {
-  --tint: #d8bd8426;
-  max-width: 24rem;
-  margin: 0.4rem auto 1.6rem;
-  padding: 1rem 1.2rem 0.9rem;
-  background: linear-gradient(160deg, var(--tint), transparent 75%), var(--glass);
-  border: 1px solid var(--gold-line);
-  border-radius: 1.3rem;
-  box-shadow: var(--lift);
-}
-.today[data-group="roots"] { --tint: #2b4bab4d; }
-.today[data-group="flow"] { --tint: #2b7a943d; }
-.today[data-group="void"] { --tint: #05040a6b; }
-.today[data-group="light"] { --tint: #a68a3a45; }
-.today[data-group="archetypes"] { --tint: #6d2f9c4d; }
-.today-label { margin: 0; font-size: 0.74rem; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold-soft); text-align: center; }
-.today-body { display: flex; align-items: center; gap: 1rem; margin-top: 0.75rem; }
-.today .letter { flex: none; width: 2.6rem; font-family: var(--hebrew); font-size: 2.4rem; line-height: 1; text-align: center; color: var(--gold); text-shadow: 0 0 1rem #f0d79455; }
-.today .title { margin: 0; font-family: var(--display); font-size: 1.02rem; font-weight: 400; letter-spacing: 0.16em; text-transform: uppercase; color: var(--parchment); }
-.today .motto { margin: 0.3rem 0 0; font-style: italic; font-size: 1.02rem; line-height: 1.45; color: var(--parchment); text-wrap: pretty; }
-.today-actions { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-top: 0.9rem; }
-.today-actions button {
-  padding: 0.35rem 0.95rem;
+.starter:hover, .starter:focus-visible { color: var(--gold-soft); border-color: var(--gold-line); outline: none; }
+.starters-arrow {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0 0 0.15rem;
   font: inherit;
-  font-size: 0.92rem;
+  font-size: 1.35rem;
+  line-height: 1;
   color: var(--gold-soft);
   background: #ffffff0a;
   border: 1px solid var(--gold-line);
-  border-radius: 2rem;
+  border-radius: 50%;
   cursor: pointer;
-  transition: background 0.3s;
+  transition: opacity 0.3s, border-color 0.3s;
 }
-.today-actions button:hover, .today-actions button:focus-visible { background: #d8bd841f; outline: none; }
-.today-actions a { font-size: 0.92rem; color: var(--muted); }
-.today-actions a:hover { color: var(--gold-soft); }
+.starters-arrow:hover:not(:disabled), .starters-arrow:focus-visible { border-color: var(--gold-soft); outline: none; }
+.starters-arrow:disabled { opacity: 0; cursor: default; }
+/* On a touch screen the finger is enough: no arrows. */
+@media (hover: none) and (pointer: coarse) {
+  .starters-arrow { display: none; }
+}
 @media (prefers-reduced-motion: no-preference) {
-  .today { animation: arrive 1.4s ease-out; }
+  .starters { animation: arrive 1.6s ease-out; }
 }
 
 /* Karty dni: one row per day, newest first, a drop where a tear was kept. */
@@ -651,7 +618,6 @@ main::-webkit-scrollbar-thumb, .entries::-webkit-scrollbar-thumb { background: #
 .day[data-group="void"] { --tint: #05040a40; }
 .day[data-group="light"] { --tint: #a68a3a24; }
 .day[data-group="archetypes"] { --tint: #6d2f9c26; }
-.day.today-row { border: 1px solid var(--gold-line); box-shadow: var(--lift); }
 .day .when { display: flex; flex-direction: column; font-size: 0.88rem; line-height: 1.35; color: var(--muted); }
 .day .when span:first-child { color: var(--parchment); }
 .day .letter { font-family: var(--hebrew); font-size: 1.9rem; line-height: 1; text-align: center; color: var(--gold); }
@@ -662,3 +628,20 @@ main::-webkit-scrollbar-thumb, .entries::-webkit-scrollbar-thumb { background: #
 @media (max-width: 30rem) {
   .day { grid-template-columns: 4.6rem 1.8rem 1fr 1.2rem; gap: 0.6rem; padding: 0.75rem 0.7rem; }
 }
+
+/* Today's card at the top of the calendar, as it lies in a conversation. */
+.day-highlight { margin: 1.6rem auto 0.6rem; }
+.day-highlight-label { margin: 0; font-family: var(--sans); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold-soft); }
+.day-highlight .card { margin: 1rem auto 1.2rem; }
+.day-highlight-actions { display: flex; justify-content: center; align-items: center; gap: 0.9rem; }
+.day-highlight-actions .talk {
+  padding: 0.45rem 1.2rem;
+  color: var(--gold-soft);
+  text-decoration: none;
+  background: #ffffff0a;
+  border: 1px solid var(--gold-line);
+  border-radius: 2rem;
+  transition: border-color 0.3s;
+}
+.day-highlight-actions .talk:hover, .day-highlight-actions .talk:focus-visible { border-color: var(--gold-soft); outline: none; }
+.day-highlight-actions .day-tear .drop { width: 1.1rem; }

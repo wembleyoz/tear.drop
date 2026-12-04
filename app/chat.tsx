@@ -11,7 +11,7 @@ import { Item } from "./chat-parts";
 import { keepTear, onNewChatWanted, TOKEN_KEY, touchHistory } from "./chat-storage";
 import TearsOffer from "./tears-offer";
 import Starters from "./starters";
-import TodayCard from "./today-card";
+import { ASK_FOR_TODAYS_CARD, TODAYS_CARD_HASH } from "./todays-card-link";
 import { useConversation } from "./use-conversation";
 
 const PAUSE_MS = 6000;
@@ -53,6 +53,14 @@ export default function Chat({ welcome }: { welcome: ReactNode }) {
   const keepButton = useRef<HTMLButtonElement>(null);
   const newButton = useRef<HTMLButtonElement>(null);
   const returnFocus = useRef(false);
+
+  // Arriving from the calendar's "Porozmawiaj przy niej" (/#karta-dnia): the request waits in the box.
+  useEffect(() => {
+    if (location.hash !== `#${TODAYS_CARD_HASH}`) return;
+    history.replaceState(null, "", location.pathname + location.search);
+    setInput(ASK_FOR_TODAYS_CARD);
+    field.current?.focus();
+  }, []);
 
   useEffect(() => {
     scroller.current?.scrollTo({ top: scroller.current.scrollHeight, behavior: "smooth" });
@@ -184,14 +192,6 @@ export default function Chat({ welcome }: { welcome: ReactNode }) {
       {items.length === 0 && ready && <TearsOffer />}
       <main ref={scroller} aria-live={quiet ? "off" : "polite"}>
         {items.length === 0 && (loading ? <p className="welcome">Wczytuję rozmowę…</p> : welcome)}
-        {items.length === 0 && ready && !loading && (
-          <TodayCard
-            onOpen={(text) => {
-              setInput(text);
-              field.current?.focus();
-            }}
-          />
-        )}
         {items.map((item, i) => (
           <Item
             key={item.kind === "witness" ? item.id : i}
