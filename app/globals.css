@@ -724,7 +724,9 @@ button.day-tear[aria-expanded="true"] .drop { filter: drop-shadow(0 0 0.4rem #f0
 .deck-tears-note { margin-top: -0.4rem; }
 
 /* The front page: the essence, then sections parted by a fading gold thread, as in the calendar. */
-.land { max-width: 34rem; margin: 0 auto; padding: clamp(1.5rem, 7vh, 4.5rem) 1.2rem 3rem; text-align: center; }
+/* main keeps its full width, so its scrollbar stays at the window's edge; the column is the sections. */
+.land { padding-top: clamp(1.5rem, 7vh, 4.5rem); padding-bottom: 3rem; text-align: center; }
+.land > section { max-width: 34rem; margin-inline: auto; }
 .land .drop { width: 2rem; }
 .land h1 { margin: 0.9rem auto 0; max-width: 26rem; font-family: var(--display); font-weight: 400; font-size: clamp(1.55rem, 4.6vw, 2.15rem); line-height: 1.3; color: var(--parchment); text-wrap: balance; }
 .land-lead { margin: 1.2rem auto 0; max-width: 28rem; color: var(--muted); text-wrap: pretty; }

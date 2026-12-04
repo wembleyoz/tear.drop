@@ -5,6 +5,7 @@
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { authClient } from "@/lib/auth/client";
+import { CHAT_PATH } from "../../card-links";
 import { continueSaved, wouldLoseCurrent } from "../../chat-storage";
 
 const FAILED = "Nie udało się połączyć. Spróbuj jeszcze raz za chwilę.";
@@ -60,8 +61,7 @@ export default function Continue({ id }: { id: string }) {
     }
     continueSaved(body.token, user);
     // A full load on purpose, so that nothing of the earlier conversation stays behind in the chat.
-    // eslint-disable-next-line @next/next/no-location-assign-relative-destination
-    window.location.assign("/");
+    window.location.assign(CHAT_PATH);
   }
 
   function stay() {

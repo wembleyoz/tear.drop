@@ -7,6 +7,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { authClient } from "@/lib/auth/client";
+import { CHAT_PATH } from "../card-links";
 import { requestConsent } from "../use-consent";
 
 function messageFor(error: unknown): string {
@@ -67,7 +68,7 @@ export default function LoginForm() {
       // Without consent to saving, the consent screen comes next. If it cannot be checked now,
       // nothing is saved anyway, so the way back to the conversation stays open.
       const consent = await requestConsent().catch(() => null);
-      router.push(consent && !consent.given ? "/zgoda" : "/");
+      router.push(consent && !consent.given ? "/zgoda" : CHAT_PATH);
     });
 
   const submit = (action: () => void) => (e: FormEvent) => {
