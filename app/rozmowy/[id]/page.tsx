@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import Preview from "./preview";
 
-export const metadata: Metadata = { title: "Rozmowa · Teardrop", robots: { index: false } };
+export const metadata: Metadata = { title: "Rozmowa", robots: { index: false } };
 
 export default function ConversationPage({ params }: PageProps<"/rozmowy/[id]">) {
   return (

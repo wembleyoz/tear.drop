@@ -5,7 +5,12 @@ import { Suspense } from "react";
 import { daysSoFar } from "@/lib/daily";
 import Days from "./days";
 
-export const metadata: Metadata = { title: "Karty dni · Teardrop", robots: { index: false } };
+export const metadata: Metadata = {
+  title: "Karty dni",
+  description:
+    "Karta dnia Teardrop: jedna karta dla wszystkich, od północy do północy czasu polskiego, i karty minionych dni.",
+  alternates: { canonical: "/dni" },
+};
 
 export default function DaysPage() {
   return (

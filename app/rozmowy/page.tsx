@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Conversations from "./conversations";
 
-export const metadata: Metadata = { title: "Rozmowy · Teardrop", robots: { index: false } };
+export const metadata: Metadata = { title: "Rozmowy", robots: { index: false } };
 
 export default function ConversationsPage() {
   return (

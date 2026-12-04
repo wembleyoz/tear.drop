@@ -5,7 +5,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import ConsentForm from "./consent-form";
 
-export const metadata: Metadata = { title: "Zapis rozmów i łez · Teardrop" };
+export const metadata: Metadata = { title: "Zapis rozmów i łez", robots: { index: false } };
 
 export default function ConsentPage() {
   return (

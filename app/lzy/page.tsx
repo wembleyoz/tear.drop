@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Tears from "./tears";
 
-export const metadata: Metadata = { title: "Twoje łzy · Teardrop", robots: { index: false } };
+export const metadata: Metadata = { title: "Twoje łzy", robots: { index: false } };
 
 export default function TearsPage() {
   return (

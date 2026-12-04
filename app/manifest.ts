@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { DESCRIPTION } from "@/lib/site";
 
 // Makes Teardrop installable on a phone's home screen, where it opens full screen like an app.
 
@@ -7,7 +8,7 @@ export default function manifest(): MetadataRoute.Manifest {
     id: "/",
     name: "Teardrop",
     short_name: "Teardrop",
-    description: "Kontemplacyjna rozmowa z kartami Teardrop. Łza, która nie płynie z bólu, a z rozpoznania prawdy.",
+    description: DESCRIPTION,
     lang: "pl",
     start_url: "/",
     scope: "/",

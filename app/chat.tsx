@@ -191,7 +191,7 @@ export default function Chat({ welcome, cardTitles }: { welcome: ReactNode; card
 
   return (
     <div className="chat">
-      <h1 className="sr-only">Rozmowa ze Świadkiem</h1>
+      <h1 className="sr-only">Teardrop: rozmowa ze Świadkiem przy kartach</h1>
       {items.length === 0 && ready && <TearsOffer />}
       <main ref={scroller} aria-live={quiet ? "off" : "polite"}>
         {items.length === 0 && (loading ? <p className="welcome">Wczytuję rozmowę…</p> : welcome)}
