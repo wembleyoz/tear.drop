@@ -36,7 +36,7 @@ export default function Settings() {
           )}
           <p className="lead">Ustawienia dotyczą zalogowanego konta.</p>
           <Link href="/logowanie">Zaloguj</Link>
-          <Link href="/">Wróć do rozmowy</Link>
+          <Link href="/rozmowa">Wróć do rozmowy</Link>
         </div>
       )}
       <p className="lead">

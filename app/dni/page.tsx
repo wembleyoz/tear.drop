@@ -25,7 +25,7 @@ export default function DaysPage() {
         <DaysSoFar />
       </Suspense>
       <p className="lead">
-        <Link href="/">Wróć do rozmowy</Link>
+        <Link href="/rozmowa">Wróć do rozmowy</Link>
       </p>
     </main>
   );

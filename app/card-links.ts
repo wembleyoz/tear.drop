@@ -2,13 +2,18 @@
 // the person's request; the Witness opens the card itself when the person sends it (todays_card
 // for the card of the day, open_card for a card the person returns to).
 
+/** Where the conversation lives. The site's front page (/) is the landing page. */
+export const CHAT_PATH = "/rozmowa";
+
 export const TODAYS_CARD_HASH = "karta-dnia";
+/** From the calendar or the landing page: a conversation at the card of the day. */
+export const TODAYS_CARD_HREF = `${CHAT_PATH}#${TODAYS_CARD_HASH}`;
 export const ASK_FOR_TODAYS_CARD = "Chcę porozmawiać przy karcie dnia.";
 
 const RETURN_PREFIX = "wroc-do-karty=";
 
 /** From the deck: back to a card that has the person's tears. */
-export const returnToCardHref = (cardId: string) => `/#${RETURN_PREFIX}${encodeURIComponent(cardId)}`;
+export const returnToCardHref = (cardId: string) => `${CHAT_PATH}#${RETURN_PREFIX}${encodeURIComponent(cardId)}`;
 
 /** What waits in the message box after arriving with this hash (without "#"), if anything. */
 export function requestForHash(hash: string, cardTitles: Record<string, string>): string | undefined {

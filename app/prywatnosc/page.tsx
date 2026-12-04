@@ -123,7 +123,7 @@ export default function PrivacyPage() {
         <p>Świadek to model językowy, nie pomoc kryzysowa. W kryzysie zadzwoń na 116 123 albo 112.</p>
 
         <p>
-          <Link href="/">Wróć do rozmowy</Link>
+          <Link href="/rozmowa">Wróć do rozmowy</Link>
         </p>
       </div>
     </main>

@@ -94,7 +94,7 @@ export default function LoginForm() {
     return (
       <div className="form">
         <p className="lead">Zalogowane konto: {session.user.email}</p>
-        <Link href="/">Wróć do rozmowy</Link>
+        <Link href="/rozmowa">Wróć do rozmowy</Link>
         <Link href="/ustawienia">Ustawienia</Link>
         <button type="button" className="quiet" onClick={signOut} disabled={busy}>Wyloguj</button>
         {problem && <p className="problem" role="alert">{problem}</p>}
@@ -148,7 +148,7 @@ export default function LoginForm() {
       <p className="status" role="status">{notice}</p>
       {problem && <p className="problem" role="alert">{problem}</p>}
       <p className="lead">
-        <Link href="/">Rozmowa działa także bez logowania.</Link>
+        <Link href="/rozmowa">Rozmowa działa także bez logowania.</Link>
       </p>
       <p className="lead">
         <Link href="/prywatnosc">Polityka prywatności (szkic)</Link>

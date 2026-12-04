@@ -11,7 +11,7 @@ export default function ConversationsPage() {
       <div className="divider short" aria-hidden="true" />
       <Conversations />
       <p className="lead">
-        <Link href="/">Wróć do rozmowy</Link>
+        <Link href="/rozmowa">Wróć do rozmowy</Link>
       </p>
     </main>
   );

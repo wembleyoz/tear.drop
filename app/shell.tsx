@@ -6,6 +6,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type MouseEvent, type ReactNode } from "react";
+import { CHAT_PATH } from "./card-links";
 import { askForNewChat } from "./chat-storage";
 import Drop from "./drop";
 import { AccountCorner, History, MenuLinks } from "./history";
@@ -50,7 +51,7 @@ export default function Shell({ children }: { children: ReactNode }) {
 
   function beginAgain() {
     setOpen(false);
-    if (window.location.pathname !== "/") router.push("/");
+    if (window.location.pathname !== CHAT_PATH) router.push(CHAT_PATH);
     // After the menu has closed, so that the conversation can take the focus.
     setTimeout(askForNewChat, 0);
   }

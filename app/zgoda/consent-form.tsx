@@ -14,7 +14,7 @@ export default function ConsentForm() {
       <div className="form">
         <p className="lead">Zapis dotyczy tylko zalogowanego konta.</p>
         <Link href="/logowanie">Zaloguj</Link>
-        <Link href="/">Wróć do rozmowy</Link>
+        <Link href="/rozmowa">Wróć do rozmowy</Link>
       </div>
     );
   }
@@ -60,7 +60,7 @@ function ConsentChoice() {
 
       {status?.given && (
         <div className="form">
-          <Link href="/">Wróć do rozmowy</Link>
+          <Link href="/rozmowa">Wróć do rozmowy</Link>
           <Link href="/ustawienia">Ustawienia</Link>
         </div>
       )}
@@ -75,7 +75,7 @@ function ConsentChoice() {
             </span>
           </label>
           <button type="submit" className="primary" disabled={!agreed || busy}>Włącz zapis</button>
-          <Link href="/">Nie teraz</Link>
+          <Link href="/rozmowa">Nie teraz</Link>
         </form>
       )}
 
@@ -83,7 +83,7 @@ function ConsentChoice() {
       {problem && !status && (
         <div className="form">
           <button type="button" className="quiet" onClick={retry}>Spróbuj jeszcze raz</button>
-          <Link href="/">Wróć do rozmowy</Link>
+          <Link href="/rozmowa">Wróć do rozmowy</Link>
         </div>
       )}
     </>

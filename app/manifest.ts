@@ -10,7 +10,7 @@ export default function manifest(): MetadataRoute.Manifest {
     short_name: "Teardrop",
     description: DESCRIPTION,
     lang: "pl",
-    start_url: "/",
+    start_url: "/rozmowa",
     scope: "/",
     display: "standalone",
     background_color: "#100e18",

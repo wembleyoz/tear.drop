@@ -10,7 +10,7 @@ import type { UiDay } from "@/lib/daily";
 import { Card } from "../chat-parts";
 import { sayCalendarDay, sayCalendarMonth, sayWeekday } from "../dates";
 import Drop from "../drop";
-import { TODAYS_CARD_HASH } from "../card-links";
+import { TODAYS_CARD_HREF } from "../card-links";
 import { useTears, type PersonTear } from "../use-tears";
 
 type TearsByDay = Map<string, PersonTear[]>;
@@ -78,7 +78,7 @@ function Today({ day, tears }: { day: UiDay; tears: TearsByDay }) {
       </h2>
       <Card card={day.card} />
       <div className="day-highlight-actions">
-        <Link href={`/#${TODAYS_CARD_HASH}`} className="talk">Porozmawiaj przy niej</Link>
+        <Link href={TODAYS_CARD_HREF} className="talk">Porozmawiaj przy niej</Link>
         {button}
       </div>
       {panel}
