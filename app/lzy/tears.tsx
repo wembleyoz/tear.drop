@@ -7,11 +7,13 @@ import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from "re
 import { authClient } from "@/lib/auth/client";
 import type { UiTear } from "@/lib/deck";
 import type { AccountTear } from "@/lib/records";
-import { markDataChanged, parseTears, removeTears, useKeptTears, type KeptTear } from "../chat-storage";
+import { markDataChanged, parseTears, removeTears, useDataRevision, useKeptTears, type KeptTear } from "../chat-storage";
 import { Tear } from "../chat-parts";
 import ConfirmDelete from "../confirm-delete";
 import { sayDay } from "../dates";
+import { moveTearsToAccount } from "../tears-offer";
 import { requestDeletion, useAccountRecord } from "../use-account-record";
+import { requestConsent } from "../use-consent";
 
 export default function Tears() {
   const { data: session, isPending, error } = authClient.useSession();
@@ -36,13 +38,17 @@ function SignedIn() {
   return (
     <>
       <AccountTears />
-      <BrowserTears title="Tylko w tej przeglądarce" />
+      <BrowserTears title="Tylko w tej przeglądarce" movable />
     </>
   );
 }
 
 function AccountTears() {
-  const { data, problem, change, retry } = useAccountRecord<{ tears: AccountTear[] }>("/api/tears");
+  // Read again when tears arrive from this browser.
+  const { data, problem, change, retry } = useAccountRecord<{ tears: AccountTear[] }>(
+    "/api/tears",
+    String(useDataRevision()),
+  );
 
   async function remove(id: string) {
     const failed = await requestDeletion(`/api/tears/${id}`);
@@ -75,7 +81,7 @@ function AccountTears() {
 }
 
 /** Tears kept in this browser. Without a title and an empty text it shows nothing when there are none. */
-function BrowserTears({ title, empty }: { title?: string; empty?: string }) {
+function BrowserTears({ title, empty, movable }: { title?: string; empty?: string; movable?: boolean }) {
   const raw = useKeptTears();
   const tears = useMemo(
     () => (raw === undefined ? null : parseTears(raw).sort((a, b) => (b.at ?? "").localeCompare(a.at ?? ""))),
@@ -98,11 +104,67 @@ function BrowserTears({ title, empty }: { title?: string; empty?: string }) {
   return (
     <>
       {title && <h3 className="section">{title}</h3>}
+      {movable && tears.length > 0 && <MoveToAccount count={tears.length} />}
       <List
         tears={tears.map((t) => ({ key: `${t.at} ${t.sentence}`, at: t.at, tear: t, remove: () => remove(t) }))}
         empty={empty ? <p className="lead">{empty}</p> : null}
       />
     </>
+  );
+}
+
+/** On this page the way to the account is always there, even after "Zostaw tutaj" in the chat:
+ *  the person came here to look after their tears. */
+function MoveToAccount({ count }: { count: number }) {
+  /** Null until the server has answered. */
+  const [consent, setConsent] = useState<boolean | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [problem, setProblem] = useState("");
+
+  useEffect(() => {
+    let live = true;
+    requestConsent().then(
+      (status) => live && setConsent(status.given),
+      () => live && setConsent(false),
+    );
+    return () => {
+      live = false;
+    };
+  }, []);
+
+  async function move() {
+    setBusy(true);
+    setProblem("");
+    try {
+      await moveTearsToAccount();
+      // The list above reads the account again, and this section goes with the last tear.
+      markDataChanged();
+    } catch (error) {
+      setProblem((error as Error).message);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  if (consent === null) return null;
+  if (!consent) {
+    return (
+      <p className="lead">
+        Żeby przenieść je na konto, <Link href="/zgoda">włącz zapis</Link>.
+      </p>
+    );
+  }
+  return (
+    <div className="form">
+      <p className="lead">
+        {count === 1 ? "Ta łza jest tylko tutaj." : `Te łzy (${count}) są tylko tutaj.`} Na koncie będą też na innych
+        urządzeniach.
+      </p>
+      <button type="button" className="primary" onClick={move} disabled={busy}>
+        {busy ? "Przenoszę…" : "Przenieś na konto"}
+      </button>
+      {problem && <p className="problem" role="alert">{problem}</p>}
+    </div>
   );
 }
 

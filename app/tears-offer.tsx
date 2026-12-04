@@ -6,10 +6,31 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { authClient } from "@/lib/auth/client";
 import { MAX_TEARS_PER_REQUEST } from "@/lib/tear-limits";
-import { declineOffer, offerDeclined, readTears, removeTears } from "./chat-storage";
+import { declineOffer, markDataChanged, offerDeclined, readTears, removeTears } from "./chat-storage";
 import { requestConsent } from "./use-consent";
 
 const FAILED = "Nie udało się teraz przenieść łez. Zostają w tej przeglądarce.";
+
+/** Sends the tears kept in this browser to the account, part by part. Only what the server has
+ *  confirmed leaves the browser. Throws with what to tell the person. */
+export async function moveTearsToAccount(): Promise<void> {
+  try {
+    const tears = readTears();
+    for (let from = 0; from < tears.length; from += MAX_TEARS_PER_REQUEST) {
+      const part = tears.slice(from, from + MAX_TEARS_PER_REQUEST);
+      const response = await fetch("/api/tears/import", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ tears: part }),
+      });
+      if (!response.ok) throw new Error((await response.json().catch(() => null))?.error ?? FAILED);
+      removeTears(part);
+    }
+  } catch (error) {
+    // A network failure carries an English message from the browser, so it is replaced.
+    throw new Error(error instanceof Error && !(error instanceof TypeError) ? error.message : FAILED);
+  }
+}
 
 export default function TearsOffer() {
   const { data: session } = authClient.useSession();
@@ -54,23 +75,12 @@ function Offer({ userId }: { userId: string }) {
     setBusy(true);
     setProblem("");
     try {
-      const tears = readTears();
-      for (let from = 0; from < tears.length; from += MAX_TEARS_PER_REQUEST) {
-        const part = tears.slice(from, from + MAX_TEARS_PER_REQUEST);
-        const response = await fetch("/api/tears/import", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ tears: part }),
-        });
-        if (!response.ok) throw new Error((await response.json().catch(() => null))?.error ?? FAILED);
-        // Only what the server has confirmed leaves the browser.
-        removeTears(part);
-      }
+      await moveTearsToAccount();
+      markDataChanged();
       setCount(0);
       setDone("Łzy są już na koncie.");
     } catch (error) {
-      // A network failure carries an English message from the browser, so it is replaced.
-      setProblem(error instanceof Error && !(error instanceof TypeError) ? error.message : FAILED);
+      setProblem((error as Error).message);
     } finally {
       setBusy(false);
     }
