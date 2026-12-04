@@ -167,7 +167,8 @@ async function runTool(sessionId: string, name: string, input: Record<string, un
       }
       return [
         `Aplikacja zapisała zdanie i pokazała człowiekowi fragment Ewangelii i afirmację z karty ${card.title}. ` +
-          "Nie powtarzaj ich i nie tłumacz karty, jej obrazu ani afirmacji. Jeśli coś piszesz, to najwyżej jedno " +
+          "Nie powtarzaj ich i nie tłumacz karty, jej obrazu ani afirmacji. Zapisu nie musisz potwierdzać, a jeśli " +
+          "potwierdzasz, to bez rodzaju („Zapisane.”), nie „zapisałam” ani „zapisałem”. Jeśli coś piszesz, to najwyżej jedno " +
           "krótkie zdanie, które oddaje człowiekowi jego własne zdanie. Możesz też nie dopisać nic.",
         [{ type: "tear", ...tearForUi(sentence, card) }],
       ];
