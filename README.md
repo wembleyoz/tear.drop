@@ -120,10 +120,18 @@ Nie dodawaj `https://*.vercel.app`: to zaufanie do każdej strony na Vercelu.
 
 ### Gałąź produkcyjna (przed pierwszym wdrożeniem z kontami)
 
-Neon Auth na `main` jest włączony. Lokalny `.env.local` zostaje na gałęzi `dev`, a adres Neon Auth gałęzi `main` trafia tylko do zmiennych produkcyjnych na Vercelu. Ustawione są też: weryfikacja e-maila kodem, dwie domeny produkcyjne i wyłączony localhost. Polecenia, które to ustawiają:
+Neon Auth na `main` jest włączony. Lokalny `.env.local` zostaje na gałęzi `dev`, a adres Neon Auth gałęzi `main` trafia tylko do zmiennych produkcyjnych na Vercelu. Ustawione są też: weryfikacja e-maila kodem, domeny produkcyjne (www.teardrop.in, teardrop.in i dwa adresy na Vercelu) i wyłączony localhost. Polecenia, które to ustawiają:
 
 ```bash
 neon neon-auth config email-password update --project-id steep-poetry-90864965 --branch main --require-email-verification --email-verification-method otp
+```
+
+```bash
+neon neon-auth domain add https://www.teardrop.in --project-id steep-poetry-90864965 --branch main
+```
+
+```bash
+neon neon-auth domain add https://teardrop.in --project-id steep-poetry-90864965 --branch main
 ```
 
 ```bash
