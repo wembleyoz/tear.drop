@@ -23,11 +23,11 @@ export default function ConversationPage() {
           <Drop />
           <p className="essence">{ESSENCE}</p>
           <div className="divider" aria-hidden="true" />
-          <p>Każda karta jest lustrem. Każde słowo — spotkaniem.</p>
-          <p>Z czym przychodzisz?</p>
           <Suspense fallback={null}>
             <TodaysCard />
           </Suspense>
+          <p>Każda karta jest lustrem. Każde słowo{"\u00a0"}— spotkaniem.</p>
+          <p>Z czym przychodzisz?</p>
         </section>
       }
     />
