@@ -1,9 +1,10 @@
 "use client";
 
 // The person's tears: from the account when signed in, and those that live only in this browser.
+// Under each tear, the Light of its card.
 
 import Link from "next/link";
-import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { createContext, useContext, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { authClient } from "@/lib/auth/client";
 import type { UiTear } from "@/lib/deck";
 import type { AccountTear } from "@/lib/records";
@@ -15,7 +16,18 @@ import { moveTearsToAccount } from "../tears-offer";
 import { requestDeletion, useAccountRecord } from "../use-account-record";
 import { requestConsent } from "../use-consent";
 
-export default function Tears() {
+/** The Light of each card, by card id. */
+const Lights = createContext<Record<string, string[]>>({});
+
+export default function Tears({ lights }: { lights: Record<string, string[]> }) {
+  return (
+    <Lights value={lights}>
+      <TearsFor />
+    </Lights>
+  );
+}
+
+function TearsFor() {
   const { data: session, isPending, error } = authClient.useSession();
   if (isPending) return <p className="lead">Chwila…</p>;
   if (session) return <SignedIn key={session.user.id} />;
@@ -216,8 +228,19 @@ function List({ tears, empty }: { tears: Row[]; empty: React.ReactNode }) {
 
 function Entry({ row, onRemove }: { row: Row; onRemove: () => Promise<boolean> }) {
   const id = useId();
+  const light = useContext(Lights)[row.tear.card_id ?? ""];
   return (
     <Tear tear={row.tear}>
+      {light && (
+        <div className="card-light">
+          <div className="card-light-label">Światło tej karty</div>
+          <ul>
+            {light.map((quality) => (
+              <li key={quality}>{quality}</li>
+            ))}
+          </ul>
+        </div>
+      )}
       <div id={id} className="meta">
         {[row.tear.card_title && `Karta: ${row.tear.card_title}`, sayDay(row.at)].filter(Boolean).join(" · ")}
       </div>
