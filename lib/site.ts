@@ -7,9 +7,10 @@ export const SITE_URL = "https://www.teardrop.in";
 export const ESSENCE = "Łza, która nie płynie z bólu, a z rozpoznania prawdy.";
 
 /** What Teardrop is, in one sentence. */
-export const ABOUT = "Teardrop to kontemplacyjna talia 74 kart zakorzeniona w mistyce chrześcijańskiej.";
+export const ABOUT = "Teardrop to kontemplacyjna talia 74 kart.";
 
-/** The search result and link preview text: the essence first, then what the person finds here. */
-export const DESCRIPTION = `${ESSENCE} ${ABOUT} Rozmowa przy karcie ze Świadkiem, karta dnia i słowo z Ewangelii.`;
+/** The search result and link preview text: the essence first, then what the person finds here. Like the
+ *  landing page, it invites and does not label: where Teardrop leads, people find on their own. */
+export const DESCRIPTION = `${ESSENCE} ${ABOUT} Rozmowa przy karcie ze Świadkiem, który nie mówi, kim jesteś. Pomaga ci to zobaczyć.`;
 
 export const TITLE = "Teardrop · kontemplacyjna talia kart";

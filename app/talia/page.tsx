@@ -6,8 +6,8 @@ import Deck from "./deck";
 export const metadata: Metadata = {
   title: "Talia",
   description:
-    "Wszystkie 74 karty Teardrop, kontemplacyjnej talii zakorzenionej w mistyce chrześcijańskiej: Litery, Korzenie, " +
-    "Nurt, Pustka, Światło i Archetypy. Każda karta jest lustrem.",
+    "Wszystkie 74 karty Teardrop, kontemplacyjnej talii: Litery, Korzenie, Nurt, Pustka, Światło i Archetypy. " +
+    "Każda karta jest lustrem.",
   alternates: { canonical: "/talia" },
 };
 
