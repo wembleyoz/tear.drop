@@ -61,7 +61,8 @@ export const conversationItems = pgTable(
   (t) => [primaryKey({ columns: [t.conversationId, t.position] })],
 );
 
-/** A tear keeps only the sentence and the card id. The card's texts are read from the deck. */
+/** A tear keeps the sentence, the card id and the Light the person recognized in it. The card's texts
+ *  are read from the deck. */
 export const tears = pgTable(
   "tears",
   {
@@ -71,6 +72,9 @@ export const tears = pgTable(
     sentence: text("sentence").$type<Sealed>().notNull(),
     /** Empty when the tear came without a card. */
     cardId: text("card_id"),
+    /** The qualities of the card's Light the person marked as recognized in this tear, as an
+     *  encrypted JSON list. Empty until they mark one. */
+    recognized: text("recognized").$type<Sealed>(),
     createdAt: moment("created_at").notNull().defaultNow(),
   },
   (t) => [

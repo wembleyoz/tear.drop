@@ -10,7 +10,16 @@ const read = (tear: object) => readImport({ tears: [{ sentence: "Zdanie.", at, .
 
 test("takes only the sentence, the moment and the card id", () => {
   const tear = read({ card_id: cards[0].id, gospel_text: "wymyślony", affirmation: "wymyślona", userId: "other" });
-  assert.deepEqual(tear, { sentence: "Zdanie.", cardId: cards[0].id, createdAt: new Date(at) });
+  assert.deepEqual(tear, { sentence: "Zdanie.", cardId: cards[0].id, createdAt: new Date(at), recognized: [] });
+});
+
+test("keeps the recognized Light of the tear's own card, and drops the rest", () => {
+  const card = cards.find((c) => c.reading?.light?.length >= 2)!;
+  const [first, second] = card.reading.light;
+  const tear = read({ card_id: card.id, recognized: [second, "Cudza jakość", first] });
+  assert.deepEqual(tear?.recognized, [first, second]);
+  assert.deepEqual(read({ card_id: card.id, recognized: "nie lista" })?.recognized, []);
+  assert.deepEqual(read({ recognized: [first] })?.recognized, []);
 });
 
 test("finds the card of an older tear by its texts, also where two cards share a title", () => {

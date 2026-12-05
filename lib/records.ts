@@ -3,7 +3,14 @@
 import type { ChatItem } from "./chat-items";
 import type { UiTear } from "./deck";
 
-export type AccountTear = { id: string; at: string; conversationId: string | null; tear: UiTear };
+export type AccountTear = {
+  id: string;
+  at: string;
+  conversationId: string | null;
+  tear: UiTear;
+  /** The qualities of the card's Light the person marked as recognized in this tear. */
+  recognized: string[];
+};
 
 export type ConversationSummary = {
   id: string;

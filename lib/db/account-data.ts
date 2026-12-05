@@ -47,6 +47,7 @@ export async function exportData(userId: string) {
     createdAt: t.at,
     conversationId: t.conversationId,
     ...t.tear,
+    recognizedLight: t.recognized,
   }));
 
   return {

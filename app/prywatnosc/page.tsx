@@ -53,9 +53,10 @@ export default function PrivacyPage() {
         <h3>Zapis rozmów i łez</h3>
         <p>
           Tylko po zalogowaniu i wyraźnej zgodzie (art. 6 ust. 1 lit. a i art. 9 ust. 2 lit. a RODO). Zapisywane są
-          wiadomości, odpowiedzi Świadka, karty i łzy oraz krótki tytuł rozmowy, który model Claude nadaje jej na
-          podstawie Twojej pierwszej wiadomości, w bazie Neon w Unii Europejskiej (Frankfurt). Treść i tytuły rozmów
-          oraz zdania łez są szyfrowane przez stronę przed zapisem (AES-256-GCM). Nie są szyfrowane dane porządkowe:
+          wiadomości, odpowiedzi Świadka, karty i łzy, Światło, które zaznaczasz przy łzach, oraz krótki tytuł
+          rozmowy, który model Claude nadaje jej na podstawie Twojej pierwszej wiadomości, w bazie Neon w Unii
+          Europejskiej (Frankfurt). Treść i tytuły rozmów, zdania łez i zaznaczone Światło są szyfrowane przez stronę
+          przed zapisem (AES-256-GCM). Nie są szyfrowane dane porządkowe:
           identyfikatory, daty, rodzaj wpisu i to, z której karty jest łza. Prowadzący stronę ma bazę i klucz, więc
           technicznie może odczytać treść.
         </p>
@@ -73,8 +74,8 @@ export default function PrivacyPage() {
           </li>
           <li>Twoja zgoda na rozmowę: jej wersja i chwila udzielenia (localStorage).</li>
           <li>
-            Łzy, które nie są na koncie, dopóki ich nie usuniesz albo nie przeniesiesz na konto, oraz to, że zostają tu
-            na Twoje życzenie (localStorage).
+            Łzy, które nie są na koncie, i zaznaczone przy nich Światło, dopóki ich nie usuniesz albo nie przeniesiesz
+            na konto, oraz to, że zostają tu na Twoje życzenie (localStorage).
           </li>
           <li>Po zalogowaniu: pliki cookie niezbędne do utrzymania logowania.</li>
         </ul>

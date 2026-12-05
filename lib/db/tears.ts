@@ -1,21 +1,44 @@
-// Saved tears: only the sentence, encrypted, and the card id. Every query is limited to the user id
-// taken from the server-side session.
+// Saved tears: the sentence and the recognized Light, encrypted, and the card id. Every query is
+// limited to the user id taken from the server-side session.
 
 import { randomUUID } from "node:crypto";
 import { and, desc, eq, inArray } from "drizzle-orm";
-import { itemContext, seal, tearContext, unseal } from "../crypto";
+import { itemContext, recognizedContext, seal, tearContext, unseal, type Sealed } from "../crypto";
 import { getCard, tearForUi } from "../deck";
+import { readRecognized } from "../light";
 import type { AccountTear } from "../records";
 import type { ImportedTear } from "../tear-import";
 import { db, type Transaction } from "./client";
 import { whileConsented } from "./consents";
 import { conversationItems, conversations, tears } from "./schema";
 
-type NewTear = { sentence: string; cardId: string | null; conversationId?: string; createdAt?: Date };
+type NewTear = {
+  sentence: string;
+  cardId: string | null;
+  conversationId?: string;
+  createdAt?: Date;
+  recognized?: string[];
+};
+
+const sealRecognized = (list: string[] | undefined, userId: string, tearId: string) =>
+  list?.length ? seal(JSON.stringify(list), recognizedContext(userId, tearId)) : null;
+
+function openRecognized(sealed: Sealed | null, userId: string, tearId: string): string[] {
+  if (!sealed) return [];
+  const list: unknown = JSON.parse(unseal(sealed, recognizedContext(userId, tearId)));
+  return Array.isArray(list) ? list.filter((x): x is string => typeof x === "string") : [];
+}
 
 export async function insertTear(tx: Transaction, userId: string, tear: NewTear): Promise<string> {
   const id = randomUUID();
-  await tx.insert(tears).values({ ...tear, id, userId, sentence: seal(tear.sentence, tearContext(userId, id)) });
+  const { recognized, ...rest } = tear;
+  await tx.insert(tears).values({
+    ...rest,
+    id,
+    userId,
+    sentence: seal(tear.sentence, tearContext(userId, id)),
+    recognized: sealRecognized(recognized, userId, id),
+  });
   return id;
 }
 
@@ -52,7 +75,27 @@ export async function listTears(userId: string): Promise<AccountTear[]> {
       unseal(row.sentence, tearContext(userId, row.id)),
       row.cardId ? getCard(row.cardId) : undefined,
     ),
+    recognized: openRecognized(row.recognized, userId, row.id),
   }));
+}
+
+/** Sets which qualities of the card's Light the person recognized in their tear, replacing what was
+ *  marked before; an empty list clears it. Only the card's own qualities are taken. */
+export async function setRecognized(
+  userId: string,
+  tearId: string,
+  value: unknown,
+): Promise<"done" | "missing" | "invalid" | "no-consent"> {
+  const result = await whileConsented(userId, async (tx) => {
+    const mine = and(eq(tears.id, tearId), eq(tears.userId, userId));
+    const [tear] = await tx.select({ cardId: tears.cardId }).from(tears).where(mine).for("update");
+    if (!tear) return "missing" as const;
+    const read = readRecognized(value, tear.cardId);
+    if (!read || read.foreign) return "invalid" as const;
+    await tx.update(tears).set({ recognized: sealRecognized(read.recognized, userId, tearId) }).where(mine);
+    return "done" as const;
+  });
+  return result ?? "no-consent";
 }
 
 /** Deletes one tear and its place in the saved conversation. False when this user has no such tear. */

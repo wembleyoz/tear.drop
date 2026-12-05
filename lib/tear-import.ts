@@ -1,11 +1,12 @@
 // Tears brought from a browser to an account, once, at the person's request. Only the sentence, the
-// moment and the card id are taken. The Gospel passage and affirmation are never taken from the
+// moment, the card id and the recognized qualities of that card's Light are taken. The Gospel passage and affirmation are never taken from the
 // browser: they are read from the deck by card id when the tear is shown.
 
 import { cards, getCard } from "./deck";
+import { readRecognized } from "./light";
 import { MAX_SENTENCE_CHARS, MAX_TEARS_PER_REQUEST } from "./tear-limits";
 
-export type ImportedTear = { sentence: string; cardId: string | null; createdAt: Date };
+export type ImportedTear = { sentence: string; cardId: string | null; createdAt: Date; recognized: string[] };
 
 const asText = (value: unknown) => (typeof value === "string" ? value : "");
 
@@ -33,7 +34,10 @@ export function readImport(body: unknown, now = new Date()): ImportedTear[] | nu
     if (!sentence.trim() || sentence.length > MAX_SENTENCE_CHARS) return null;
     const at = new Date(asText(tear.at));
     const createdAt = Number.isFinite(at.getTime()) && at <= now && at.getFullYear() >= 2020 ? at : now;
-    result.push({ sentence, cardId: findCardId(tear), createdAt });
+    const cardId = findCardId(tear);
+    // Marks that are not this card's Light are left out, without holding up the tear itself.
+    const recognized = readRecognized(tear.recognized ?? [], cardId)?.recognized ?? [];
+    result.push({ sentence, cardId, createdAt, recognized });
   }
   return result;
 }

@@ -85,8 +85,8 @@ export function forgetConversation(): void {
   sessionStorage.removeItem(CHAT_KEY);
 }
 
-/** A tear kept in this browser. */
-export type KeptTear = UiTear & { at: string };
+/** A tear kept in this browser, with the qualities of its card's Light the person recognized in it. */
+export type KeptTear = UiTear & { at: string; recognized?: string[] };
 
 const allTears = (): unknown[] => {
   const found = readJson(() => localStorage, TEARS_KEY);
@@ -112,9 +112,18 @@ export function keepTear(tear: UiTear): void {
   localStorage.setItem(TEARS_KEY, JSON.stringify([...allTears(), { ...tear, at: new Date().toISOString() }]));
 }
 
+const sameTear = (a: KeptTear, b: KeptTear) => a.at === b.at && a.sentence === b.sentence;
+
+/** Sets which qualities of the card's Light the person recognized in a tear kept here. */
+export function markRecognized(tear: KeptTear, recognized: string[]): void {
+  const all = allTears();
+  const updated = all.map((t) => (isTear(t) && sameTear(t, tear) ? { ...t, recognized } : t));
+  localStorage.setItem(TEARS_KEY, JSON.stringify(updated));
+}
+
 /** Takes tears out of this browser once they are safely elsewhere. */
 export function removeTears(gone: KeptTear[]): void {
-  const isGone = (t: KeptTear) => gone.some((g) => g.at === t.at && g.sentence === t.sentence);
+  const isGone = (t: KeptTear) => gone.some((g) => sameTear(g, t));
   const left = readTears().filter((t) => !isGone(t));
   if (left.length) localStorage.setItem(TEARS_KEY, JSON.stringify(left));
   else localStorage.removeItem(TEARS_KEY);

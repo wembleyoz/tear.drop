@@ -1,14 +1,22 @@
 "use client";
 
 // The person's tears: from the account when signed in, and those that live only in this browser.
-// Under each tear, the Light of its card.
+// Under each tear, the Light of its card, where the person can mark what they recognized in it.
 
 import Link from "next/link";
 import { createContext, useContext, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { authClient } from "@/lib/auth/client";
 import type { UiTear } from "@/lib/deck";
 import type { AccountTear } from "@/lib/records";
-import { markDataChanged, parseTears, removeTears, useDataRevision, useKeptTears, type KeptTear } from "../chat-storage";
+import {
+  markDataChanged,
+  markRecognized,
+  parseTears,
+  removeTears,
+  useDataRevision,
+  useKeptTears,
+  type KeptTear,
+} from "../chat-storage";
 import { Tear } from "../chat-parts";
 import ConfirmDelete from "../confirm-delete";
 import { sayDay } from "../dates";
@@ -71,6 +79,20 @@ function AccountTears() {
     return failed;
   }
 
+  async function mark(id: string, recognized: string[]) {
+    const response = await fetch(`/api/tears/${id}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ recognized }),
+    }).catch(() => null);
+    if (!response?.ok) {
+      const body = await response?.json().catch(() => null);
+      return (body as { error?: string } | null)?.error ?? "Nie udało się teraz zapisać. Spróbuj za chwilę.";
+    }
+    change((before) => before && { tears: before.tears.map((t) => (t.id === id ? { ...t, recognized } : t)) });
+    return "";
+  }
+
   if (problem) {
     return (
       <div className="form">
@@ -82,7 +104,14 @@ function AccountTears() {
   if (!data) return <p className="lead">Chwila…</p>;
   return (
     <List
-      tears={data.tears.map((t) => ({ key: t.id, at: t.at, tear: t.tear, remove: () => remove(t.id) }))}
+      tears={data.tears.map((t) => ({
+        key: t.id,
+        at: t.at,
+        tear: t.tear,
+        recognized: t.recognized,
+        remove: () => remove(t.id),
+        mark: (recognized) => mark(t.id, recognized),
+      }))}
       empty={
         <p className="lead">
           Na koncie nie ma jeszcze łez. Trafiają tu, gdy <Link href="/ustawienia">zapis jest włączony</Link>.
@@ -113,12 +142,29 @@ function BrowserTears({ title, empty, movable }: { title?: string; empty?: strin
     return "";
   }
 
+  async function mark(tear: KeptTear, recognized: string[]) {
+    try {
+      markRecognized(tear, recognized);
+    } catch {
+      return "Nie udało się zapisać w tej przeglądarce.";
+    }
+    markDataChanged();
+    return "";
+  }
+
   return (
     <>
       {title && <h3 className="section">{title}</h3>}
       {movable && tears.length > 0 && <MoveToAccount count={tears.length} />}
       <List
-        tears={tears.map((t) => ({ key: `${t.at} ${t.sentence}`, at: t.at, tear: t, remove: () => remove(t) }))}
+        tears={tears.map((t) => ({
+          key: `${t.at} ${t.sentence}`,
+          at: t.at,
+          tear: t,
+          recognized: t.recognized ?? [],
+          remove: () => remove(t),
+          mark: (recognized) => mark(t, recognized),
+        }))}
         empty={empty ? <p className="lead">{empty}</p> : null}
       />
     </>
@@ -180,7 +226,15 @@ function MoveToAccount({ count }: { count: number }) {
   );
 }
 
-type Row = { key: string; at: string; tear: UiTear; remove: () => Promise<string> };
+type Row = {
+  key: string;
+  at: string;
+  tear: UiTear;
+  recognized: string[];
+  remove: () => Promise<string>;
+  /** Saves the recognized qualities. Answers what went wrong, or "". */
+  mark: (recognized: string[]) => Promise<string>;
+};
 
 function List({ tears, empty }: { tears: Row[]; empty: React.ReactNode }) {
   const [done, setDone] = useState("");
@@ -231,16 +285,7 @@ function Entry({ row, onRemove }: { row: Row; onRemove: () => Promise<boolean> }
   const light = useContext(Lights)[row.tear.card_id ?? ""];
   return (
     <Tear tear={row.tear}>
-      {light && (
-        <div className="card-light">
-          <div className="card-light-label">Światło tej łzy</div>
-          <ul>
-            {light.map((quality) => (
-              <li key={quality}>{quality}</li>
-            ))}
-          </ul>
-        </div>
-      )}
+      {light && <Light light={light} row={row} />}
       <div id={id} className="meta">
         {[row.tear.card_title && `Karta: ${row.tear.card_title}`, sayDay(row.at)].filter(Boolean).join(" · ")}
       </div>
@@ -253,5 +298,51 @@ function Entry({ row, onRemove }: { row: Row; onRemove: () => Promise<boolean> }
         onConfirm={onRemove}
       />
     </Tear>
+  );
+}
+
+/** The Light of the tear's card. The person marks the qualities they recognize in their tear, or none. */
+function Light({ light, row }: { light: string[]; row: Row }) {
+  const labelId = useId();
+  // Shown at once, and put back if saving fails.
+  const [recognized, setRecognized] = useState(row.recognized);
+  const [busy, setBusy] = useState(false);
+  const [problem, setProblem] = useState("");
+
+  async function toggle(quality: string) {
+    const before = recognized;
+    const next = light.filter((q) => (q === quality ? !before.includes(q) : before.includes(q)));
+    setRecognized(next);
+    setBusy(true);
+    setProblem("");
+    const failed = await row.mark(next);
+    setBusy(false);
+    if (failed) {
+      setRecognized(before);
+      setProblem(failed);
+    }
+  }
+
+  return (
+    <div className="card-light">
+      <div className="card-light-label" id={labelId}>Światło tej łzy</div>
+      {recognized.length === 0 && <p className="card-light-hint">Zaznacz to, co w niej rozpoznajesz.</p>}
+      <ul aria-labelledby={labelId}>
+        {light.map((quality) => (
+          <li key={quality}>
+            <button
+              type="button"
+              className="quality"
+              aria-pressed={recognized.includes(quality)}
+              disabled={busy}
+              onClick={() => toggle(quality)}
+            >
+              {quality}
+            </button>
+          </li>
+        ))}
+      </ul>
+      {problem && <p className="problem" role="alert">{problem}</p>}
+    </div>
   );
 }

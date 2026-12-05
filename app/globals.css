@@ -345,8 +345,13 @@ main {
 .tear .card-light { margin-top: 1.4rem; }
 .tear .card-light-label { font-size: 0.74rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold-soft); }
 .tear .card-light ul { margin: 0.55rem 0 0; padding: 0; list-style: none; }
-.tear .card-light li { font-style: italic; line-height: 1.5; color: var(--text); text-wrap: balance; }
-.tear .card-light li + li { margin-top: 0.2rem; }
+.tear .card-light-hint { margin: 0.35rem 0 0; font-size: 0.88rem; color: var(--muted); }
+.tear .card-light li + li { margin-top: 0.25rem; }
+/* A quality the person can mark: quiet until chosen, then lit in gold. */
+.tear .quality { padding: 0.15rem 0.8rem; font: inherit; font-style: italic; line-height: 1.5; color: var(--text); text-wrap: balance; background: none; border: 1px solid transparent; border-radius: 1rem; cursor: pointer; transition: color 0.3s, border-color 0.3s, background 0.3s; }
+.tear .quality:hover, .tear .quality:focus-visible { border-color: var(--gold-line); outline: none; }
+.tear .quality[aria-pressed="true"] { color: var(--gold); background: #d8bd8414; border-color: var(--gold-line); text-shadow: 0 0 0.9rem #f0d79440; }
+.tear .quality:disabled { cursor: default; }
 .records .card-light li + li::before { content: none; }
 .tear .more { display: inline-block; margin-top: 1.1rem; font-size: 0.95rem; color: var(--muted); }
 .tear .more:hover { color: var(--gold-soft); }
