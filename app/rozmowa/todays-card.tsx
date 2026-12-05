@@ -14,7 +14,7 @@ export default async function TodaysCard({ away = false }: { away?: boolean }) {
       <span className="letter" aria-hidden="true">{card.letter}</span>
       <span className="title">{card.title}</span>
       {card.motto && <span className="motto">{card.motto}</span>}
-      <span className="go">Porozmawiaj przy niej</span>
+      <span className="go">Spotkaj się z kartą</span>
     </>
   );
   const props = { className: "today-teaser", "data-group": card.group.toLowerCase() };

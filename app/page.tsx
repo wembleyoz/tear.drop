@@ -2,13 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { ABOUT, DESCRIPTION, ESSENCE, SITE_URL } from "@/lib/site";
-import { CHAT_PATH } from "./card-links";
+import { CHAT_PATH, DRAW_HREF } from "./card-links";
 import Drop from "./drop";
 import TodaysCard from "./rozmowa/todays-card";
 
-// The front page: Teardrop's essence, told mostly in the manifest's own words, today's card and an easy
-// way into a conversation. It names no Christian examples: people find where it leads on their own.
-// Sections are parted by the same fading gold thread as the tears in the calendar.
+// The front page, a quiet room rather than a portal: few words, much space, today's card as a single
+// precious object. It explains little and names no Christian examples: people find where it leads on
+// their own. Sections are parted by the same fading gold thread as the tears in the calendar.
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
@@ -24,15 +24,10 @@ const jsonLd = {
 };
 
 const STEPS = [
-  { label: "Przychodzisz", text: "z tym, co niesiesz. Wystarczy jedno zdanie albo nic." },
-  {
-    label: "Karta",
-    text: "losuje aplikacja, nie ty. Karta nie mówi, co się stanie. Pyta, co już wiesz, a czego jeszcze nie przyjmujesz.",
-  },
-  {
-    label: "Łza",
-    text: "to jedno zdanie, w którym nazywasz to, co dostrzegasz. Zostaje przy karcie.",
-  },
+  { label: "Słowo.", text: "Przychodzisz z tym, co niesiesz. Nie musisz tego jeszcze rozumieć." },
+  { label: "Karta.", text: "Nie wybierasz jej. Zostaje wylosowana, by otworzyć przestrzeń rozmowy." },
+  { label: "Świadek.", text: "Towarzyszy Ci w rozmowie. Nie narzuca znaczenia." },
+  { label: "Łza.", text: "Jedno zdanie, w którym nazywasz to, co dostrzegasz." },
 ];
 
 export default function Landing() {
@@ -42,13 +37,17 @@ export default function Landing() {
 
       <section className="land-hero">
         <Drop />
-        <h1>{ESSENCE}</h1>
-        <p className="land-lead">
-          Teardrop to kontemplacyjna talia 74 kart. Przy karcie rozmawiasz ze Świadkiem, który nie mówi, kim jesteś.
-          Pomaga ci to zobaczyć.
+        <h1>Teardrop</h1>
+        <p className="land-essence">{ESSENCE}</p>
+        <p className="land-lead">74 karty. Przestrzeń rozmowy i wejrzenia.</p>
+        <p className="land-witness">
+          Świadek nie mówi, kim jesteś.
+          <br />
+          Pomaga Ci dostrzec siebie.
         </p>
-        <div className="land-actions">
-          <Link href={CHAT_PATH} className="talk">Porozmawiaj ze Świadkiem</Link>
+        <div className="land-actions land-choice">
+          <Link href={CHAT_PATH} className="talk">Przemów</Link>
+          <Link href={DRAW_HREF} className="more">lub niech karta Cię wybierze.</Link>
         </div>
         <Suspense fallback={null}>
           <TodaysCard away />
@@ -59,18 +58,15 @@ export default function Landing() {
 
       <section className="land-section" aria-labelledby="land-tear">
         <h2 id="land-tear" className="land-label">Łza, która widzi</h2>
-        <p className="land-say">Są łzy, które zamykają oczy, i łzy, które je otwierają.</p>
-        <p>
-          Pierwsze płyną z bólu, który nie znalazł jeszcze imienia. Drugie przychodzą w chwili, gdy prawda staje tak
-          blisko, że nie da się jej już nie widzieć.
-        </p>
-        <p>Teardrop jest o tej drugiej łzie.</p>
+        <p className="land-say">Nie każda łza rodzi się z bólu.</p>
+        <p>Niektóre przychodzą, gdy coś, co od dawna było blisko, staje się wreszcie widoczne.</p>
+        <p>Teardrop jest o tej chwili.</p>
       </section>
 
       <div className="thread" aria-hidden="true" />
 
       <section className="land-section" aria-labelledby="land-way">
-        <h2 id="land-way" className="land-label">Jak to wygląda</h2>
+        <h2 id="land-way" className="land-label">Sztuka wejrzenia</h2>
         <ol className="land-steps">
           {STEPS.map((step) => (
             <li key={step.label}>
@@ -78,7 +74,13 @@ export default function Landing() {
             </li>
           ))}
         </ol>
-        <p className="land-say">Teardrop nie przepowiada przyszłości. Teardrop pomaga zobaczyć teraźniejszość.</p>
+        <p className="land-say">
+          Nie przepowiednia.
+          <br />
+          Nie wyrocznia.
+          <br />
+          Spotkanie z teraźniejszością.
+        </p>
         <p>
           <Link href="/talia">Talia</Link> · <Link href="/dni">Karty dni</Link>
         </p>
@@ -97,7 +99,8 @@ export default function Landing() {
           <Link href={CHAT_PATH} className="talk">Z czym przychodzisz?</Link>
         </div>
         <p className="land-note">
-          Świadek to sztuczna inteligencja, a nie człowiek. W kryzysie: <span className="nowrap">116 123</span> albo 112.
+          Świadek jest sztuczną inteligencją, nie człowiekiem. Nie zastępuje profesjonalnego wsparcia. W kryzysie:{" "}
+          <span className="nowrap">116 123</span>. W sytuacji zagrożenia życia: 112.
         </p>
       </section>
     </main>
