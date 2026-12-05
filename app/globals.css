@@ -258,6 +258,19 @@ main {
 .welcome .essence { margin: 0.5rem auto 0; max-width: 24rem; font-style: italic; font-size: 1.18rem; color: var(--gold-soft); text-wrap: balance; }
 .welcome p { text-wrap: pretty; }
 .welcome .honest { font-size: 0.97rem; margin: 0.7rem 0; }
+/* An empty chat: the welcome sits low, near the input, on a phone, and in the middle on a wide screen. */
+.chat main:has(> .welcome:only-child) { display: flex; flex-direction: column; justify-content: flex-end; }
+@media (min-width: 60rem) {
+  .chat main:has(> .welcome:only-child) { justify-content: center; }
+}
+/* Today's card in the welcome: small, so that it invites without taking the place of the question. */
+.today-teaser { display: flex; flex-direction: column; align-items: center; gap: 0.15rem; max-width: 17rem; margin: 1.3rem auto 0.3rem; padding: 0.9rem 1.2rem 0.85rem; text-decoration: none; color: var(--text); background: #ffffff08; border: 1px solid var(--gold-line); border-radius: 1.3rem 1.3rem 1rem 1rem; transition: border-color 0.3s, background 0.3s; }
+.today-teaser:hover, .today-teaser:focus-visible { background: #ffffff10; border-color: var(--gold-soft); outline: none; }
+.today-teaser .label { font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold-soft); }
+.today-teaser .letter { font-size: 1.4rem; line-height: 1.3; color: var(--gold-soft); }
+.today-teaser .title { font-family: var(--display); font-size: 1.05rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--parchment); }
+.today-teaser .motto { font-style: italic; font-size: 0.95rem; color: var(--muted); text-wrap: balance; }
+.today-teaser .go { margin-top: 0.35rem; font-size: 0.9rem; color: var(--gold-soft); text-decoration: underline; text-underline-offset: 0.2em; }
 
 /* The conversation. */
 .chat { flex: 1; display: flex; flex-direction: column; min-height: 0; }
@@ -350,6 +363,7 @@ main {
 .composer:focus-within { border-color: var(--gold-soft); box-shadow: var(--lift), 0 0 0 4px #d8bd8421; }
 .composer.resting { opacity: 0; pointer-events: none; }
 /* One quiet line under the input: who the Witness is, and where to call in a crisis. */
+.nowrap { white-space: nowrap; }
 .ai-note { margin: 0 auto max(0.6rem, env(safe-area-inset-bottom)); padding: 0 1rem; font-size: 0.78rem; text-align: center; color: var(--muted); opacity: 0.8; }
 .composer textarea {
   flex: 1;

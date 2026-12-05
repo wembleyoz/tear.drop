@@ -120,7 +120,9 @@ export default function Landing() {
         <div className="land-actions">
           <Link href={CHAT_PATH} className="talk">Z czym przychodzisz?</Link>
         </div>
-        <p className="land-note">Świadek to sztuczna inteligencja, a nie człowiek. W kryzysie: 116 123 albo 112.</p>
+        <p className="land-note">
+          Świadek to sztuczna inteligencja, a nie człowiek. W kryzysie: <span className="nowrap">116 123</span> albo 112.
+        </p>
       </section>
     </main>
   );

@@ -61,12 +61,18 @@ export default function Chat({ welcome, cardTitles }: { welcome: ReactNode; card
 
   // Arriving from the calendar's "Porozmawiaj przy niej" or the deck's "Wróć do tej karty": the
   // request waits in the box, and the person sends it.
+  // Also for a link on this very page, such as the card of the day in the welcome.
   useEffect(() => {
-    const request = requestForHash(location.hash.slice(1), cardTitles);
-    if (!request) return;
-    history.replaceState(null, "", location.pathname + location.search);
-    setInput(request);
-    field.current?.focus();
+    const take = () => {
+      const request = requestForHash(location.hash.slice(1), cardTitles);
+      if (!request) return;
+      history.replaceState(null, "", location.pathname + location.search);
+      setInput(request);
+      field.current?.focus();
+    };
+    take();
+    window.addEventListener("hashchange", take);
+    return () => window.removeEventListener("hashchange", take);
   }, [cardTitles]);
 
   useEffect(() => {
@@ -302,7 +308,9 @@ export default function Chat({ welcome, cardTitles }: { welcome: ReactNode; card
         </button>
       </form>
       {/* The EU AI Act asks that people know from the first message that they talk to an AI. */}
-      <p className="ai-note">Świadek to sztuczna inteligencja, a nie człowiek. W kryzysie: 116 123 albo 112.</p>
+      <p className="ai-note">
+        Świadek to sztuczna inteligencja, a nie człowiek. W kryzysie: <span className="nowrap">116 123</span> albo 112.
+      </p>
     </div>
   );
 }

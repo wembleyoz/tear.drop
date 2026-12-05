@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { Suspense } from "react";
 import { drawableCards } from "@/lib/deck";
 import { ESSENCE } from "@/lib/site";
 import Chat from "../chat";
 import Drop from "../drop";
+import TodaysCard from "./todays-card";
 
 export const metadata: Metadata = {
   title: "Rozmowa ze Świadkiem",
@@ -24,10 +25,9 @@ export default function ConversationPage() {
           <div className="divider" aria-hidden="true" />
           <p>Każda karta jest lustrem. Każde słowo — spotkaniem.</p>
           <p>Z czym przychodzisz?</p>
-          <div className="divider short" aria-hidden="true" />
-          <p className="honest">
-            <Link href="/lzy">Twoje łzy</Link> · <Link href="/dni">Karty dni</Link>
-          </p>
+          <Suspense fallback={null}>
+            <TodaysCard />
+          </Suspense>
         </section>
       }
     />
