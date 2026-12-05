@@ -826,6 +826,27 @@ button.day-tear[aria-expanded="true"] .drop { filter: drop-shadow(0 0 0.4rem #f0
 /* Each quality on its own, with a short fading line between, so that they do not read as one sentence. */
 .recognized li + li::before, .light-detail .detail-light li + li::before { content: ""; display: block; width: 2rem; height: 1px; margin: 0.6rem auto; background: linear-gradient(90deg, transparent, #d8bd8499, transparent); }
 
+/* Asking for visit statistics, once, until a choice is made. Both answers weigh the same. */
+.consent-bar {
+  position: fixed;
+  left: 50%;
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  z-index: 60;
+  width: min(34rem, calc(100% - 2rem));
+  transform: translateX(-50%);
+  padding: 1rem 1.2rem;
+  background: var(--glass), #100e18e6;
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--gold-line);
+  border-radius: 1.2rem;
+  box-shadow: 0 1rem 2.5rem #0000008c;
+}
+.consent-bar p { margin: 0; font-size: 0.95rem; line-height: 1.5; color: var(--parchment); }
+.consent-bar a { color: var(--gold-soft); }
+.consent-bar-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.6rem; margin-top: 0.8rem; }
+.analytics-choice button { margin-left: 0.3rem; }
+
 /* The front page: a quiet room. The name, the essence, much space, sections parted by a fading gold
    thread as in the calendar, and today's card as a single precious object in soft light. */
 /* main keeps its full width, so its scrollbar stays at the window's edge; the column is the sections. */
