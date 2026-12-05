@@ -24,11 +24,11 @@
 
 * { box-sizing: border-box; }
 
-html, body { height: 100%; }
+/* The page itself scrolls, not a box inside it, so that a full-page screenshot or print takes all of it. */
+html { scrollbar-width: thin; scrollbar-color: #d8bd8438 transparent; }
 
 body {
   margin: 0;
-  overflow: hidden;
   background: var(--night);
   color: var(--text);
   font-family: var(--sans);
@@ -95,7 +95,7 @@ button, input, textarea { font: inherit; }
 .drop .light { fill: none; stroke: var(--parchment); stroke-width: 1; stroke-linecap: round; opacity: 0.75; }
 
 /* The frame: menu on the left, page on the right. */
-.shell { display: flex; height: 100vh; height: 100dvh; }
+.shell { display: flex; min-height: 100vh; min-height: 100dvh; }
 .stage { flex: 1; display: flex; flex-direction: column; min-width: 0; min-height: 0; }
 
 .rail {
@@ -108,7 +108,8 @@ button, input, textarea { font: inherit; }
   padding: 1.1rem 0.9rem 0.9rem;
   border-radius: 1.5rem;
 }
-.rail { overflow-y: auto; }
+/* The menu stays beside the page while it scrolls. */
+.rail { position: sticky; top: 0.9rem; align-self: flex-start; height: calc(100dvh - 1.8rem); overflow-y: auto; }
 .rail .divider { margin: 0.55rem auto; }
 
 .brand { display: flex; align-items: center; justify-content: space-between; padding: 0 0.4rem; }
@@ -242,19 +243,13 @@ button.icon svg { width: 1.3rem; height: 1.3rem; fill: none; stroke: currentColo
 
 main {
   flex: 1;
-  min-height: 0;
-  overflow-y: auto;
   width: 100%;
   padding: 1.5rem max(1.1rem, calc((100% - 42rem) / 2)) 2.5rem;
-  /* Two faint rings like the rose of a window, at the top of the page: "local" makes them scroll
-     away with it instead of standing still behind it. Measured from the top in rem, not in %,
-     because the area here is as tall as the whole page. */
+  /* Two faint rings like the rose of a window, at the top of the page, scrolling away with it.
+     Measured from the top in rem, not in %, because the area here is as tall as the whole page. */
   background:
     radial-gradient(circle at 88% -1.8rem, transparent 15rem, #d8bd8416 15.05rem, transparent 15.15rem),
     radial-gradient(circle at 88% -1.8rem, transparent 21rem, #d8bd840f 21.05rem, transparent 21.15rem);
-  background-attachment: local;
-  scrollbar-width: thin;
-  scrollbar-color: #d8bd8438 transparent;
 }
 
 /* The welcome. */
@@ -279,6 +274,9 @@ main {
 
 /* The conversation. */
 .chat { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+/* Everything below the conversation stays at the bottom of the window while the page scrolls. The
+   messages pass under it, fading into the night. */
+.dock { position: sticky; bottom: 0; z-index: 3; padding-top: 1.2rem; background: linear-gradient(180deg, #100e1800, #100e18e6 1.2rem, #100e18f2); }
 
 .msg { margin: 1.3rem 0; white-space: pre-wrap; overflow-wrap: anywhere; }
 .msg.person { text-align: right; }
@@ -533,6 +531,10 @@ button.primary:disabled, button.quiet:disabled { opacity: 0.4; box-shadow: none;
     grid-template-columns: 2.7rem 1fr 2.7rem;
     align-items: center;
     flex: none;
+    /* Stays at the top while the page scrolls under it. */
+    position: sticky;
+    top: max(0.55rem, env(safe-area-inset-top));
+    z-index: 6;
     margin: max(0.55rem, env(safe-area-inset-top)) 0.7rem 0;
     padding: 0.25rem;
     border-radius: 2rem;
@@ -545,6 +547,8 @@ button.primary:disabled, button.quiet:disabled { opacity: 0.4; box-shadow: none;
     bottom: 0.55rem;
     left: 0.55rem;
     width: min(19.5rem, calc(100vw - 3.4rem));
+    height: auto;
+    align-self: auto;
     margin: 0;
     background: var(--glass), #17131fd9;
     visibility: hidden;
@@ -596,9 +600,9 @@ button.primary:disabled, button.quiet:disabled { opacity: 0.4; box-shadow: none;
 }
 
 /* Safari: a thin gold thread instead of the white system scrollbar. */
-main::-webkit-scrollbar, .entries::-webkit-scrollbar { width: 6px; }
-main::-webkit-scrollbar-track, .entries::-webkit-scrollbar-track { background: transparent; }
-main::-webkit-scrollbar-thumb, .entries::-webkit-scrollbar-thumb { background: #d8bd8440; border-radius: 3px; }
+html::-webkit-scrollbar, .entries::-webkit-scrollbar { width: 6px; }
+html::-webkit-scrollbar-track, .entries::-webkit-scrollbar-track { background: transparent; }
+html::-webkit-scrollbar-thumb, .entries::-webkit-scrollbar-thumb { background: #d8bd8440; border-radius: 3px; }
 
 /* Conversation starters: one quiet row above the input, a carousel moved by hand (swipe, drag,
    arrows), never by itself. */

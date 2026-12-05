@@ -53,7 +53,6 @@ export default function Chat({ welcome, cardTitles }: { welcome: ReactNode; card
   /** The consent to the conversation is being asked, before the first message from this browser. */
   const [askingTerms, setAskingTerms] = useState(false);
   const termsButton = useRef<HTMLButtonElement>(null);
-  const scroller = useRef<HTMLElement>(null);
   const field = useRef<HTMLTextAreaElement>(null);
   const keepButton = useRef<HTMLButtonElement>(null);
   const newButton = useRef<HTMLButtonElement>(null);
@@ -75,8 +74,10 @@ export default function Chat({ welcome, cardTitles }: { welcome: ReactNode; card
     return () => window.removeEventListener("hashchange", take);
   }, [cardTitles]);
 
+  // The page itself scrolls, so the newest message is brought into view by moving the window.
   useEffect(() => {
-    scroller.current?.scrollTo({ top: scroller.current.scrollHeight, behavior: "smooth" });
+    if (!items.length && !busy) return;
+    window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "smooth" });
   }, [items, busy]);
 
   useEffect(() => {
@@ -229,7 +230,7 @@ export default function Chat({ welcome, cardTitles }: { welcome: ReactNode; card
     <div className="chat">
       <h1 className="sr-only">Teardrop: rozmowa ze Świadkiem przy kartach</h1>
       {items.length === 0 && ready && <TearsOffer />}
-      <main ref={scroller} aria-live={quiet ? "off" : "polite"}>
+      <main aria-live={quiet ? "off" : "polite"}>
         {items.length === 0 && (loading ? <p className="welcome">Wczytuję rozmowę…</p> : welcome)}
         {items.map((item, i) => (
           <Item
@@ -243,76 +244,78 @@ export default function Chat({ welcome, cardTitles }: { welcome: ReactNode; card
 
       <div className={`veil${paused ? " on" : ""}`} aria-hidden="true" />
 
-      {started && (
-        <div className="chat-bar">
-          {asking ? (
-            <div className="confirm" role="group" aria-labelledby="new-question" onKeyDown={(e) => e.key === "Escape" && stay()}>
-              <p id="new-question">Ta rozmowa nie skończyła się łzą. Zacząć nową?</p>
-              <div>
-                <button ref={keepButton} type="button" className="primary" onClick={stay}>Zostań przy tej</button>
-                <button type="button" className="quiet" onClick={beginAgain}>Zacznij nową</button>
+      <div className="dock">
+        {started && (
+          <div className="chat-bar">
+            {asking ? (
+              <div className="confirm" role="group" aria-labelledby="new-question" onKeyDown={(e) => e.key === "Escape" && stay()}>
+                <p id="new-question">Ta rozmowa nie skończyła się łzą. Zacząć nową?</p>
+                <div>
+                  <button ref={keepButton} type="button" className="primary" onClick={stay}>Zostań przy tej</button>
+                  <button type="button" className="quiet" onClick={beginAgain}>Zacznij nową</button>
+                </div>
               </div>
-            </div>
-          ) : (
-            <button ref={newButton} type="button" className="quiet" onClick={askToBeginAgain} disabled={busy}>
-              Nowa rozmowa
-            </button>
-          )}
-        </div>
-      )}
-
-      {items.length === 0 && ready && !loading && (
-        <Starters
-          onPick={(text) => {
-            setInput(text);
-            field.current?.focus();
-          }}
-        />
-      )}
-
-      {askingTerms && (
-        <div className="chat-bar">
-          <section
-            className="confirm terms"
-            role="group"
-            aria-labelledby="terms-question"
-            onKeyDown={(e) => e.key === "Escape" && notNow()}
-          >
-            <p id="terms-question">
-              Zanim zaczniesz: rozmowę prowadzi model Claude firmy Anthropic (Stany Zjednoczone) i tam trafia to, co
-              piszesz, także to, co dotyczy wiary i zdrowia psychicznego. Rozmowa, której nie zapisujesz na koncie, jest
-              usuwana po 7 dniach. Zgadzając się, potwierdzasz też, że masz co najmniej 16 lat.{" "}
-              <Link href="/prywatnosc#rozmowa">Więcej</Link>
-            </p>
-            <div>
-              <button ref={termsButton} type="button" className="primary" onClick={agreeAndSend}>
-                Zgadzam się i zaczynam
+            ) : (
+              <button ref={newButton} type="button" className="quiet" onClick={askToBeginAgain} disabled={busy}>
+                Nowa rozmowa
               </button>
-              <button type="button" className="quiet" onClick={notNow}>Nie teraz</button>
-            </div>
-          </section>
-        </div>
-      )}
+            )}
+          </div>
+        )}
 
-      <form className={`composer${paused ? " resting" : ""}`} onSubmit={submit} autoComplete="off">
-        <label htmlFor="input" className="sr-only">Twoja wiadomość</label>
-        <textarea
-          id="input"
-          ref={field}
-          rows={1}
-          value={input}
-          onChange={(e) => setInput(e.target.value)}
-          onKeyDown={onKeyDown}
-          autoFocus
-        />
-        <button type="submit" aria-label="Wyślij" disabled={busy || !ready || !input.trim()}>
-          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 16V4.5M5 9.25L10 4.25l5 5" /></svg>
-        </button>
-      </form>
-      {/* The EU AI Act asks that people know from the first message that they talk to an AI. */}
-      <p className="ai-note">
-        Świadek to sztuczna inteligencja, a nie człowiek. W kryzysie: <span className="nowrap">116 123</span> albo 112.
-      </p>
+        {items.length === 0 && ready && !loading && (
+          <Starters
+            onPick={(text) => {
+              setInput(text);
+              field.current?.focus();
+            }}
+          />
+        )}
+
+        {askingTerms && (
+          <div className="chat-bar">
+            <section
+              className="confirm terms"
+              role="group"
+              aria-labelledby="terms-question"
+              onKeyDown={(e) => e.key === "Escape" && notNow()}
+            >
+              <p id="terms-question">
+                Zanim zaczniesz: rozmowę prowadzi model Claude firmy Anthropic (Stany Zjednoczone) i tam trafia to, co
+                piszesz, także to, co dotyczy wiary i zdrowia psychicznego. Rozmowa, której nie zapisujesz na koncie, jest
+                usuwana po 7 dniach. Zgadzając się, potwierdzasz też, że masz co najmniej 16 lat.{" "}
+                <Link href="/prywatnosc#rozmowa">Więcej</Link>
+              </p>
+              <div>
+                <button ref={termsButton} type="button" className="primary" onClick={agreeAndSend}>
+                  Zgadzam się i zaczynam
+                </button>
+                <button type="button" className="quiet" onClick={notNow}>Nie teraz</button>
+              </div>
+            </section>
+          </div>
+        )}
+
+        <form className={`composer${paused ? " resting" : ""}`} onSubmit={submit} autoComplete="off">
+          <label htmlFor="input" className="sr-only">Twoja wiadomość</label>
+          <textarea
+            id="input"
+            ref={field}
+            rows={1}
+            value={input}
+            onChange={(e) => setInput(e.target.value)}
+            onKeyDown={onKeyDown}
+            autoFocus
+          />
+          <button type="submit" aria-label="Wyślij" disabled={busy || !ready || !input.trim()}>
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 16V4.5M5 9.25L10 4.25l5 5" /></svg>
+          </button>
+        </form>
+        {/* The EU AI Act asks that people know from the first message that they talk to an AI. */}
+        <p className="ai-note">
+          Świadek to sztuczna inteligencja, a nie człowiek. W kryzysie: <span className="nowrap">116 123</span> albo 112.
+        </p>
+      </div>
     </div>
   );
 }
