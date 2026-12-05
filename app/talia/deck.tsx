@@ -14,6 +14,14 @@ import { useTears, type PersonTear } from "../use-tears";
 
 type Group = { id: string; name: string; name_pl: string; cards: UiCard[] };
 
+/** What each of the four spaces gives the person, as a word and a sentence under its heading. */
+const SPACES: Record<string, { word: string; line: string }> = {
+  roots: { word: "Przyjęcie", line: "Nie musisz niczego udowadniać." },
+  flow: { word: "Otwarcie", line: "Nie musisz jeszcze wszystkiego rozumieć." },
+  void: { word: "Obecność", line: "Nie wszystko wymaga odpowiedzi." },
+  light: { word: "Rozpoznanie", line: "Znaczenie należy do ciebie." },
+};
+
 const sayTears = (n: number) => (n === 1 ? "łza" : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? "łzy" : "łez");
 
 export default function Deck({ groups }: { groups: Group[] }) {
@@ -33,8 +41,13 @@ export default function Deck({ groups }: { groups: Group[] }) {
       {groups.map((group) => (
         <section key={group.id} className="deck-group" aria-labelledby={`group-${group.id}`}>
           <h3 id={`group-${group.id}`} className="section">
-            {group.name} · {group.name_pl}
+            {group.name_pl}
           </h3>
+          {SPACES[group.id] && (
+            <p className="deck-space">
+              <em>{SPACES[group.id].word}.</em> {SPACES[group.id].line}
+            </p>
+          )}
           <ul className="deck-grid">
             {group.cards.map((card) => {
               const list = byCard.get(card.id) ?? [];

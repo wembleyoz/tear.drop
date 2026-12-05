@@ -6,7 +6,7 @@ import Deck from "./deck";
 export const metadata: Metadata = {
   title: "Talia",
   description:
-    "Wszystkie 74 karty Teardrop, kontemplacyjnej talii: Litery, Korzenie, Nurt, Pustka, Światło i Archetypy. " +
+    "Wszystkie 74 karty Teardrop, kontemplacyjnej talii: Korzenie, Nurt, Pustka, Światło, Archetypy i Litery. " +
     "Każda karta jest lustrem.",
   alternates: { canonical: "/talia" },
 };
@@ -16,7 +16,9 @@ export const metadata: Metadata = {
 // the person's tears are laid on it in the browser (deck.tsx).
 
 export default function DeckPage() {
-  const deck = deckForUi();
+  // The letters close the deck here: the page opens with the images and ends with the alphabet beneath them.
+  const all = deckForUi();
+  const deck = [...all.filter((g) => g.id !== "script"), ...all.filter((g) => g.id === "script")];
   const count = deck.reduce((n, g) => n + g.cards.length, 0);
   return (
     <main className="page">
