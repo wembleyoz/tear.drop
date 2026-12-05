@@ -4,6 +4,7 @@
 // keep from the moment the browser fires it. Safari has none, so there we say where to tap.
 // Hidden inside the installed app itself.
 
+import { Download } from "lucide-react";
 import { useState, useSyncExternalStore } from "react";
 
 type InstallPrompt = Event & { prompt: () => Promise<void>; userChoice: Promise<{ outcome: string }> };
@@ -63,7 +64,10 @@ export default function Install() {
 
   return (
     <div className="install">
-      <button type="button" className="install-button" onClick={install} aria-expanded={state === "prompt" ? undefined : help}>
+      {/* Its own group at the very bottom; the line goes away with it once the app is installed. */}
+      <div className="links-sep" aria-hidden="true" />
+      <button type="button" className="install-button admin" onClick={install} aria-expanded={state === "prompt" ? undefined : help}>
+        <Download aria-hidden="true" />
         Zainstaluj aplikację
       </button>
       {help && (

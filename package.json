@@ -23,6 +23,7 @@
     "d3-transition": "^3.0.2",
     "drizzle-orm": "^0.45.4",
     "embla-carousel-react": "^8.6.0",
+    "lucide-react": "^1.88.0",
     "next": "16.5.0",
     "pg": "^8.23.1",
     "react": "19.3.1",

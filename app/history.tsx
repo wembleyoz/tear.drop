@@ -2,6 +2,7 @@
 
 // What the side menu holds: the saved conversations, the other pages and the account.
 
+import { CalendarDays, Droplet, History as HistoryIcon, Layers, Settings, Shield, Sparkles } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Suspense, useState, type ReactNode } from "react";
@@ -93,17 +94,48 @@ function Saved() {
   );
 }
 
+/** The menu as the table of contents of a personal book: one's own way first (tears, Light,
+ *  conversations), then the deck to contemplate, and the practical pages last. The conversation
+ *  itself is the "Nowa rozmowa" button above.
+ *  Groups are parted by thin lines, without headings. */
 export function MenuLinks() {
   const { data: session } = authClient.useSession();
   return (
     <nav className="links" aria-label="Strony">
-      <NavLink href="/lzy">Twoje łzy</NavLink>
-      <NavLink href="/swiatlo">Mapa Światła</NavLink>
-      <NavLink href="/dni">Karty dni</NavLink>
-      <NavLink href="/talia">Talia</NavLink>
-      {session && <NavLink href="/rozmowy">Wszystkie rozmowy</NavLink>}
-      {session && <NavLink href="/ustawienia">Ustawienia</NavLink>}
-      <NavLink href="/prywatnosc">Prywatność</NavLink>
+      <NavLink href="/lzy">
+        <Droplet aria-hidden="true" />
+        Twoje łzy
+      </NavLink>
+      <NavLink href="/swiatlo">
+        <Sparkles aria-hidden="true" />
+        Mapa Światła
+      </NavLink>
+      {session && (
+        <NavLink href="/rozmowy">
+          <HistoryIcon aria-hidden="true" />
+          Twoje rozmowy
+        </NavLink>
+      )}
+      <div className="links-sep" aria-hidden="true" />
+      <NavLink href="/dni">
+        <CalendarDays aria-hidden="true" />
+        Karty dni
+      </NavLink>
+      <NavLink href="/talia">
+        <Layers aria-hidden="true" />
+        Talia
+      </NavLink>
+      <div className="links-sep" aria-hidden="true" />
+      {session && (
+        <NavLink href="/ustawienia" className="admin">
+          <Settings aria-hidden="true" />
+          Ustawienia
+        </NavLink>
+      )}
+      <NavLink href="/prywatnosc" className="admin">
+        <Shield aria-hidden="true" />
+        Prywatność
+      </NavLink>
       <Install />
     </nav>
   );
