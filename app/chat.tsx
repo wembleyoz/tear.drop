@@ -45,7 +45,7 @@ async function errorMessage(res: Response): Promise<string> {
 
 /** `cardTitles` (id to title) lets a link from the deck name the card the person returns to. */
 export default function Chat({ welcome, cardTitles }: { welcome: ReactNode; cardTitles: Record<string, string> }) {
-  const { items, ready, loading, quiet, startTurn, reset } = useConversation();
+  const { items, saved, ready, loading, quiet, startTurn, reset } = useConversation();
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
   const [paused, setPaused] = useState(false);
@@ -109,8 +109,10 @@ export default function Chat({ welcome, cardTitles }: { welcome: ReactNode; card
     field.current?.focus();
   }
 
+  // Asked only when something would be lost: a conversation saved to the account stays in the
+  // history, and one that came to a tear has what it was for.
   function askToBeginAgain() {
-    if (endedWithTear(items)) beginAgain();
+    if (saved || endedWithTear(items)) beginAgain();
     else setAsking(true);
   }
 

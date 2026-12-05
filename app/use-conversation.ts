@@ -166,5 +166,5 @@ export function useConversation() {
     };
   }
 
-  return { items: stale ? [] : items, ready: restored, loading, quiet, startTurn, reset };
+  return { items: stale ? [] : items, saved: !stale && saved, ready: restored, loading, quiet, startTurn, reset };
 }
