@@ -108,6 +108,27 @@ Testy bez bazy i bez agenta:
 npm test
 ```
 
+### Licznik rozmów (kampanie)
+
+Tabela `conversation_days` (migracja `0004`) liczy rozpoczęte rozmowy: dzień (czas polski), `utm_source`, `utm_campaign` i liczba. Rozmowa powstaje dopiero przy pierwszej wiadomości, więc to liczba osób, które naprawdę napisały do Świadka. Nic tu nie wskazuje na osobę ani rozmowę, a liczby zostają także po usunięciu rozmów (niezapisane znikają u Anthropic po 7 dniach).
+
+Oznaczenie kampanii pochodzi z adresu, którym ktoś wszedł (`?utm_source=facebook&utm_campaign=grudzien`). Karta przeglądarki trzyma je w sessionStorage do pierwszej rozmowy i dłużej, do zamknięcia karty. Liczy się tylko krótki, prosty tag (litery, cyfry, `.`, `-`, `_`, do 60 znaków). Gdy tabeli jeszcze nie ma, rozmowa działa, a w logach pojawia się „conversation count failed”.
+
+Odczyt w Neon SQL Editor, na gałęzi `main`:
+
+```sql
+select day, source, campaign, count
+from conversation_days
+where day >= date '2026-12-01'
+order by day desc, count desc;
+```
+
+Suma dzienna, bez podziału na kampanie:
+
+```sql
+select day, sum(count) as rozmowy from conversation_days group by day order by day desc;
+```
+
 ### Trusted domains
 
 Neon Auth przyjmuje logowanie tylko z dozwolonych adresów. Localhost jest dozwolony na gałęzi `dev`. Każdy adres podglądu na Vercelu trzeba dodać osobno, dokładnie, na gałęzi, której używa ten podgląd:

@@ -8,7 +8,8 @@
 import { NextResponse, type NextRequest } from "next/server";
 
 export function proxy(request: NextRequest) {
-  return NextResponse.redirect(new URL("/rozmowa", request.url));
+  // The query goes along, so a campaign tag in the address is not lost on the way.
+  return NextResponse.redirect(new URL(`/rozmowa${request.nextUrl.search}`, request.url));
 }
 
 export const config = {

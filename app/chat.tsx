@@ -14,6 +14,7 @@ import TearsOffer from "./tears-offer";
 import Starters from "./starters";
 import { requestForHash } from "./card-links";
 import { useConversation } from "./use-conversation";
+import { storedCampaign } from "@/lib/campaign";
 
 const PAUSE_MS = 6000;
 
@@ -145,7 +146,7 @@ export default function Chat({ welcome, cardTitles }: { welcome: ReactNode; card
         const started = await fetch("/api/session", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ terms: TERMS_VERSION }),
+          body: JSON.stringify({ terms: TERMS_VERSION, campaign: storedCampaign() }),
         });
         if (!started.ok) throw new Error(await errorMessage(started));
         token = (await started.json()).token as string;

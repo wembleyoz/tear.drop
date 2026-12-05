@@ -3,8 +3,13 @@
 // Vercel Web Analytics: counts page views without cookies. Before a view goes out, the address loses
 // its query and fragment, and a saved conversation's id becomes [id], so no view points at one
 // person's conversation.
+//
+// It also notes the campaign tag (utm_source, utm_campaign) of the address this tab came in by, so
+// that a conversation begun later can be counted for it. The tag stays in this tab only.
 
 import { Analytics, type BeforeSendEvent } from "@vercel/analytics/next";
+import { useEffect } from "react";
+import { rememberCampaign } from "@/lib/campaign";
 
 function withoutDetails(event: BeforeSendEvent): BeforeSendEvent {
   const url = new URL(event.url);
@@ -15,5 +20,6 @@ function withoutDetails(event: BeforeSendEvent): BeforeSendEvent {
 }
 
 export default function VisitCounter() {
+  useEffect(() => rememberCampaign(window.location.search), []);
   return <Analytics beforeSend={withoutDetails} />;
 }

@@ -1,10 +1,13 @@
-// POST /api/session { terms }: starts a conversation with the Witness and returns a signed session
-// token. `terms` is the version of the consent to the conversation that the person gave.
+// POST /api/session { terms, campaign? }: starts a conversation with the Witness and returns a signed
+// session token. `terms` is the version of the consent to the conversation that the person gave;
+// `campaign` is the campaign tag they came in by, if any, and only goes into the daily count.
 
+import { readCampaign } from "@/lib/campaign";
 import { config } from "@/lib/config";
 import { TERMS_VERSION } from "@/lib/consent";
 import { jsonError, sameOrigin } from "@/lib/guard";
 import { processRemovals } from "@/lib/removals";
+import { countConversation } from "@/lib/db/conversation-days";
 import { savedAmong } from "@/lib/db/conversations";
 import { queueUnsaved } from "@/lib/db/session-removals";
 import { saveNewConversation } from "@/lib/saving";
@@ -36,6 +39,11 @@ export async function POST(request: Request) {
   });
   try {
     const sessionId = await createSession();
+    // Counted after the answer, and never at the cost of the conversation itself.
+    const campaign = readCampaign((body as { campaign?: unknown }).campaign);
+    if (process.env.DATABASE_URL) {
+      after(() => countConversation(campaign).catch((e) => console.error("conversation count failed:", (e as Error).message)));
+    }
     await saveNewConversation(sessionId);
     return Response.json({ token: tokenFor(sessionId) });
   } catch (error) {

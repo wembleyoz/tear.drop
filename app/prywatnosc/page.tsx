@@ -72,6 +72,10 @@ export default function PrivacyPage() {
             Klucz bieżącej rozmowy, a gdy nie jest zapisywana na koncie, także jej treść, do zamknięcia karty
             przeglądarki (sessionStorage).
           </li>
+          <li>
+            Oznaczenie kampanii, z której przychodzisz, na przykład z reklamy (utm_source i utm_campaign z adresu), do
+            zamknięcia karty przeglądarki (sessionStorage).
+          </li>
           <li>Twoja zgoda na rozmowę: jej wersja i chwila udzielenia (localStorage).</li>
           <li>
             Łzy, które nie są na koncie, i zaznaczone przy nich Światło, dopóki ich nie usuniesz albo nie przeniesiesz
@@ -87,6 +91,10 @@ export default function PrivacyPage() {
           jej adres bez parametrów i bez identyfikatora rozmowy, strona, z której przychodzisz, przybliżona lokalizacja
           (kraj, region, miasto), system, przeglądarka i rodzaj urządzenia. Odwiedzającego rozpoznaje skrót wyliczony z
           zapytania, który według Vercel znika po 24 godzinach. Strona nie przekazuje tam treści rozmów ani łez.
+        </p>
+        <p>
+          Strona liczy też, ile rozmów zaczyna się każdego dnia i z której kampanii, jeśli adres ją oznaczał. Zapisuje
+          tylko te liczby, bez niczego, co wskazuje na osobę albo rozmowę.
         </p>
         <p>
           Podstawa: prawnie uzasadniony interes, czyli wiedza, czy i jak strona jest używana (art. 6 ust. 1 lit. f

@@ -8,7 +8,7 @@
 // The database never sees that content in clear text.
 
 import { sql } from "drizzle-orm";
-import { index, integer, pgEnum, pgTable, primaryKey, text, timestamp, uniqueIndex, uuid } from "drizzle-orm/pg-core";
+import { date, index, integer, pgEnum, pgTable, primaryKey, text, timestamp, uniqueIndex, uuid } from "drizzle-orm/pg-core";
 import type { Sealed } from "../crypto";
 
 const moment = (name: string) => timestamp(name, { withTimezone: true });
@@ -97,4 +97,19 @@ export const sessionRemovals = pgTable(
     removedAt: moment("removed_at"),
   },
   (t) => [index("session_removals_created_idx").on(t.sessionCreatedAt)],
+);
+
+/** How many conversations began each day (Polish time), and from which campaign: the utm_source
+ *  and utm_campaign of the address the person came in by, empty without one. Only counts: nothing
+ *  here points at a person or a conversation. Kept for measuring campaigns, also after the
+ *  conversations themselves are deleted. */
+export const conversationDays = pgTable(
+  "conversation_days",
+  {
+    day: date("day").notNull(),
+    source: text("source").notNull().default(""),
+    campaign: text("campaign").notNull().default(""),
+    count: integer("count").notNull().default(0),
+  },
+  (t) => [primaryKey({ columns: [t.day, t.source, t.campaign] })],
 );
