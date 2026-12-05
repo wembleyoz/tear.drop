@@ -233,7 +233,7 @@ function Entry({ row, onRemove }: { row: Row; onRemove: () => Promise<boolean> }
     <Tear tear={row.tear}>
       {light && (
         <div className="card-light">
-          <div className="card-light-label">Światło tej karty</div>
+          <div className="card-light-label">Światło tej łzy</div>
           <ul>
             {light.map((quality) => (
               <li key={quality}>{quality}</li>
