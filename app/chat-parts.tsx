@@ -3,6 +3,7 @@
 import type { ReactNode } from "react";
 import type { ChatItem } from "@/lib/chat-items";
 import type { UiCard, UiTear } from "@/lib/deck";
+import { asLines } from "@/lib/witness-lines";
 import Drop from "./drop";
 
 /** The agent may use **bold** and *italic*. Render just those, as React nodes, never as HTML. */
@@ -51,7 +52,7 @@ export function Item({ item, underTear }: { item: ChatItem; underTear?: ReactNod
     case "person":
       return <div className="msg person"><span>{item.text}</span></div>;
     case "witness":
-      return <div className="msg witness">{richText(item.text)}</div>;
+      return <div className="msg witness">{richText(asLines(item.text))}</div>;
     case "card":
       return <Card card={item.card} />;
     case "tear":

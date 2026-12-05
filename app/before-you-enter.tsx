@@ -10,7 +10,11 @@ type Question = { q: string; a: string };
 export const QUESTIONS: Question[] = [
   {
     q: "Czym jest Teardrop?",
-    a: "Teardrop to kontemplacyjna talia 74 kart i przestrzeń rozmowy, która pomaga głębiej zrozumieć siebie. Karty otwierają pytania. Świadek towarzyszy. Znaczenie odkrywasz samodzielnie.",
+    a: "Teardrop to sztuka poznawania siebie poprzez zrozumienie własnych doświadczeń.\n\nŁączy kontemplacyjną talię 74 kart z rozmową ze Świadkiem, sztuczną inteligencją, która pomaga spojrzeć na siebie i rzeczywistość z innej perspektywy.\n\nKarta otwiera pytanie. Świadek towarzyszy. Rozpoznanie należy do Ciebie.\n\nTeardrop nie daje Ci gotowych prawd. Pomaga dostrzec te, które możesz rozpoznać samodzielnie.",
+  },
+  {
+    q: "W jaki sposób Teardrop pomaga zrozumieć siebie?",
+    a: "Teardrop nie jest kompasem, który wskazuje, dokąd masz iść. Jest żyroskopem, który pomaga Ci dostrzec, jak ustawiasz się wobec rzeczywistości.",
   },
   {
     q: "Czy Teardrop jest tarotem?",
@@ -18,7 +22,11 @@ export const QUESTIONS: Question[] = [
   },
   {
     q: "Kim jest Świadek?",
-    a: "Świadek to sztuczna inteligencja, która towarzyszy Ci w rozmowie. Nie mówi, kim jesteś, nie osądza i nie narzuca znaczeń. Pomaga Ci dostrzec siebie.",
+    a: "Świadek to sztuczna inteligencja, która towarzyszy Ci w rozmowie. Jest układem odniesienia, który pozwala spojrzeć na własną interpretację z innej perspektywy. Nie mówi, kim jesteś, nie osądza i nie narzuca znaczeń. Pomaga Ci dostrzec siebie.",
+  },
+  {
+    q: "Dlaczego rozmowę prowadzi AI?",
+    a: "AI jest tu układem odniesienia, który pozwala spojrzeć na własną interpretację z innej perspektywy. Znaczenie nadal należy do Ciebie.",
   },
   {
     q: "Czy Teardrop jest aplikacją religijną?",
