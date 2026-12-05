@@ -107,7 +107,7 @@ export default function Landing() {
       <footer className="land-footer">
         {/* The odpalone.pl badge, in the form the directory asks for, on the front page only. */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <a href="https://odpalone.pl/p/teardrop" target="_blank" title="Teardrop na odpalone.pl"><img src="https://odpalone.pl/badge/jestem-na-odpalone.svg" alt="Teardrop na odpalone.pl" width="174" height="51" style={{ border: 0 }} /></a>
+        <a href="https://odpalone.pl/p/teardrop" target="_blank" title="Teardrop na odpalone.pl"><img src="https://odpalone.pl/badge/jestem-na-odpalone-maly-dark.svg" alt="Teardrop na odpalone.pl" width="175" height="32" style={{ border: 0 }} /></a>
       </footer>
     </main>
   );
