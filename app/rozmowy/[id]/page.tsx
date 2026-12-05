@@ -16,7 +16,7 @@ export default function ConversationPage({ params }: PageProps<"/rozmowy/[id]">)
         ))}
       </Suspense>
       <p className="lead">
-        <Link href="/rozmowy">Wszystkie rozmowy</Link>
+        <Link href="/rozmowy">Twoje rozmowy</Link>
       </p>
     </main>
   );
