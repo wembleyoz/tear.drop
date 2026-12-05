@@ -1,0 +1,82 @@
+// "Zanim wejdziesz": the questions people ask before their first conversation, folded so the front
+// page stays quiet. The hero wakes curiosity, the text above gives meaning, these answers build
+// trust, and the last button invites. Christianity is named here as the root, never as a gate: the
+// person who does not believe is as natural a guest as the one who does. Native <details>, so it
+// works without JavaScript and with a keyboard; the opening is animated in CSS where the browser can.
+
+/** An answer may have several paragraphs, parted by an empty line. */
+type Question = { q: string; a: string };
+
+export const QUESTIONS: Question[] = [
+  {
+    q: "Czym jest Teardrop?",
+    a: "Teardrop to kontemplacyjna talia 74 kart i przestrzeń rozmowy, która pomaga głębiej zrozumieć siebie. Karty otwierają pytania. Świadek towarzyszy. Znaczenie odkrywasz samodzielnie.",
+  },
+  {
+    q: "Czy Teardrop jest tarotem?",
+    a: "Nie. Teardrop nie służy do wróżenia ani przewidywania przyszłości. Karty są symbolami, które otwierają przestrzeń do refleksji nad teraźniejszością.",
+  },
+  {
+    q: "Kim jest Świadek?",
+    a: "Świadek to sztuczna inteligencja, która towarzyszy Ci w rozmowie. Nie mówi, kim jesteś, nie osądza i nie narzuca znaczeń. Pomaga Ci dostrzec siebie.",
+  },
+  {
+    q: "Czy Teardrop jest aplikacją religijną?",
+    a: "Teardrop czerpie inspirację z Ewangelii, mistyki chrześcijańskiej i symboliki hebrajskiej, ale nie wymaga przyjęcia żadnego światopoglądu. W talii znajdziesz również fragmenty Ewangelii, które możesz odczytywać duchowo, filozoficznie lub symbolicznie.\n\nNiezależnie od tego, w co wierzysz, jest tu miejsce dla Ciebie.",
+  },
+  {
+    q: "Dlaczego nie wybieram karty samodzielnie?",
+    a: "Kartę losuje aplikacja. Jej symbol staje się punktem wyjścia do rozmowy, a nie odpowiedzią na Twoje pytania. To Ty odkrywasz, jakie znaczenie ma dla Ciebie.",
+  },
+  {
+    q: "Czym jest łza?",
+    a: "Łza to jedno zdanie, w którym własnymi słowami nazywasz to, co udało Ci się dostrzec. Nie musi towarzyszyć jej płacz. Jej istotą jest rozpoznanie.",
+  },
+  {
+    q: "Czy Teardrop zastępuje psychoterapię?",
+    a: "Nie. Teardrop jest przestrzenią kontemplacji i autorefleksji, a nie narzędziem diagnostycznym ani formą profesjonalnej pomocy psychologicznej.",
+  },
+  {
+    q: "Czy korzystanie z Teardrop jest bezpłatne?",
+    a: "Tak. Rozmowa, karty i zapis łez nic nie kosztują.",
+  },
+  {
+    q: "Czy muszę zakładać konto?",
+    a: "Nie. Możesz rozmawiać bez konta, a Twoje łzy zostają wtedy w tej przeglądarce. Konto pozwala zachować rozmowy i łzy na dłużej i mieć je na każdym urządzeniu.",
+  },
+];
+
+/** The same questions for search engines and AI answers (schema.org FAQPage). */
+export const faqJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  inLanguage: "pl-PL",
+  mainEntity: QUESTIONS.map(({ q, a }) => ({
+    "@type": "Question",
+    name: q,
+    acceptedAnswer: { "@type": "Answer", text: a.replace(/\n\n/g, " ") },
+  })),
+};
+
+export default function BeforeYouEnter() {
+  return (
+    <section className="land-section before" aria-labelledby="land-before">
+      <h2 id="land-before" className="land-label">Zanim wejdziesz</h2>
+      <p className="before-lead">Najczęściej zadawane pytania.</p>
+      <div className="faq">
+        {QUESTIONS.map(({ q, a }) => (
+          <details key={q}>
+            <summary>
+              <span>{q}</span>
+            </summary>
+            <div className="faq-answer">
+              {a.split("\n\n").map((paragraph, i) => (
+                <p key={i}>{paragraph}</p>
+              ))}
+            </div>
+          </details>
+        ))}
+      </div>
+    </section>
+  );
+}

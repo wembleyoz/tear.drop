@@ -3,12 +3,14 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { ABOUT, DESCRIPTION, ESSENCE, SITE_URL } from "@/lib/site";
 import { CHAT_PATH, DRAW_HREF } from "./card-links";
+import BeforeYouEnter, { faqJsonLd } from "./before-you-enter";
 import Drop from "./drop";
 import TodaysCard from "./rozmowa/todays-card";
 
 // The front page, a quiet room rather than a portal: few words, much space, today's card as a single
-// precious object. It explains little and names no Christian examples: people find where it leads on
-// their own. Sections are parted by the same fading gold thread as the tears in the calendar.
+// precious object. Its open text explains little and names no Christian examples. What people ask
+// before entering, where it comes from included, is answered plainly but folded, in "Zanim wejdziesz".
+// Sections are parted by the same fading gold thread as the tears in the calendar.
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
@@ -34,6 +36,7 @@ export default function Landing() {
   return (
     <main className="land">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd).replace(/</g, "\\u003c") }} />
 
       <section className="land-hero">
         <Drop />
@@ -85,6 +88,10 @@ export default function Landing() {
           <Link href="/talia">Talia</Link> · <Link href="/dni">Karty dni</Link>
         </p>
       </section>
+
+      <div className="thread" aria-hidden="true" />
+
+      <BeforeYouEnter />
 
       <div className="thread" aria-hidden="true" />
 

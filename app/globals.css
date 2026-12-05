@@ -854,3 +854,35 @@ button.day-tear[aria-expanded="true"] .drop { filter: drop-shadow(0 0 0.4rem #f0
 .land-section .land-note { font-size: 0.85rem; margin-top: 2rem; }
 .land-footer { display: flex; justify-content: center; margin-top: 3rem; }
 .land-footer img { display: block; }
+
+/* "Zanim wejdziesz": folded questions on the front page. Thin gold lines part them, + opens, − closes. */
+.land > section.before { max-width: 36rem; }
+.land-section .before-lead { margin-top: -0.3rem; font-size: 0.92rem; font-style: italic; }
+.faq {
+  --faq-line: linear-gradient(90deg, transparent, #d8bd8466 18% 82%, transparent);
+  margin-top: 2.2rem; text-align: left; interpolate-size: allow-keywords;
+  background: var(--faq-line) top / 100% 1px no-repeat;
+}
+.faq details { background: var(--faq-line) bottom / 100% 1px no-repeat; transition: background-color 0.5s ease; }
+.faq details[open] { background: var(--faq-line) bottom / 100% 1px no-repeat, radial-gradient(90% 120% at 50% 0%, #2a1c4433, transparent 75%); }
+.faq summary {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 1.4rem;
+  padding: 1.15rem 0.3rem; cursor: pointer; list-style: none;
+  font-family: var(--display); font-size: 1.07rem; line-height: 1.4; color: var(--parchment);
+  border-radius: 0.4rem; transition: color 0.3s ease;
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; flex: none; font-family: var(--sans); font-weight: 300; font-size: 1.35rem; line-height: 1; color: var(--gold-soft); }
+.faq details[open] > summary::after { content: "\2212"; }
+.faq summary:hover, .faq summary:focus-visible { color: var(--gold); }
+.faq summary:focus-visible { outline: 1px solid var(--gold-soft); outline-offset: 2px; }
+.faq details::details-content {
+  block-size: 0; overflow: hidden; opacity: 0;
+  transition: block-size 0.5s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.5s ease, content-visibility 0.5s allow-discrete;
+}
+.faq details[open]::details-content { block-size: auto; opacity: 1; }
+.land-section .faq-answer p { max-width: none; margin: 0; padding: 0 2.4rem 1.4rem 0.3rem; line-height: 1.65; }
+.land-section .faq-answer p + p { margin-top: -0.6rem; }
+@media (prefers-reduced-motion: reduce) {
+  .faq details::details-content { transition: none; }
+}
