@@ -147,58 +147,8 @@ async function currentCard(sessionId: string) {
   return undefined;
 }
 
-/** Starts the note the app sends the agent when the person keeps a tear with the button. The prompt
- *  tells the Witness that a message starting so comes from the app, not from the person. */
-export const APP_NOTE = "[Aplikacja]";
-
-/** What the agent hears when the person kept their own sentence as a tear. */
-export function keptTearNote(sentence: string, cardTitle?: string): string {
-  const texts = cardTitle
-    ? `Aplikacja pokazała przy nim fragment Ewangelii i afirmację z karty ${cardTitle}. Nie powtarzaj ich i nie tłumacz karty. `
-    : "W tej rozmowie nie było karty, więc łza zostaje bez Ewangelii i afirmacji, i tak jest dobrze. ";
-  return (
-    `${APP_NOTE} Człowiek sam zachował swoje zdanie jako łzę przyciskiem w aplikacji: „${sentence}”. ${texts}` +
-    "To nie jest wiadomość od człowieka. Nie wywołuj save_tear: łza jest już zapisana. Jeśli coś piszesz, to najwyżej " +
-    "jedno krótkie zdanie bez pytania, które oddaje człowiekowi jego własne zdanie. Możesz też nie dopisać nic."
-  );
-}
-
-/** Whether the person wrote exactly this message in the session, and it is not a tear yet. */
-async function keepable(sessionId: string, sentence: string): Promise<boolean> {
-  let written = false;
-  const events = anthropic().beta.sessions.events.list(sessionId, { types: ["user.message", "agent.custom_tool_use"], limit: 100 });
-  for await (const raw of events) {
-    const ev = raw as unknown as RawEvent;
-    if (ev.type === "agent.custom_tool_use") {
-      if (ev.name === "save_tear" && String(ev.input?.sentence ?? "").trim() === sentence) return false;
-      continue;
-    }
-    const text = (ev.content ?? []).map((b) => b.text ?? "").join("").trim();
-    if (text.startsWith(APP_NOTE)) {
-      if (text.includes(`„${sentence}”`)) return false;
-    } else if (text === sentence) written = true;
-  }
-  return written;
-}
-
-/** The person keeps one of their own messages as a tear, without the Witness asking. The tear comes
- *  first, then the agent hears of it and may answer, in one turn. False when it cannot be kept. */
-export async function keepTear(sessionId: string, sentence: string): Promise<AsyncGenerator<UiEvent> | null> {
-  if (!(await keepable(sessionId, sentence))) return null;
-  const card = await currentCard(sessionId);
-  return (async function* () {
-    yield { type: "tear", ...tearForUi(sentence, card) } as UiEvent;
-    yield* runTurn(sessionId, keptTearNote(sentence, card?.title), { tearKept: true });
-  })();
-}
-
 /** Answers one custom tool call: text for the agent, events for the browser. */
-async function runTool(
-  sessionId: string,
-  name: string,
-  input: Record<string, unknown> = {},
-  tearKept = false,
-): Promise<[string, UiEvent[]]> {
+async function runTool(sessionId: string, name: string, input: Record<string, unknown> = {}): Promise<[string, UiEvent[]]> {
   switch (name) {
     case "draw_card": {
       const card = drawCard();
@@ -224,7 +174,6 @@ async function runTool(
         [{ type: "pause" }],
       ];
     case "save_tear": {
-      if (tearKept) return ["Łza jest już zapisana. Nie zapisuj jej drugi raz.", []];
       const sentence = String(input.sentence ?? "").trim();
       const card = await currentCard(sessionId);
       if (!card) {
@@ -248,9 +197,8 @@ async function runTool(
   }
 }
 
-/** Sends one message and yields the agent's turn. Checks the per-conversation limits first.
- *  `tearKept`: the message is the app's note of a tear the person kept, so none is saved again. */
-export async function* runTurn(sessionId: string, text: string, { tearKept = false } = {}): AsyncGenerator<UiEvent> {
+/** Sends one message and yields the agent's turn. Checks the per-conversation limits first. */
+export async function* runTurn(sessionId: string, text: string): AsyncGenerator<UiEvent> {
   const maxTurns = config.maxTurns();
   if ((await countUserMessages(sessionId, maxTurns)) >= maxTurns) {
     yield { type: "error", ended: true, message: "Ta rozmowa doszła do swojego końca. Możesz zacząć nową." };
@@ -279,7 +227,7 @@ export async function* runTurn(sessionId: string, text: string, { tearKept = fal
       case "agent.custom_tool_use": {
         if (handled.has(ev.id)) break;
         handled.add(ev.id);
-        const [result, uiEvents] = await runTool(sessionId, ev.name ?? "", ev.input, tearKept);
+        const [result, uiEvents] = await runTool(sessionId, ev.name ?? "", ev.input);
         yield* uiEvents;
         await api.send(sessionId, {
           events: [{ type: "user.custom_tool_result", custom_tool_use_id: ev.id, content: [{ type: "text", text: result }] }],

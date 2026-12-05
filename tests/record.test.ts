@@ -116,18 +116,3 @@ test("finishes its writes when the turn breaks off, and passes the failure on", 
   await assert.rejects(collect(recordTurn("Pytanie.", broken, store.writer)), /stream broke/);
   assert.deepEqual(store.kept.map((entry) => entry.kind), ["person", "witness", "card"]);
 });
-
-test("a tear kept with the button saves no message from the person", async () => {
-  const store = memory();
-  const kept: UiEvent[] = [
-    { type: "tear", sentence: PRIVATE },
-    { type: "message", id: "m1", text: "Twoje zdanie." },
-    { type: "done" },
-  ];
-  const seen = await collect(recordTurn(null, streamOf(kept), store.writer));
-  assert.deepEqual(store.kept, [
-    { kind: "tear", sentence: PRIVATE, cardId: null },
-    { kind: "witness", text: "Twoje zdanie." },
-  ]);
-  assert.deepEqual(seen[0], { type: "tear", sentence: PRIVATE, saved: true });
-});

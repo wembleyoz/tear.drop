@@ -296,14 +296,6 @@ main {
   border-radius: 1.4rem 1.4rem 0.35rem 1.4rem;
   box-shadow: inset 0 1px 0 #ffffff12;
 }
-/* Below the person's last message: they may keep it as a tear themselves. Quiet until looked at. */
-.keep-tear { margin: -0.7rem 0 1.3rem; text-align: right; }
-.keep-tear button {
-  display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.2rem 0.4rem; cursor: pointer;
-  font-size: 0.9rem; color: var(--muted); background: none; border: 0; border-radius: 1rem; transition: color 0.3s;
-}
-.keep-tear button:hover, .keep-tear button:focus-visible { color: var(--gold-soft); }
-.keep-tear .drop { width: 0.6rem; }
 .msg.witness { padding-left: 1.1rem; background: linear-gradient(var(--gold-soft), transparent) left / 1px 100% no-repeat; }
 .msg.witness strong { font-weight: 600; color: var(--parchment); }
 .msg.witness em { color: var(--gold-soft); }
