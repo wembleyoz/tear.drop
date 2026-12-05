@@ -80,13 +80,26 @@ export default function PrivacyPage() {
         </ul>
         <p>Nie ma tu reklam ani narzędzi analitycznych.</p>
 
+        <h3 id="odwiedziny">Liczenie odwiedzin</h3>
+        <p>
+          Strona liczy odwiedziny w Vercel Web Analytics, bez plików cookie. Przy każdym otwarciu strony trafiają tam:
+          jej adres bez parametrów i bez identyfikatora rozmowy, strona, z której przychodzisz, przybliżona lokalizacja
+          (kraj, region, miasto), system, przeglądarka i rodzaj urządzenia. Odwiedzającego rozpoznaje skrót wyliczony z
+          zapytania, który według Vercel znika po 24 godzinach. Strona nie przekazuje tam treści rozmów ani łez.
+        </p>
+        <p>
+          Podstawa: prawnie uzasadniony interes, czyli wiedza, czy i jak strona jest używana (art. 6 ust. 1 lit. f
+          RODO). [Do sprawdzenia: jak długo Vercel przechowuje te dane, przy czym raporty na obecnym planie obejmują
+          miesiąc, i czy to liczenie nie wymaga zgody.]
+        </p>
+
         <h3>Komu dane są powierzane</h3>
         <ul>
           <li>Anthropic (Stany Zjednoczone): prowadzenie rozmowy.</li>
           <li>Neon (Databricks): baza danych i logowanie, region Unii Europejskiej.</li>
           <li>
-            Vercel (firma ze Stanów Zjednoczonych): działanie strony. Serwer strony działa we Frankfurcie, w Unii
-            Europejskiej. Gotowe strony i pliki mogą być podawane z serwerów w innych krajach.
+            Vercel (firma ze Stanów Zjednoczonych): działanie strony i liczenie odwiedzin. Serwer strony działa we
+            Frankfurcie, w Unii Europejskiej. Gotowe strony i pliki mogą być podawane z serwerów w innych krajach.
           </li>
           <li>Neon: wysyłanie kodów logowania na Twój adres e-mail, w ramach Neon Auth.</li>
         </ul>

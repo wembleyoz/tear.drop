@@ -4,6 +4,7 @@ import { DESCRIPTION, SITE_URL, TITLE } from "@/lib/site";
 import "./globals.css";
 import ServiceWorker from "./service-worker";
 import Shell from "./shell";
+import VisitCounter from "./visit-counter";
 
 // Two faces that stand between sans and serif: Marcellus, with its softly flared Roman capitals,
 // for titles, and Ysabeau, a sans drawn on Garamond's French proportions, for everything else.
@@ -38,6 +39,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body>
         <Shell>{children}</Shell>
         <ServiceWorker />
+        <VisitCounter />
       </body>
     </html>
   );

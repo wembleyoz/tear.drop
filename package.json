@@ -17,6 +17,7 @@
   "dependencies": {
     "@anthropic-ai/sdk": "^1.16.0",
     "@neon/auth": "^0.8.2",
+    "@vercel/analytics": "^2.0.1",
     "@vercel/functions": "^3.12.1",
     "drizzle-orm": "^0.45.4",
     "embla-carousel-react": "^8.6.0",
