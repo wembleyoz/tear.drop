@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Suspense } from "react";
 import { ABOUT, DESCRIPTION, ESSENCE, SITE_URL } from "@/lib/site";
 import { CHAT_PATH } from "./card-links";
 import Drop from "./drop";
+import TodaysCard from "./rozmowa/todays-card";
 
-// The front page: Teardrop's essence, told mostly in the manifest's own words, and an easy way into
-// a conversation. Sections are parted by the same fading gold thread as the tears in the calendar.
+// The front page: Teardrop's essence, told mostly in the manifest's own words, today's card and an easy
+// way into a conversation. It names no Christian examples: people find where it leads on their own.
+// Sections are parted by the same fading gold thread as the tears in the calendar.
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
@@ -20,21 +23,6 @@ const jsonLd = {
   inLanguage: "pl-PL",
 };
 
-const GOSPEL_TEARS = [
-  {
-    who: "Maria Magdalena",
-    ref: "J 20,11-16",
-    text: "płacze przy pustym grobie i nie poznaje Tego, który do niej mówi. Rozpoznaje Go dopiero wtedy, gdy słyszy swoje imię.",
-  },
-  { who: "Piotr", ref: "Łk 22,61-62", text: "słyszy koguta, napotyka spojrzenie Jezusa i gorzko płacze." },
-  {
-    who: "Kobieta w domu faryzeusza",
-    ref: "Łk 7,38",
-    text: "obmywa łzami stopy Jezusa. Jej łzy są wyznaniem: wie, przy Kim stoi.",
-  },
-  { who: "Jezus zapłakał", ref: "J 11,35", text: "przy grobie Łazarza. Bóg też zna łzę, która widzi." },
-];
-
 const STEPS = [
   { label: "Przychodzisz", text: "z tym, co niesiesz. Wystarczy jedno zdanie albo nic." },
   {
@@ -43,7 +31,7 @@ const STEPS = [
   },
   {
     label: "Łza",
-    text: "to jedno zdanie, w którym nazywasz to, co dostrzegasz. Zostaje przy karcie, a z nim słowo z Ewangelii.",
+    text: "to jedno zdanie, w którym nazywasz to, co dostrzegasz. Zostaje przy karcie.",
   },
 ];
 
@@ -56,13 +44,15 @@ export default function Landing() {
         <Drop />
         <h1>{ESSENCE}</h1>
         <p className="land-lead">
-          Teardrop to kontemplacyjna talia 74 kart zakorzeniona w mistyce chrześcijańskiej. Przy karcie rozmawiasz ze
-          Świadkiem, który nie mówi, kim jesteś. Pomaga ci to zobaczyć.
+          Teardrop to kontemplacyjna talia 74 kart. Przy karcie rozmawiasz ze Świadkiem, który nie mówi, kim jesteś.
+          Pomaga ci to zobaczyć.
         </p>
         <div className="land-actions">
           <Link href={CHAT_PATH} className="talk">Porozmawiaj ze Świadkiem</Link>
-          <Link href="/dni" className="more">Karta dnia</Link>
         </div>
+        <Suspense fallback={null}>
+          <TodaysCard away />
+        </Suspense>
       </section>
 
       <div className="thread" aria-hidden="true" />
@@ -75,20 +65,6 @@ export default function Landing() {
           blisko, że nie da się jej już nie widzieć.
         </p>
         <p>Teardrop jest o tej drugiej łzie.</p>
-      </section>
-
-      <div className="thread" aria-hidden="true" />
-
-      <section className="land-section" aria-labelledby="land-gospel">
-        <h2 id="land-gospel" className="land-label">Łzy z Ewangelii</h2>
-        <p>Teardrop nie wymyśla tej łzy. Ona jest w Ewangelii od początku.</p>
-        <ul className="land-tears">
-          {GOSPEL_TEARS.map((tear) => (
-            <li key={tear.ref}>
-              <span className="who">{tear.who}</span> {tear.text} <span className="ref">({tear.ref})</span>
-            </li>
-          ))}
-        </ul>
       </section>
 
       <div className="thread" aria-hidden="true" />

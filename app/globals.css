@@ -760,12 +760,11 @@ button.day-tear[aria-expanded="true"] .drop { filter: drop-shadow(0 0 0.4rem #f0
 .land-section p { margin: 0.8rem auto 0; max-width: 30rem; color: var(--muted); text-wrap: pretty; }
 .land-section .land-say { font-family: var(--display); font-size: 1.22rem; line-height: 1.45; color: var(--parchment); text-wrap: balance; }
 .land-section a { color: var(--gold-soft); }
-.land-tears, .land-steps { margin: 1.4rem 0 0; padding: 0; list-style: none; }
-.land-tears li, .land-steps li { color: var(--muted); line-height: 1.55; text-wrap: pretty; }
+.land-steps { margin: 1.4rem 0 0; padding: 0; list-style: none; }
+.land-steps li { color: var(--muted); line-height: 1.55; text-wrap: pretty; }
 /* Between the gospel tears and the steps, the short thread that parts tears in the calendar. */
-.land-tears li + li::before, .land-steps li + li::before { content: ""; display: block; width: 2.5rem; height: 1px; margin: 1.1rem auto; background: linear-gradient(90deg, transparent, #d8bd8480, transparent); }
+.land-steps li + li::before { content: ""; display: block; width: 2.5rem; height: 1px; margin: 1.1rem auto; background: linear-gradient(90deg, transparent, #d8bd8480, transparent); }
 .land .who { font-family: var(--display); color: var(--parchment); }
-.land .ref { font-size: 0.85rem; white-space: nowrap; }
 .land-steps { margin-bottom: 1.8rem; }
 .land-end .land-actions { margin-top: 1.4rem; }
 .land-section .land-note { font-size: 0.85rem; margin-top: 2rem; }
