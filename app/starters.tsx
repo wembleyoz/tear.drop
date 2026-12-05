@@ -1,8 +1,8 @@
 "use client";
 
-// Short ways into a first message, for people who do not know how to begin.
-// Order matters: who the Witness is and what the deck is come first, the card comes last,
-// the same rhythm as a conversation in which the card arrives later.
+// Short ways into a first message, for people who do not know how to begin. They open a direction
+// of looking inward instead of offering ready-made pains to choose from: Teardrop is for curiosity
+// about oneself as much as for hard moments. The person is invited to discover, not to fix oneself.
 // A starter only fills the input: the person can still change it before sending.
 //
 // A carousel on Embla, the engine of shadcn's Carousel: swiped on a phone, dragged with a mouse,
@@ -10,19 +10,26 @@
 
 import useEmblaCarousel from "embla-carousel-react";
 import { useCallback, useEffect, useState, type KeyboardEvent } from "react";
+import { authClient } from "@/lib/auth/client";
 
-export const STARTERS = [
-  "Kim jesteś?",
-  "Czym jest Teardrop?",
-  "Tęsknię.",
-  "Nie mogę komuś wybaczyć.",
-  "Coś mnie dziś boli.",
-  "Chcę się zatrzymać.",
-  "Nie wiem, z czym przychodzę.",
-  "Wylosuj mi kartę.",
+const ABOUT = "Czym jest Teardrop?";
+
+/** Directions of reflection, after what this is. */
+const DIRECTIONS = [
+  "Co we mnie prosi dziś o uwagę?",
+  "Czego jeszcze w sobie nie znam?",
+  "Co jest we mnie prawdziwe?",
+  "Jak odróżnić lęk od intuicji?",
+  "Co mogę już puścić?",
+  "Jak spojrzeć na siebie z czułością?",
 ];
 
+/** Someone new first learns what this is; someone with an account knows, so it moves to the end. */
+export const startersFor = (signedIn: boolean) =>
+  signedIn ? [...DIRECTIONS, ABOUT] : [ABOUT, ...DIRECTIONS];
+
 export default function Starters({ onPick }: { onPick: (text: string) => void }) {
+  const signedIn = Boolean(authClient.useSession().data);
   const [viewport, embla] = useEmblaCarousel({ align: "start", dragFree: true, containScroll: "trimSnaps" });
   const [canPrev, setCanPrev] = useState(false);
   const [canNext, setCanNext] = useState(false);
@@ -59,7 +66,7 @@ export default function Starters({ onPick }: { onPick: (text: string) => void })
       </button>
       <div className={`starters-viewport${canPrev ? " fade-start" : ""}${canNext ? " fade-end" : ""}`} ref={viewport}>
         <ul>
-          {STARTERS.map((text) => (
+          {startersFor(signedIn).map((text) => (
             <li key={text}>
               <button type="button" className="starter" onClick={() => onPick(text)}>
                 {text}
