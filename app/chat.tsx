@@ -4,10 +4,11 @@
 // this component only sends the person's words and renders what comes back.
 
 import Link from "next/link";
-import { useEffect, useEffectEvent, useLayoutEffect, useRef, useState, type FormEvent, type KeyboardEvent, type ReactNode } from "react";
+import { Fragment, useEffect, useEffectEvent, useLayoutEffect, useRef, useState, type FormEvent, type KeyboardEvent, type ReactNode } from "react";
 import { endedWithTear } from "@/lib/chat-items";
 import type { UiEvent } from "@/lib/witness";
 import { Item } from "./chat-parts";
+import Drop from "./drop";
 import { TERMS_VERSION } from "@/lib/consent";
 import { acceptTerms, keepTear, onNewChatWanted, termsAccepted, TOKEN_KEY, touchHistory } from "./chat-storage";
 import TearsOffer from "./tears-offer";
@@ -134,15 +135,17 @@ export default function Chat({ welcome, cardTitles }: { welcome: ReactNode; card
     if (ready) return onNewChatWanted(() => wantedFromMenu());
   }, [ready]);
 
-  async function send(text: string) {
+  /** One turn: a message the person sends (`text`), or one of their messages kept as a tear (`keep`). */
+  async function send(text: string, { keep = false } = {}) {
     const turn = startTurn();
     setBusy(true);
     setAsking(false);
-    turn.add({ kind: "person", text });
+    if (!keep) turn.add({ kind: "person", text });
     let saved = false;
     try {
       let token = sessionStorage.getItem(TOKEN_KEY);
       if (!token) {
+        if (keep) throw new Error("Ta rozmowa już się skończyła. Możesz zacząć nową.");
         const started = await fetch("/api/session", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -155,7 +158,7 @@ export default function Chat({ welcome, cardTitles }: { welcome: ReactNode; card
       const res = await fetch("/api/turn", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ token, text }),
+        body: JSON.stringify(keep ? { token, keep: text } : { token, text }),
       });
       if (res.status === 401 && turn.current()) sessionStorage.removeItem(TOKEN_KEY);
       if (!res.ok) throw new Error(await errorMessage(res));
@@ -226,6 +229,12 @@ export default function Chat({ welcome, cardTitles }: { welcome: ReactNode; card
   const last = items[items.length - 1];
   const waiting = busy && !(last?.kind === "witness" && !last.final);
   const started = items.some((item) => item.kind === "person");
+  // The person may keep a message of theirs as a tear themselves: any since the last tear, once the
+  // Witness has answered it. The last one says so in words, the earlier ones only show the drop.
+  const lastPerson = items.findLastIndex((item) => item.kind === "person");
+  const lastTear = items.findLastIndex((item) => item.kind === "tear");
+  const answered = (i: number) => items.slice(i + 1).some((item) => item.kind === "witness");
+  const canKeep = (i: number) => !busy && !paused && i > lastTear && answered(i);
 
   return (
     <div className="chat">
@@ -234,11 +243,22 @@ export default function Chat({ welcome, cardTitles }: { welcome: ReactNode; card
       <main aria-live={quiet ? "off" : "polite"}>
         {items.length === 0 && (loading ? <p className="welcome">Wczytuję rozmowę…</p> : welcome)}
         {items.map((item, i) => (
-          <Item
-            key={item.kind === "witness" ? item.id : i}
-            item={item}
-            underTear={<Link className="more" href="/lzy">Twoje łzy</Link>}
-          />
+          <Fragment key={item.kind === "witness" ? item.id : i}>
+            <Item item={item} underTear={<Link className="more" href="/lzy">Twoje łzy</Link>} />
+            {item.kind === "person" && canKeep(i) && (
+              <div className="keep-tear">
+                <button
+                  type="button"
+                  aria-label={i === lastPerson ? undefined : `Zachowaj jako łzę: ${item.text}`}
+                  title={i === lastPerson ? undefined : "Zachowaj jako łzę"}
+                  onClick={() => void send(item.text, { keep: true })}
+                >
+                  <Drop />
+                  {i === lastPerson && "Zachowaj jako łzę"}
+                </button>
+              </div>
+            )}
+          </Fragment>
         ))}
         {waiting && <div className="msg witness pending" aria-label="Świadek pisze" />}
       </main>

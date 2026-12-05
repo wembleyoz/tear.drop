@@ -77,13 +77,6 @@ export default function Landing() {
             </li>
           ))}
         </ol>
-        <p className="land-say">
-          Nie przepowiednia.
-          <br />
-          Nie wyrocznia.
-          <br />
-          Spotkanie z teraźniejszością.
-        </p>
         <p>
           <Link href="/talia">Talia</Link> · <Link href="/dni">Karty dni</Link>
         </p>

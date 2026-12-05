@@ -21,9 +21,10 @@ export type TurnWriter = {
 };
 
 /** Passes the turn through and saves it on the way: the person's message first, then final witness
- *  messages, cards and tears. Previews (delta) are not saved. A tear event leaves with `saved`. */
+ *  messages, cards and tears. Previews (delta) are not saved. A tear event leaves with `saved`.
+ *  `text` is null for a turn the person did not write, such as keeping a tear with the button. */
 export async function* recordTurn(
-  text: string,
+  text: string | null,
   turn: AsyncIterable<UiEvent>,
   writer: TurnWriter,
   report: (error: unknown) => void = (error) => logFailure("saving a turn", error),
@@ -49,7 +50,7 @@ export async function* recordTurn(
   const keep = (entry: Entry) => write(() => writer.add(entry));
 
   try {
-    void keep({ kind: "person", text });
+    if (text !== null) void keep({ kind: "person", text });
     for await (const event of turn) {
       if (event.type === "tear") {
         // The one write that is waited for: the browser needs to know whether to keep the tear itself.
