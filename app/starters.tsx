@@ -16,12 +16,12 @@ const ABOUT = "Czym jest Teardrop?";
 
 /** Directions of reflection, after what this is. */
 const DIRECTIONS = [
-  "Co we mnie prosi dziś o uwagę?",
-  "Czego jeszcze w sobie nie znam?",
   "Co jest we mnie prawdziwe?",
-  "Jak odróżnić lęk od intuicji?",
+  "Czego jeszcze w sobie nie rozumiem?",
+  "Co trudno mi przyjąć?",
   "Co mogę już puścić?",
-  "Jak spojrzeć na siebie z czułością?",
+  "Czy żyję w zgodzie ze sobą?",
+  "Chcę spojrzeć na siebie inaczej.",
 ];
 
 /** Someone new first learns what this is; someone with an account knows, so it moves to the end. */
