@@ -79,7 +79,7 @@ export default function PrivacyPage() {
           </li>
           <li>Po zalogowaniu: pliki cookie niezbędne do utrzymania logowania.</li>
         </ul>
-        <p>Nie ma tu reklam ani narzędzi analitycznych.</p>
+        <p>Nie ma tu reklam.</p>
 
         <h3 id="odwiedziny">Liczenie odwiedzin</h3>
         <p>
