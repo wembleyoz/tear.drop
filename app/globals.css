@@ -756,6 +756,55 @@ button.day-tear[aria-expanded="true"] .drop { filter: drop-shadow(0 0 0.4rem #f0
 .card-tears-actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.9rem; }
 .deck-tears-note { margin-top: -0.4rem; }
 
+/* The Light map: the letters as a wheel, the cards around them, lit where a tear was wept. */
+.light-page { max-width: 46rem; }
+.light-map { display: flex; flex-direction: column; align-items: center; gap: 1.6rem; text-align: center; }
+.wheel { position: relative; width: min(100%, 34rem); aspect-ratio: 1; }
+.wheel .sky { display: block; width: 100%; height: 100%; overflow: visible; }
+.wheel .center { position: absolute; left: 50%; top: 50%; width: 1.6rem; height: auto; transform: translate(-50%, -50%); filter: drop-shadow(0 0 1rem #d8bd8440); pointer-events: none; }
+.wheel .ring { fill: none; stroke: #d8bd8424; stroke-width: 1; }
+.wheel .ring.faint { stroke: #d8bd8412; stroke-dasharray: 2 7; }
+.wheel .thread { stroke: #d8bd8414; stroke-width: 1; }
+.wheel .thread.lit { stroke: #d8bd84a8; stroke-width: 1.6; }
+.wheel .letter circle { fill: #ffffff05; stroke: #d8bd8426; stroke-width: 1; transition: fill 0.6s, stroke 0.6s; }
+.wheel .letter text { font-family: var(--hebrew); font-size: 30px; text-anchor: middle; fill: var(--muted); opacity: 0.55; }
+.wheel .letter.lit circle { fill: #d8bd8418; stroke: var(--gold-soft); }
+.wheel .letter.lit text { fill: var(--gold); opacity: 1; }
+.wheel g.star .core { fill: #ffffff14; stroke: #d8bd8433; stroke-width: 1; }
+.wheel g.star.lit .core { fill: url(#spark); stroke: none; }
+.wheel g.star:not(.lit) .halo { display: none; }
+.wheel g.star.lit { cursor: pointer; }
+.wheel g.star .halo { opacity: 0.55; }
+.wheel g.star.bright .halo { opacity: 0.9; }
+.wheel g.star .mark { fill: none; stroke: transparent; stroke-width: 1.2; }
+/* A faint ring says a lit star can be opened; the chosen one gets a clear one. */
+.wheel g.star.lit .mark { stroke: #d8bd8466; stroke-dasharray: 3 4; }
+.wheel g.star.lit:hover .mark { stroke: var(--gold-soft); }
+.wheel g.star.chosen .mark { stroke: var(--parchment); stroke-dasharray: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .wheel g.star .halo { animation: breathe 5s ease-in-out infinite; }
+  @keyframes breathe { 50% { opacity: 0.3; } }
+}
+.map-hint { margin: -0.6rem 0 0; font-size: 0.95rem; font-style: italic; color: var(--muted); }
+.lit-cards { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
+.lit-cards button { padding: 0.3rem 0.95rem; font: inherit; font-family: var(--display); font-size: 0.95rem; letter-spacing: 0.06em; color: var(--parchment); background: #ffffff08; border: 1px solid var(--gold-line); border-radius: 1rem; cursor: pointer; transition: background 0.3s, border-color 0.3s; }
+.lit-cards button.bright { color: var(--gold); text-shadow: 0 0 0.8rem #f0d79440; }
+.lit-cards button:hover, .lit-cards button:focus-visible, .lit-cards button[aria-pressed="true"] { background: #d8bd8418; border-color: var(--gold-soft); outline: none; }
+.light-detail { width: min(100%, 30rem); padding: 1.3rem 1.4rem; background: var(--glass); border: 1px solid var(--glass-edge); border-radius: 1.6rem; box-shadow: var(--lift); }
+.light-detail .letter { font-family: var(--hebrew); font-size: 2rem; color: var(--gold-soft); line-height: 1.2; }
+.light-detail h2 { margin: 0.2rem 0 0; font-family: var(--display); font-weight: 400; font-size: 1.2rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--parchment); }
+.light-detail .motto { margin: 0.4rem 0 0; font-style: italic; color: var(--muted); }
+.light-detail .day-tears { margin-top: 1rem; }
+.light-detail .detail-light { margin-top: 1.1rem; }
+.light-detail .detail-light ul, .recognized ul { margin: 0.5rem 0 0; padding: 0; list-style: none; }
+.light-detail .detail-light li { font-style: italic; color: var(--gold); line-height: 1.55; }
+.light-detail .detail-hint { margin: 1rem 0 0; font-size: 0.92rem; }
+.light-detail .detail-hint a { color: var(--gold-soft); }
+.light-detail .card-light-label { font-size: 0.74rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold-soft); }
+.light-detail .card-tears-actions { margin-top: 1.2rem; }
+.recognized { margin-top: 1rem; }
+.recognized li { font-family: var(--display); font-size: 1.12rem; line-height: 1.7; color: var(--parchment); }
+
 /* The front page: a quiet room. The name, the essence, much space, sections parted by a fading gold
    thread as in the calendar, and today's card as a single precious object in soft light. */
 /* main keeps its full width, so its scrollbar stays at the window's edge; the column is the sections. */

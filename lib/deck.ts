@@ -130,6 +130,32 @@ export function cardForUi(card: Card): UiCard {
   };
 }
 
+export type LightMapData = {
+  /** The 22 letters, in the order of the alphabet. */
+  letters: { id: string; char: string; name: string }[];
+  /** The cards one can draw, each under its letter. */
+  cards: { id: string; title: string; motto?: string; group: string; letterId: string }[];
+};
+
+/** What the Light map needs: the letters as a wheel and the cards around them. No card texts beyond
+ *  what the card itself shows. */
+export function lightMapForUi(): LightMapData {
+  const ring = cards.filter((c) => c.group === "script").sort((a, b) => a.order - b.order);
+  return {
+    letters: ring.map((c) => {
+      const l = letterOf(c.letter);
+      return { id: baseLetter(c.letter), char: l.char, name: l.name };
+    }),
+    cards: drawableCards.map((c) => ({
+      id: c.id,
+      title: c.title,
+      motto: c.motto ?? c.essence,
+      group: c.group,
+      letterId: baseLetter(c.letter),
+    })),
+  };
+}
+
 /** The whole deck as the person may see it: groups in deck order, each with its cards. */
 export function deckForUi(): { id: string; name: string; name_pl: string; cards: UiCard[] }[] {
   return [...groups.values()]

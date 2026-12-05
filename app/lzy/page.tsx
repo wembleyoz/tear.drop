@@ -16,7 +16,7 @@ export default function TearsPage() {
       <div className="divider short" aria-hidden="true" />
       <Tears lights={lights} />
       <p className="lead">
-        <Link href="/rozmowa">Wróć do rozmowy</Link>
+        <Link href="/swiatlo">Mapa Światła</Link> · <Link href="/rozmowa">Wróć do rozmowy</Link>
       </p>
     </main>
   );
