@@ -790,3 +790,5 @@ button.day-tear[aria-expanded="true"] .drop { filter: drop-shadow(0 0 0.4rem #f0
 .land-steps { margin-bottom: 1.8rem; }
 .land-end .land-actions { margin-top: 1.4rem; }
 .land-section .land-note { font-size: 0.85rem; margin-top: 2rem; }
+.land-footer { display: flex; justify-content: center; margin-top: 3rem; }
+.land-footer img { display: block; }
