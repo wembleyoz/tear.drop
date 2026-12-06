@@ -1,13 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Suspense } from "react";
 import { ABOUT, DESCRIPTION, ESSENCE, SITE_URL } from "@/lib/site";
-import { CHAT_PATH } from "./card-links";
+import { CHAT_PATH, TODAYS_CARD_HREF } from "./card-links";
 import BeforeYouEnter, { faqJsonLd } from "./before-you-enter";
 import Drop from "./drop";
+import TodaysCard from "./todays-card";
 
-// The front page, a quiet room rather than a portal: few words, much space, and one way in, so the
-// way down to "Zanim wejdziesz" is not cut short by a card or a draw. Its open text explains little
-// and names no Christian examples. What people ask before entering, where it comes from included, is
+// The front page, a quiet room rather than a portal: few words and much space. Under them lies the
+// card of the day, the lowest door into a conversation: the card brings the question, so nobody has
+// to know yet what they come with. Then the way in, with one line on what it is. The open text
+// explains little and names no Christian examples. What people ask before entering, where it comes from included, is
 // answered plainly but folded, in "Zanim wejdziesz".
 // Sections are parted by the same fading gold thread as the tears in the calendar.
 
@@ -39,8 +42,12 @@ export default function Landing() {
           <br />
           Pomaga Ci dostrzec siebie.
         </p>
+        <Suspense fallback={null}>
+          <TodaysCard href={TODAYS_CARD_HREF} />
+        </Suspense>
         <div className="land-actions land-choice">
           <Link href={CHAT_PATH} className="talk whisper">Wejdź</Link>
+          <p className="land-hint">Rozmowa ze Świadkiem przy karcie. Za darmo, bez konta.</p>
         </div>
       </section>
 

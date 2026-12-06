@@ -4,7 +4,7 @@ import { cardNames } from "@/lib/deck";
 import { ESSENCE } from "@/lib/site";
 import Chat from "../chat";
 import Drop from "../drop";
-import TodaysCard from "./todays-card";
+import TodaysCard from "../todays-card";
 
 export const metadata: Metadata = {
   title: "Rozmowa ze Świadkiem",
