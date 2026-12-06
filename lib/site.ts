@@ -16,8 +16,7 @@ export const ABOUT =
  */
 export const DESCRIPTION =
   "Odkrywaj prawdę o sobie poprzez zrozumienie. " +
-  "74 kontemplacyjne karty i rozmowa ze Świadkiem AI. " +
-  "Przemów lub niech karta Cię wybierze.";
+  "74 kontemplacyjne karty i rozmowa ze Świadkiem AI.";
 
 /** The signature of the project. */
 export const TITLE = "Teardrop · Sztuka wejrzenia";
