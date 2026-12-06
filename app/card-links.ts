@@ -20,6 +20,42 @@ const RETURN_PREFIX = "wroc-do-karty=";
 /** From the deck: back to a card that has the person's tears. */
 export const returnToCardHref = (cardId: string) => `${CHAT_PATH}#${RETURN_PREFIX}${encodeURIComponent(cardId)}`;
 
+/** From "Twoje łzy": back to a tear, so the person can see how their own sentence sounds today. The
+ *  sentence travels in this tab's sessionStorage, never in the address, where history would keep it. */
+export const RETURN_TEAR_HASH = "wroc-do-lzy";
+export const RETURN_TEAR_HREF = `${CHAT_PATH}#${RETURN_TEAR_HASH}`;
+const RETURN_TEAR_KEY = "teardrop-return-to-tear";
+
+export type ReturnTear = { sentence: string; cardId?: string };
+
+/** Called on the click that leads to RETURN_TEAR_HREF. */
+export function rememberTearToReturn(tear: ReturnTear) {
+  try {
+    sessionStorage.setItem(RETURN_TEAR_KEY, JSON.stringify(tear));
+  } catch {
+    // Without storage the chat simply opens empty.
+  }
+}
+
+/** The tear the person came back to, once: it is forgotten as soon as it is read. */
+export function takeTearToReturn(): ReturnTear | undefined {
+  try {
+    const raw = sessionStorage.getItem(RETURN_TEAR_KEY);
+    sessionStorage.removeItem(RETURN_TEAR_KEY);
+    const tear = raw ? (JSON.parse(raw) as ReturnTear) : undefined;
+    return typeof tear?.sentence === "string" && tear.sentence.trim() ? tear : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+/** The person's own sentence, word for word, and the card it was wept at, so the Witness can open it. */
+export function requestForTear(tear: ReturnTear, cardNames: Record<string, string>): string {
+  const name = tear.cardId ? cardNames[tear.cardId] : undefined;
+  const sentence = `„${tear.sentence.trim()}”`;
+  return name ? `Chcę wrócić do mojej łzy przy karcie ${name}: ${sentence}` : `Chcę wrócić do mojej łzy: ${sentence}`;
+}
+
 /** What waits in the message box after arriving with this hash (without "#"), if anything. */
 export function requestForHash(hash: string, cardTitles: Record<string, string>): string | undefined {
   if (hash === TODAYS_CARD_HASH) return ASK_FOR_TODAYS_CARD;

@@ -4,6 +4,7 @@
 // Under each tear, the Light of its card, where the person can mark what they recognized in it.
 
 import Link from "next/link";
+import { RETURN_TEAR_HREF, rememberTearToReturn } from "../card-links";
 import { createContext, useContext, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { authClient } from "@/lib/auth/client";
 import type { UiTear } from "@/lib/deck";
@@ -286,6 +287,13 @@ function Entry({ row, onRemove }: { row: Row; onRemove: () => Promise<boolean> }
   return (
     <Tear tear={row.tear}>
       {light && <Light light={light} row={row} />}
+      <Link
+        href={RETURN_TEAR_HREF}
+        className="more"
+        onClick={() => rememberTearToReturn({ sentence: row.tear.sentence, cardId: row.tear.card_id })}
+      >
+        Wróć do tej łzy
+      </Link>
       <div id={id} className="meta">
         {[row.tear.card_title && `Karta: ${row.tear.card_title}`, sayDay(row.at)].filter(Boolean).join(" · ")}
       </div>

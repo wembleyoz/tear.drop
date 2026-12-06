@@ -12,7 +12,7 @@ import { TERMS_VERSION } from "@/lib/consent";
 import { acceptTerms, keepTear, onNewChatWanted, termsAccepted, TOKEN_KEY, touchHistory } from "./chat-storage";
 import TearsOffer from "./tears-offer";
 import Starters from "./starters";
-import { requestForHash } from "./card-links";
+import { RETURN_TEAR_HASH, requestForHash, requestForTear, takeTearToReturn } from "./card-links";
 import { useConversation } from "./use-conversation";
 import { storedCampaign } from "@/lib/campaign";
 
@@ -59,12 +59,14 @@ export default function Chat({ welcome, cardTitles }: { welcome: ReactNode; card
   const newButton = useRef<HTMLButtonElement>(null);
   const returnFocus = useRef(false);
 
-  // Arriving from the calendar's "Porozmawiaj przy niej" or the deck's "Wróć do tej karty": the
-  // request waits in the box, and the person sends it.
+  // Arriving from the calendar's "Porozmawiaj przy niej", the deck's "Wróć do tej karty" or the
+  // tears' "Wróć do tej łzy": the request waits in the box, and the person sends it.
   // Also for a link on this very page, such as the card of the day in the welcome.
   useEffect(() => {
     const take = () => {
-      const request = requestForHash(location.hash.slice(1), cardTitles);
+      const hash = location.hash.slice(1);
+      const tear = hash === RETURN_TEAR_HASH ? takeTearToReturn() : undefined;
+      const request = tear ? requestForTear(tear, cardTitles) : requestForHash(hash, cardTitles);
       if (!request) return;
       history.replaceState(null, "", location.pathname + location.search);
       setInput(request);
