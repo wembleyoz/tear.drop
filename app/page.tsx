@@ -24,13 +24,6 @@ const jsonLd = {
   inLanguage: "pl-PL",
 };
 
-const STEPS = [
-  { label: "Słowo.", text: "Przychodzisz z tym, co niesiesz. Nie musisz tego jeszcze rozumieć." },
-  { label: "Karta.", text: "Nie wybierasz jej. Zostaje wylosowana, by otworzyć przestrzeń rozmowy." },
-  { label: "Świadek.", text: "Towarzyszy Ci w rozmowie. Nie narzuca znaczenia." },
-  { label: "Łza.", text: "Jedno zdanie, w którym nazywasz to, co dostrzegasz." },
-];
-
 export default function Landing() {
   return (
     <main className="land">
@@ -41,31 +34,15 @@ export default function Landing() {
         <Drop />
         <h1>Teardrop</h1>
         <p className="land-essence">{ESSENCE}</p>
-        <p className="land-lead">Przestrzeń rozmowy i wejrzenia. Towarzyszą jej 74 karty.</p>
+        <p className="land-lead">Przestrzeń rozmowy i wejrzenia.</p>
         <p className="land-witness">
-          Świadek nie mówi, kim jesteś.
+          Teardrop nie mówi, kim jesteś.
           <br />
           Pomaga Ci dostrzec siebie.
         </p>
         <div className="land-actions land-choice">
-          <Link href={CHAT_PATH} className="talk">Przemów</Link>
+          <Link href={CHAT_PATH} className="talk whisper">Wejdź</Link>
         </div>
-      </section>
-
-      <div className="thread" aria-hidden="true" />
-
-      <section className="land-section" aria-labelledby="land-way">
-        <h2 id="land-way" className="land-label">Sztuka wejrzenia</h2>
-        <ol className="land-steps">
-          {STEPS.map((step) => (
-            <li key={step.label}>
-              <span className="who">{step.label}</span> {step.text}
-            </li>
-          ))}
-        </ol>
-        <p>
-          <Link href="/talia">Talia</Link> · <Link href="/dni">Karty dni</Link>
-        </p>
       </section>
 
       <div className="thread" aria-hidden="true" />
@@ -91,6 +68,9 @@ export default function Landing() {
       </section>
 
       <footer className="land-footer">
+        <p className="land-more">
+          <Link href="/talia">Talia</Link> · <Link href="/dni">Karty dni</Link>
+        </p>
         {/* The odpalone.pl badge, in the form the directory asks for, on the front page only. */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <a href="https://odpalone.pl/p/teardrop" target="_blank" title="Teardrop na odpalone.pl"><img src="https://odpalone.pl/badge/jestem-na-odpalone-maly-dark.svg" alt="Teardrop na odpalone.pl" width="175" height="32" style={{ border: 0 }} /></a>

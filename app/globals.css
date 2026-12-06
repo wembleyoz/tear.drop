@@ -869,21 +869,41 @@ button.day-tear[aria-expanded="true"] .drop { filter: drop-shadow(0 0 0.4rem #f0
 .land-actions .talk { padding: 0.6rem 1.5rem; font-size: 1.05rem; }
 .land-actions .more { color: var(--muted); }
 .land-actions .more:hover { color: var(--gold-soft); }
+/* The way in on the front page: a drop of glass with a faint gold light of its own, breathing slowly. */
+.land-choice .whisper {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.75rem 1.8rem;
+  font-family: var(--display);
+  letter-spacing: 0.03em;
+  color: var(--parchment);
+  background: radial-gradient(120% 140% at 50% 0%, #d8bd841c, transparent 70%), var(--glass);
+  border-color: #d8bd8466;
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: 0 0 1.4rem #d8bd8424, 0 0 3.6rem #d8bd8410, inset 0 1px 0 #ffffff1f;
+  transition: border-color 0.3s, box-shadow 0.5s;
+}
+.land-choice .whisper:hover, .land-choice .whisper:focus-visible {
+  border-color: var(--gold-soft);
+  box-shadow: 0 0 1.8rem #d8bd843d, 0 0 4.6rem #d8bd841a, inset 0 1px 0 #ffffff26;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .land-choice .whisper:not(:hover):not(:focus-visible) { animation: whisper-glow 6s ease-in-out infinite; }
+  @keyframes whisper-glow { 50% { box-shadow: 0 0 1.9rem #d8bd8436, 0 0 4.4rem #d8bd8418, inset 0 1px 0 #ffffff1f; } }
+}
 .thread { width: min(12rem, 60%); height: 1px; margin: clamp(3.8rem, 11vh, 6.5rem) auto; background: linear-gradient(90deg, transparent, #d8bd8480, transparent); }
 .land-label { margin: 0 0 1.1rem; font-family: var(--sans); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold-soft); }
 .land-section p { margin: 0.8rem auto 0; max-width: 30rem; color: var(--muted); text-wrap: pretty; }
 .land-section .land-say { font-family: var(--display); font-size: 1.22rem; line-height: 1.45; color: var(--parchment); text-wrap: balance; }
 .land-section a { color: var(--gold-soft); }
-.land-steps { margin: 1.4rem 0 0; padding: 0; list-style: none; }
-.land-steps li { color: var(--muted); line-height: 1.55; text-wrap: pretty; }
-/* Between the steps, the short thread that parts tears in the calendar. */
-.land-steps li + li::before { content: ""; display: block; width: 2.5rem; height: 1px; margin: 1.1rem auto; background: linear-gradient(90deg, transparent, #d8bd8480, transparent); }
-.land .who { font-family: var(--display); color: var(--parchment); }
-.land-steps .who { display: block; margin-bottom: 0.2rem; font-size: 1.1rem; letter-spacing: 0.04em; }
-.land-steps { margin-bottom: 1.8rem; }
 .land-end .land-actions { margin-top: 1.4rem; }
 .land-section .land-note { font-size: 0.85rem; margin-top: 2rem; }
-.land-footer { display: flex; justify-content: center; margin-top: 3rem; }
+.land-footer { display: flex; flex-direction: column; align-items: center; gap: 1.2rem; margin-top: 3rem; }
+/* The deck and the calendar, small at the foot: reachable, not in the way down to the questions. */
+.land-more { margin: 0; font-size: 0.85rem; color: var(--muted); }
+.land-more a { color: var(--gold-soft); }
 .land-footer img { display: block; }
 
 /* "Zanim wejdziesz": folded questions on the front page. Thin gold lines part them, + opens, − closes. */
