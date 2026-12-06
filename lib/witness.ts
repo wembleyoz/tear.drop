@@ -18,6 +18,7 @@ import {
   type UiTear,
 } from "./deck";
 import { cardOfToday, todaysCardText } from "./daily";
+import { tearRefusal, tearRefusedText, type TearContext } from "./tear-guard";
 import { removedCounts } from "./removals";
 import type { SessionsApi } from "./session-removal";
 import type { SessionReader } from "./session-state";
@@ -148,7 +149,12 @@ async function currentCard(sessionId: string) {
 }
 
 /** Answers one custom tool call: text for the agent, events for the browser. */
-async function runTool(sessionId: string, name: string, input: Record<string, unknown> = {}): Promise<[string, UiEvent[]]> {
+async function runTool(
+  sessionId: string,
+  name: string,
+  input: Record<string, unknown> = {},
+  tear?: TearContext,
+): Promise<[string, UiEvent[]]> {
   switch (name) {
     case "draw_card": {
       const card = drawCard();
@@ -175,6 +181,9 @@ async function runTool(sessionId: string, name: string, input: Record<string, un
       ];
     case "save_tear": {
       const sentence = String(input.sentence ?? "").trim();
+      const refusal = tear ? tearRefusal(sentence, tear) : "brak kontekstu rozmowy";
+      if (refusal || !tear) return [tearRefusedText(refusal ?? ""), []];
+      tear.tearsThisTurn += 1;
       const card = await currentCard(sessionId);
       if (!card) {
         return [
@@ -200,13 +209,15 @@ async function runTool(sessionId: string, name: string, input: Record<string, un
 /** Sends one message and yields the agent's turn. Checks the per-conversation limits first. */
 export async function* runTurn(sessionId: string, text: string): AsyncGenerator<UiEvent> {
   const maxTurns = config.maxTurns();
-  if ((await countUserMessages(sessionId, maxTurns)) >= maxTurns) {
+  const earlier = await countUserMessages(sessionId, maxTurns);
+  if (earlier >= maxTurns) {
     yield { type: "error", ended: true, message: "Ta rozmowa doszła do swojego końca. Możesz zacząć nową." };
     return;
   }
 
   const api = anthropic().beta.sessions.events;
   const handled = new Set<string>();
+  const tear: TearContext = { firstMessage: earlier === 0, tearsThisTurn: 0, personText: text };
   // Stream first, then send: events emitted before the stream opens would arrive in one batch.
   const stream = await api.stream(sessionId, { event_deltas: ["agent.message"] });
   await api.send(sessionId, { events: [{ type: "user.message", content: [{ type: "text", text }] }] });
@@ -227,7 +238,7 @@ export async function* runTurn(sessionId: string, text: string): AsyncGenerator<
       case "agent.custom_tool_use": {
         if (handled.has(ev.id)) break;
         handled.add(ev.id);
-        const [result, uiEvents] = await runTool(sessionId, ev.name ?? "", ev.input);
+        const [result, uiEvents] = await runTool(sessionId, ev.name ?? "", ev.input, tear);
         yield* uiEvents;
         await api.send(sessionId, {
           events: [{ type: "user.custom_tool_result", custom_tool_use_id: ev.id, content: [{ type: "text", text: result }] }],
