@@ -46,6 +46,17 @@ export default function Landing() {
 
       <div className="thread" aria-hidden="true" />
 
+      <section className="land-section land-own" aria-labelledby="land-own">
+        <h2 id="land-own" className="land-label">Rozpoznanie jest własne.</h2>
+        <p className="land-say">
+          Prawda podana przez kogoś działa jak opinia, z którą można się kłócić.
+          <br />
+          <strong>Prawda rozpoznana samemu porusza.</strong>
+        </p>
+      </section>
+
+      <div className="thread" aria-hidden="true" />
+
       <BeforeYouEnter />
 
       <div className="thread" aria-hidden="true" />

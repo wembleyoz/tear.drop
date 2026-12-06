@@ -22,7 +22,7 @@ export const QUESTIONS: Question[] = [
   },
   {
     q: "Kim jest Świadek?",
-    a: "Świadek to sztuczna inteligencja, która towarzyszy Ci w rozmowie. Jest układem odniesienia, który pozwala spojrzeć na własną interpretację z innej perspektywy. Nie mówi, kim jesteś, nie osądza i nie narzuca znaczeń. Pomaga Ci dostrzec siebie.",
+    a: "Świadek to lustro, które towarzyszy Ci w rozmowie. Jest układem odniesienia, który pozwala spojrzeć na własną interpretację z innej perspektywy. Nie mówi, kim jesteś, nie osądza i nie narzuca znaczeń. Pomaga Ci dostrzec siebie.",
   },
   {
     q: "Dlaczego rozmowę prowadzi AI?",

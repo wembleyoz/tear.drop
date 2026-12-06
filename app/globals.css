@@ -896,6 +896,8 @@ button.day-tear[aria-expanded="true"] .drop { filter: drop-shadow(0 0 0.4rem #f0
 .land-label { margin: 0 0 1.1rem; font-family: var(--sans); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold-soft); }
 .land-section p { margin: 0.8rem auto 0; max-width: 30rem; color: var(--muted); text-wrap: pretty; }
 .land-section .land-say { font-family: var(--display); font-size: 1.22rem; line-height: 1.45; color: var(--parchment); text-wrap: balance; }
+/* Marcellus has one weight, so the bold line is drawn a little heavier with a stroke. */
+.land-own .land-say strong { font-weight: 400; -webkit-text-stroke: 0.035em currentColor; }
 .land-section a { color: var(--gold-soft); }
 .land-end .land-actions { margin-top: 1.4rem; }
 .land-section .land-note { font-size: 0.85rem; margin-top: 2rem; }
