@@ -26,7 +26,6 @@ export default function ConversationPage() {
           <Suspense fallback={null}>
             <TodaysCard />
           </Suspense>
-          <p>Każda karta jest lustrem. Każde słowo{"\u00a0"}— spotkaniem.</p>
           <p>Z czym przychodzisz?</p>
         </section>
       }
