@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { drawableCards } from "@/lib/deck";
+import { cardNames } from "@/lib/deck";
 import { ESSENCE } from "@/lib/site";
 import Chat from "../chat";
 import Drop from "../drop";
@@ -12,12 +12,10 @@ export const metadata: Metadata = {
   alternates: { canonical: "/rozmowa" },
 };
 
-const cardTitles = Object.fromEntries(drawableCards.map((c) => [c.id, c.title]));
-
 export default function ConversationPage() {
   return (
     <Chat
-      cardTitles={cardTitles}
+      cardTitles={cardNames}
       welcome={
         <section className="welcome">
           <Drop />

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import { daysSoFar } from "@/lib/daily";
+import { cardNames } from "@/lib/deck";
 import Days from "./days";
 
 export const metadata: Metadata = {
@@ -33,5 +34,5 @@ export default function DaysPage() {
 
 async function DaysSoFar() {
   await connection(); // today is read at request time, never at build time
-  return <Days days={daysSoFar().reverse()} />;
+  return <Days days={daysSoFar().reverse()} names={cardNames} />;
 }

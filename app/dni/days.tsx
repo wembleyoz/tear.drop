@@ -15,18 +15,22 @@ import { useTears, type PersonTear } from "../use-tears";
 
 type TearsByDay = Map<string, PersonTear[]>;
 
-export default function Days({ days }: { days: UiDay[] }) {
+export default function Days({ days, names }: { days: UiDay[]; names: Record<string, string> }) {
   const all = useTears();
   const tears = useMemo(() => {
     const byDay: TearsByDay = new Map();
     for (const tear of all) byDay.set(tear.day, [...(byDay.get(tear.day) ?? []), tear]);
     return byDay;
   }, [all]);
-  return <List days={days} tears={tears} />;
+  return <List days={days} tears={tears} names={names} />;
 }
 
+/** Whether a tear was wept at this card. By id, since two names belong to two cards each; tears kept
+ *  before ids were stored have only the name. */
+const isCard = (tear: PersonTear, card: UiDay["card"]) => (tear.cardId ? tear.cardId === card.id : tear.cardTitle === card.title);
+
 /** The drop that opens a day's tears, and what it opens. */
-function useTearToggle(date: string, dayCard: string, tears: TearsByDay) {
+function useTearToggle(date: string, dayCard: UiDay["card"], tears: TearsByDay, names: Record<string, string>) {
   const [open, setOpen] = useState(false);
   const list = tears.get(date) ?? [];
   const id = `tears-${date}`;
@@ -49,7 +53,7 @@ function useTearToggle(date: string, dayCard: string, tears: TearsByDay) {
           <figure key={tear.at + tear.sentence}>
             <blockquote>{tear.sentence}</blockquote>
             {/* The card is named only when it was not this day's card, which is already on screen. */}
-            {tear.cardTitle && tear.cardTitle !== dayCard && <figcaption>przy karcie {tear.cardTitle}</figcaption>}
+            {tear.cardTitle && !isCard(tear, dayCard) && <figcaption>przy karcie {(tear.cardId && names[tear.cardId]) || tear.cardTitle}</figcaption>}
           </figure>
         ))}
         <Link href="/lzy" className="more">Wszystkie łzy</Link>
@@ -58,19 +62,19 @@ function useTearToggle(date: string, dayCard: string, tears: TearsByDay) {
   return { button, panel };
 }
 
-function List({ days, tears }: { days: UiDay[]; tears: TearsByDay }) {
+function List({ days, tears, names }: { days: UiDay[]; tears: TearsByDay; names: Record<string, string> }) {
   const [today, ...earlier] = days;
   if (!today) return null;
   return (
     <>
-      <Today day={today} tears={tears} />
-      {earlier.length > 0 && <Earlier days={earlier} tears={tears} />}
+      <Today day={today} tears={tears} names={names} />
+      {earlier.length > 0 && <Earlier days={earlier} tears={tears} names={names} />}
     </>
   );
 }
 
-function Today({ day, tears }: { day: UiDay; tears: TearsByDay }) {
-  const { button, panel } = useTearToggle(day.date, day.card.title, tears);
+function Today({ day, tears, names }: { day: UiDay; tears: TearsByDay; names: Record<string, string> }) {
+  const { button, panel } = useTearToggle(day.date, day.card, tears, names);
   return (
     <section className="day-highlight" aria-labelledby="today-heading">
       <h2 id="today-heading" className="day-highlight-label">
@@ -86,7 +90,7 @@ function Today({ day, tears }: { day: UiDay; tears: TearsByDay }) {
   );
 }
 
-function Earlier({ days, tears }: { days: UiDay[]; tears: TearsByDay }) {
+function Earlier({ days, tears, names }: { days: UiDay[]; tears: TearsByDay; names: Record<string, string> }) {
   const months: { label: string; days: UiDay[] }[] = [];
   for (const day of days) {
     const label = sayCalendarMonth(day.date);
@@ -100,7 +104,7 @@ function Earlier({ days, tears }: { days: UiDay[]; tears: TearsByDay }) {
           <h3 className="section">{month.label}</h3>
           <ol>
             {month.days.map((day) => (
-              <Day key={day.date} day={day} tears={tears} />
+              <Day key={day.date} day={day} tears={tears} names={names} />
             ))}
           </ol>
         </section>
@@ -109,8 +113,8 @@ function Earlier({ days, tears }: { days: UiDay[]; tears: TearsByDay }) {
   );
 }
 
-function Day({ day: { date, card }, tears }: { day: UiDay; tears: TearsByDay }) {
-  const { button, panel } = useTearToggle(date, card.title, tears);
+function Day({ day: { date, card }, tears, names }: { day: UiDay; tears: TearsByDay; names: Record<string, string> }) {
+  const { button, panel } = useTearToggle(date, card, tears, names);
   return (
     <li className="day" data-group={card.group.toLowerCase()}>
       <div className="when">

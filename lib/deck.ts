@@ -50,6 +50,15 @@ const baseLetter = (id: string) => id.replace(/-sofit$/, "");
 export const drawableCards = cards.filter((c) => (groups.get(c.group)?.kind ?? "card") === "card");
 
 export const getCard = (id: string) => cards.find((c) => c.id === id);
+
+/** What a person calls each drawable card, by id. Two names belong to two cards each (The Seed and
+ *  The Silence), so those carry their group as well: "The Silence (Archetypy)". */
+export const cardNames: Record<string, string> = Object.fromEntries(
+  drawableCards.map((c) => {
+    const shared = drawableCards.some((o) => o.id !== c.id && o.title === c.title);
+    return [c.id, shared ? `${c.title} (${groups.get(c.group)!.name_pl})` : c.title];
+  }),
+);
 export const drawCard = () => drawableCards[randomInt(drawableCards.length)];
 
 const letterOf = (id: string) => letters.find((l) => l.id === id)!;

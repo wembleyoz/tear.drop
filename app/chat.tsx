@@ -44,7 +44,7 @@ async function errorMessage(res: Response): Promise<string> {
   }
 }
 
-/** `cardTitles` (id to title) lets a link from the deck name the card the person returns to. */
+/** `cardTitles` (id to the name a person uses, cardNames) lets a link from the deck name the card the person returns to. */
 export default function Chat({ welcome, cardTitles }: { welcome: ReactNode; cardTitles: Record<string, string> }) {
   const { items, saved, ready, loading, quiet, startTurn, reset } = useConversation();
   const [input, setInput] = useState("");
