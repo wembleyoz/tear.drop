@@ -1,15 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Suspense } from "react";
 import { ABOUT, DESCRIPTION, ESSENCE, SITE_URL } from "@/lib/site";
-import { CHAT_PATH, DRAW_HREF } from "./card-links";
+import { CHAT_PATH } from "./card-links";
 import BeforeYouEnter, { faqJsonLd } from "./before-you-enter";
 import Drop from "./drop";
-import TodaysCard from "./rozmowa/todays-card";
 
-// The front page, a quiet room rather than a portal: few words, much space, today's card as a single
-// precious object. Its open text explains little and names no Christian examples. What people ask
-// before entering, where it comes from included, is answered plainly but folded, in "Zanim wejdziesz".
+// The front page, a quiet room rather than a portal: few words, much space, and one way in, so the
+// way down to "Zanim wejdziesz" is not cut short by a card or a draw. Its open text explains little
+// and names no Christian examples. What people ask before entering, where it comes from included, is
+// answered plainly but folded, in "Zanim wejdziesz".
 // Sections are parted by the same fading gold thread as the tears in the calendar.
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
@@ -50,11 +49,7 @@ export default function Landing() {
         </p>
         <div className="land-actions land-choice">
           <Link href={CHAT_PATH} className="talk">Przemów</Link>
-          <Link href={DRAW_HREF} className="more">lub niech karta Cię wybierze.</Link>
         </div>
-        <Suspense fallback={null}>
-          <TodaysCard away />
-        </Suspense>
       </section>
 
       <div className="thread" aria-hidden="true" />

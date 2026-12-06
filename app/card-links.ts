@@ -6,13 +6,13 @@
 export const CHAT_PATH = "/rozmowa";
 
 export const TODAYS_CARD_HASH = "karta-dnia";
-/** From the calendar or the landing page: a conversation at the card of the day. */
+/** From the calendar: a conversation at the card of the day. */
 export const TODAYS_CARD_HREF = `${CHAT_PATH}#${TODAYS_CARD_HASH}`;
 export const ASK_FOR_TODAYS_CARD = "Chcę porozmawiać przy karcie dnia.";
 
+/** A conversation that starts with a drawn card. No page links here any more; addresses shared
+ *  earlier still work. */
 export const DRAW_HASH = "niech-karta-wybierze";
-/** From the landing page: a conversation that starts with a drawn card. */
-export const DRAW_HREF = `${CHAT_PATH}#${DRAW_HASH}`;
 export const ASK_TO_DRAW = "Niech karta mnie wybierze.";
 
 const RETURN_PREFIX = "wroc-do-karty=";
