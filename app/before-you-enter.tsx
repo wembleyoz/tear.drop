@@ -10,7 +10,7 @@ type Question = { q: string; a: string };
 export const QUESTIONS: Question[] = [
   {
     q: "Czym jest Teardrop?",
-    a: "Teardrop to sztuka poznawania siebie poprzez zrozumienie własnych doświadczeń.\n\nŁączy kontemplacyjną talię 74 kart z rozmową ze Świadkiem, sztuczną inteligencją, która pomaga spojrzeć na siebie i rzeczywistość z innej perspektywy.\n\nKarta otwiera pytanie. Świadek towarzyszy. Rozpoznanie należy do Ciebie.\n\nTeardrop nie daje Ci gotowych prawd. Pomaga dostrzec te, które możesz rozpoznać samodzielnie.",
+    a: "Teardrop to sztuka poznawania siebie poprzez zrozumienie własnych doświadczeń.\n\nTo doświadczenie kontemplacji: rozmowa ze Świadkiem, sztuczną inteligencją, która pomaga spojrzeć na siebie i rzeczywistość z innej perspektywy, a towarzyszy jej talia 74 kart.\n\nKarta otwiera pytanie. Świadek towarzyszy. Rozpoznanie należy do Ciebie.\n\nTeardrop nie daje Ci gotowych prawd. Pomaga dostrzec te, które możesz rozpoznać samodzielnie.",
   },
   {
     q: "W jaki sposób Teardrop pomaga zrozumieć siebie?",
