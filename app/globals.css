@@ -331,6 +331,7 @@ main {
 .card[data-group="archetypes"] { --tint: #6d2f9c6b; }
 .card[data-group="script"] { --tint: #96303f5c; }
 .card .letter { font-family: var(--hebrew); font-size: 3.1rem; line-height: 1; color: var(--gold); text-shadow: 0 0 1.2rem #f0d79466; }
+.card .art { display: block; width: 6.5rem; height: auto; margin: 0.6rem auto 0; }
 .card .title { margin-top: 0.8rem; font-family: var(--display); font-size: 1.2rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--parchment); }
 .card .group { margin-top: 0.15rem; font-size: 0.85rem; letter-spacing: 0.06em; color: var(--muted); }
 .card .motto { margin-top: 1rem; font-style: italic; font-size: 1.12rem; line-height: 1.5; color: var(--parchment); text-wrap: balance; }
@@ -376,6 +377,8 @@ main {
   font-size: clamp(2rem, 6vw, 2.7rem);
   line-height: 1;
 }
+.plate-art { display: block; width: clamp(7rem, 26vw, 10rem); height: auto; margin: clamp(0.6rem, 2vw, 1rem) auto 0; }
+.plate[data-group="script"] .plate-art { width: clamp(8.5rem, 32vw, 12rem); margin-top: 0; }
 .plate-title {
   margin-top: clamp(0.9rem, 3vw, 1.4rem);
   font-family: var(--display);
@@ -803,8 +806,6 @@ button.day-tear[aria-expanded="true"] .drop { filter: drop-shadow(0 0 0.4rem #f0
 .land-actions .talk:hover, .land-actions .talk:focus-visible { border-color: var(--gold-soft); outline: none; }
 .day-highlight-actions .day-tear .drop { width: 1.1rem; }
 /* Sharing the card of the day: quieter than the way into the conversation, under it. */
-.day-share { margin-top: 0.9rem; }
-.day-share-said { min-height: 1.2em; margin: 0.4rem 0 0; font-size: 0.88rem; color: var(--muted); }
 
 /* Talia: every card small, in the author's template: dark ground, a thin gold frame, the letter in a circle. */
 .deck-group { max-width: 46rem; margin: 0 auto; }
@@ -848,9 +849,11 @@ button.day-tear[aria-expanded="true"] .drop { filter: drop-shadow(0 0 0.4rem #f0
   font-size: 1.45rem;
   line-height: 1;
 }
+.mini-card .art { width: 4.6rem; height: auto; }
+.mini-card[data-group="script"] .art { width: 5.6rem; }
 .mini-card .title { margin-top: 0.35rem; font-family: var(--display); font-size: 0.84rem; letter-spacing: 0.12em; text-transform: uppercase; }
 /* The gold thread with its bead, between the name and the motto. */
-.mini-card .motto { position: relative; margin-top: 0.3rem; padding-top: 0.75rem; font-family: var(--display); font-size: 0.9rem; line-height: 1.4; color: #b9a26e; text-wrap: balance; }
+.mini-card .motto { position: relative; margin-top: 0.3rem; padding-top: 0.75rem; font-family: var(--display); font-size: 0.82rem; line-height: 1.4; color: #b9a26e; text-wrap: balance; }
 .mini-card .motto::before {
   content: "";
   position: absolute;

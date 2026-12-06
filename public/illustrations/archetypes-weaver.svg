@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240" role="img" aria-labelledby="title desc">
+  <title id="title">The Weaver</title>
+  <desc id="desc">Nić światła</desc>
+  <g fill="none" stroke="#d8bd84" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M30 44 Q210 120 30 196" opacity="0.6"/><path d="M60 44 Q180 120 60 196" opacity="0.6"/><path d="M90 44 Q150 120 90 196" opacity="0.6"/><path d="M120 44 Q120 120 120 196" opacity="0.6"/><path d="M150 44 Q90 120 150 196" opacity="0.6"/><path d="M180 44 Q60 120 180 196" opacity="0.6"/><path d="M210 44 Q30 120 210 196" opacity="0.6"/><path d="M30 120 Q120 42 210 120 Q120 198 30 120Z" opacity="0.75"/><path d="M120 108 Q123 117 132 120 Q123 123 120 132 Q117 123 108 120 Q117 117 120 108Z"/>
+  </g>
+</svg>

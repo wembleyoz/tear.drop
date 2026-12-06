@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240" role="img" aria-labelledby="title desc">
+  <title id="title">The Silence</title>
+  <desc id="desc">Cisza</desc>
+  <g fill="none" stroke="#d8bd84" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="120" cy="120" r="77" opacity="0.55"/><path d="M45 120 H93 M147 120 H195" opacity="0.7"/><circle cx="120" cy="120" r="13" opacity="0.4"/><circle cx="120" cy="120" r="2" fill="#d8bd84" stroke-width="0.1"/>
+  </g>
+</svg>

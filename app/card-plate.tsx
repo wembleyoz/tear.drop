@@ -1,9 +1,10 @@
 // A card in the author's template, as a page shows it: a dark ground, a thin gold frame, a sprig in
 // each corner, the letter in a circle, the name, the symbol, a gold thread and the motto. The same
 // card as its picture (/card/ID/image), but laid out by the page, so the words stay sharp and
-// readable on a phone. The affirmation is not on it: it is shown only under a saved tear.
+// readable on a phone. Under the letter stands the card's illustration; a letter's own card has the
+// letter inside its illustration and so no circle. The affirmation is not on it: it is shown only under a saved tear.
 
-import { SPRIG_PATHS } from "@/lib/card-plate";
+import { illustrationSrc, isLetterCard, SPRIG_PATHS } from "@/lib/card-plate";
 import type { CSSProperties } from "react";
 import type { UiCard } from "@/lib/deck";
 
@@ -29,7 +30,9 @@ export default function CardPlate({ card }: { card: UiCard }) {
       {CORNERS.map((c) => (
         <Sprig key={c} corner={c} />
       ))}
-      <div className="plate-letter" aria-hidden="true">{card.letter}</div>
+      {!isLetterCard(card.group) && <div className="plate-letter" aria-hidden="true">{card.letter}</div>}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img className="plate-art" src={illustrationSrc(card.id)} alt="" width={240} height={240} />
       <div className="plate-title" style={{ "--fit": fit } as CSSProperties}>{card.title}</div>
       {card.symbol && <div className="plate-symbol">{card.symbol}</div>}
       <div className="plate-thread" aria-hidden="true" />

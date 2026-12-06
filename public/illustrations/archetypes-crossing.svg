@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240" role="img" aria-labelledby="title desc">
+  <title id="title">The Crossing</title>
+  <desc id="desc">Most z ognia i cienia</desc>
+  <g fill="none" stroke="#d8bd84" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M25 168 L62 132 L77 181 M215 168 L178 132 L163 181 M54 138 Q120 80 186 138 M54 151 Q120 93 186 151 M77 122 V141 M99 112 V125 M120 108 V121 M141 112 V125 M163 122 V141" opacity="0.9"/><g transform="translate(120 61) scale(0.38)"><path d="M0 -62 C9 -31 36 -20 36 10 C36 39 15 54 0 54 C-28 54 -39 34 -35 11 C-33 -5 -22 -17 -16 -37 C-12 -21 -7 -12 0 -7 C9 -25 4 -44 0 -62 Z"/><path d="M0 47 C-15 33 -11 17 0 4 C-1 22 17 29 0 47" opacity="0.65"/></g>
+  </g>
+</svg>

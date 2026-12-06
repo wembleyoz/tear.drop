@@ -6,6 +6,7 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
+import { illustrationSrc, isLetterCard } from "@/lib/card-plate";
 import type { UiCard } from "@/lib/deck";
 import { returnToCardHref } from "../card-links";
 import { sayCalendarDay } from "../dates";
@@ -59,7 +60,9 @@ export default function Deck({ groups }: { groups: Group[] }) {
                   className={list.length ? "mini-card has-tears" : "mini-card"}
                   data-group={card.group.toLowerCase()}
                 >
-                  <span className="letter" aria-hidden="true">{card.letter}</span>
+                  {!isLetterCard(card.group) && <span className="letter" aria-hidden="true">{card.letter}</span>}
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img className="art" src={illustrationSrc(card.id)} alt="" width={240} height={240} loading="lazy" />
                   <span className="title">{card.title}</span>
                   <span className="sr-only">, litera {card.letter_name}. </span>
                   {card.motto && <span className="motto">{card.motto}</span>}

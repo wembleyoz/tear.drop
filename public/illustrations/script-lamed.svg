@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240" role="img" aria-labelledby="title desc">
+  <title id="title">Lamed</title>
+  <desc id="desc">Bicz, Nauczanie, Ruch w górę</desc>
+  <g fill="none" stroke="#d8bd84" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M215 -7Q197 -7 189.5 3.5Q182 14 182 41V65Q182 89 191.5 107.5Q201 126 223 150L370 313Q383 327 388.0 336.5Q393 346 393 358V437Q393 483 347 483H84Q59 483 47.0 500.0Q35 517 35 548Q35 565 40.5 591.5Q46 618 54.0 647.0Q62 676 70.0 702.0Q78 728 82 743Q87 762 70 765L40 769Q21 771 16.5 783.0Q12 795 12 810Q12 824 18.5 844.5Q25 865 28 873H48V870Q48 842 70 839L105 834Q125 831 131.0 814.0Q137 797 126 758L96 643Q83 592 135 592H360Q399 592 417.5 576.5Q436 561 441.5 538.5Q447 516 447 493L446 359Q446 340 439.5 321.5Q433 303 413 281L271 125Q259 113 255.0 100.0Q251 87 251 67V41Q251 -7 215 -7Z" transform="translate(96.0068 133.2682) scale(0.104545 -0.104545)" fill="#d8bd84" stroke="none"/><path d="M101 150 H139" opacity="0.45"/><g transform="translate(66 116) scale(.45)"><path d="M88 206 V65 A40 40 0 0 1 168 65 Q168 94 141 94 Q117 94 117 70 M88 176 Q116 173 132 147"/><circle cx="88" cy="206" r="2.4" fill="#d8bd84" stroke-width="0.1"/></g>
+  </g>
+</svg>

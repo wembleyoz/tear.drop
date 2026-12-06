@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240" role="img" aria-labelledby="title desc">
+  <title id="title">Tav</title>
+  <desc id="desc">Znak, Pieczęć, Koniec</desc>
+  <g fill="none" stroke="#d8bd84" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M25 0 34 109H89Q109 109 116.5 115.5Q124 122 123 141L117 268Q115 314 125.0 362.0Q135 410 157 481V483H121Q97 483 84.5 499.0Q72 515 72 555Q72 572 75.0 588.5Q78 605 86 647H113V643Q113 618 128.5 605.0Q144 592 164 592H403Q438 592 465.5 580.0Q493 568 510.0 538.0Q527 508 528 454L541 29Q519 7 487 -7H472V417Q472 445 459.0 464.0Q446 483 402 483H196Q195 473 188.5 442.0Q182 411 176.5 373.5Q171 336 171 303Q171 267 178.0 220.0Q185 173 191.5 128.5Q198 84 198 55Q198 38 195.0 26.0Q192 14 187 0Z" transform="translate(80.1896 133.0153) scale(0.140673 -0.140673)" fill="#d8bd84" stroke="none"/><path d="M101 150 H139" opacity="0.45"/><g transform="translate(66 116) scale(.45)"><circle cx="120" cy="120" r="73"/><path d="M120 67 V173 M67 120 H173 M83 83 L99 99 M141 141 L157 157 M157 83 L141 99 M99 141 L83 157" opacity="0.85"/></g>
+  </g>
+</svg>

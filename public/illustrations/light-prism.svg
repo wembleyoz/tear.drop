@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240" role="img" aria-labelledby="title desc">
+  <title id="title">The Prism</title>
+  <desc id="desc">Pryzmat</desc>
+  <g fill="none" stroke="#d8bd84" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M120 54 L183 167 H57Z M25 93 L91 111 M145 124 L213 83 M152 136 L218 119 M160 149 L220 156" opacity="0.9"/><path d="M91 111 L145 124 M91 111 L152 136 M91 111 L160 149" opacity="0.4"/>
+  </g>
+</svg>

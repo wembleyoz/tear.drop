@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240" role="img" aria-labelledby="title desc">
+  <title id="title">The Shell</title>
+  <desc id="desc">Skorupa</desc>
+  <g fill="none" stroke="#d8bd84" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M120 190 Q40 159 37 98 Q34 55 74 53 Q96 30 120 46 Q144 30 166 53 Q206 55 203 98 Q200 159 120 190Z"/><path d="M120 190 Q55 119 55 70" opacity="0.7"/><path d="M120 190 Q82 119 82 48" opacity="0.7"/><path d="M120 190 Q120 119 120 46" opacity="0.7"/><path d="M120 190 Q158 119 158 48" opacity="0.7"/><path d="M120 190 Q185 119 185 70" opacity="0.7"/><circle cx="120" cy="154" r="2.4" fill="#d8bd84" stroke-width="0.1"/>
+  </g>
+</svg>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240" role="img" aria-labelledby="title desc">
+  <title id="title">The Sun</title>
+  <desc id="desc">Słońce</desc>
+  <g fill="none" stroke="#d8bd84" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="120" cy="120" r="47"/><circle cx="120" cy="120" r="57" opacity="0.35"/><path d="M186.00 120.00 L213.00 120.00" opacity="0.75"/><path d="M180.98 145.26 L205.92 155.59" opacity="0.75"/><path d="M166.67 166.67 L185.76 185.76" opacity="0.75"/><path d="M145.26 180.98 L155.59 205.92" opacity="0.75"/><path d="M120.00 186.00 L120.00 213.00" opacity="0.75"/><path d="M94.74 180.98 L84.41 205.92" opacity="0.75"/><path d="M73.33 166.67 L54.24 185.76" opacity="0.75"/><path d="M59.02 145.26 L34.08 155.59" opacity="0.75"/><path d="M54.00 120.00 L27.00 120.00" opacity="0.75"/><path d="M59.02 94.74 L34.08 84.41" opacity="0.75"/><path d="M73.33 73.33 L54.24 54.24" opacity="0.75"/><path d="M94.74 59.02 L84.41 34.08" opacity="0.75"/><path d="M120.00 54.00 L120.00 27.00" opacity="0.75"/><path d="M145.26 59.02 L155.59 34.08" opacity="0.75"/><path d="M166.67 73.33 L185.76 54.24" opacity="0.75"/><path d="M180.98 94.74 L205.92 84.41" opacity="0.75"/><circle cx="120" cy="120" r="3" fill="#d8bd84" stroke-width="0.1"/>
+  </g>
+</svg>

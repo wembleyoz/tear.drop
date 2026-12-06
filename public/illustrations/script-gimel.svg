@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240" role="img" aria-labelledby="title desc">
+  <title id="title">Gimel</title>
+  <desc id="desc">Wielbłąd, Ruch, Przenoszenie</desc>
+  <g fill="none" stroke="#d8bd84" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M304 -9Q285 35 272.0 60.5Q259 86 244 111L216 41Q200 0 164 0H12L39 109H142Q161 109 181.0 116.0Q201 123 215.0 136.5Q229 150 229 167V447Q229 467 224.0 475.0Q219 483 202 483H136Q112 483 99.5 499.5Q87 516 87 555Q87 572 90.0 591.0Q93 610 101 647H128V644Q128 620 141.5 606.0Q155 592 181 592H236Q262 592 272.5 579.5Q283 567 283 535V231Q283 207 286.5 190.0Q290 173 297.0 155.5Q304 138 315 113L357 16Q351 6 336.5 -1.0Q322 -8 313 -9Z" transform="translate(94.1250 132.7378) scale(0.140244 -0.140244)" fill="#d8bd84" stroke="none"/><path d="M101 150 H139" opacity="0.45"/><g transform="translate(66 116) scale(.45)"><path d="M38 165 L51 115 Q77 90 91 120 Q110 60 136 111 L159 109 L175 54 Q188 43 198 61 L193 79 L180 80 L173 149 L160 165 H55 M73 165 L64 204 M150 165 L160 204"/></g>
+  </g>
+</svg>

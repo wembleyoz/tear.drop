@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240" role="img" aria-labelledby="title desc">
+  <title id="title">The Star</title>
+  <desc id="desc">Gwiazda</desc>
+  <g fill="none" stroke="#d8bd84" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M120 49 Q123 117 191 120 Q123 123 120 191 Q117 123 49 120 Q117 117 120 49Z"/><g transform="translate(120 120) rotate(45)"><path d="M0 -42 Q3 -3 42 0 Q3 3 0 42 Q-3 3 -42 0 Q-3 -3 0 -42Z"/></g><circle cx="120" cy="120" r="86" opacity="0.32"/><circle cx="120" cy="120" r="3" fill="#d8bd84" stroke-width="0.1"/>
+  </g>
+</svg>

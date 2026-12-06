@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240" role="img" aria-labelledby="title desc">
+  <title id="title">The Stone</title>
+  <desc id="desc">Kamień</desc>
+  <g fill="none" stroke="#d8bd84" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M40 172 L51 90 L98 47 L159 51 L202 116 L187 181 L99 195Z M51 90 L111 104 L159 51 M111 104 L99 195 M111 104 L202 116 M111 104 L153 148 L187 181" opacity="0.85"/><path d="M28 205 H212" opacity="0.4"/>
+  </g>
+</svg>

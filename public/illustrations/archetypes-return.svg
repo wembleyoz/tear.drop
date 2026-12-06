@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240" role="img" aria-labelledby="title desc">
+  <title id="title">The Return</title>
+  <desc id="desc">Brama do wewnątrz</desc>
+  <g fill="none" stroke="#d8bd84" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(120 112) scale(1.05)"><path d="M-56 68 V-6 A56 56 0 0 1 56 -6 V68 M-42 68 V-6 A42 42 0 0 1 42 -6 V68 M-70 68 H70"/></g><path d="M43 198 Q87 192 120 153 Q142 129 124 111 M110 126 L124 110 L140 125" opacity="0.9"/><path d="M120 74 Q123 83 132 86 Q123 89 120 98 Q117 89 108 86 Q117 83 120 74Z"/>
+  </g>
+</svg>

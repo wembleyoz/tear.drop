@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240" role="img" aria-labelledby="title desc">
+  <title id="title">The Soil</title>
+  <desc id="desc">Gleba</desc>
+  <g fill="none" stroke="#d8bd84" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M28 87 Q69 80 112 88 T212 87 M28 118 Q80 100 130 118 T212 118 M28 158 Q80 140 130 158 T212 158 M28 188 Q80 177 130 188 T212 188" opacity="0.62"/><g transform="translate(120 111) scale(0.35)"><path d="M0 -49 C-46 -15 -45 31 0 49 C45 31 46 -15 0 -49Z"/><path d="M0 -32 Q-10 5 0 35" opacity="0.65"/><circle cx="0" cy="5" r="2.4" fill="#d8bd84" stroke-width="0.1"/></g><path d="M120 129 V155 Q120 172 100 185 M120 154 Q143 164 151 179"/>
+  </g>
+</svg>

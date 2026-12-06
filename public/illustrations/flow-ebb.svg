@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240" role="img" aria-labelledby="title desc">
+  <title id="title">The Ebb</title>
+  <desc id="desc">Odpływ</desc>
+  <g fill="none" stroke="#d8bd84" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M29 81 Q67 72 101 81 T172 81 T211 81 M29 110 Q67 94 101 110 T172 110 T211 110 M29 145 Q68 124 105 145 T211 145 M29 190 Q88 158 145 179 T211 181" opacity="0.75"/><path d="M101 110 Q125 128 145 145 M105 145 Q125 163 145 179" opacity="0.35"/>
+  </g>
+</svg>

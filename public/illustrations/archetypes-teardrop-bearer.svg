@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240" role="img" aria-labelledby="title desc">
+  <title id="title">The Teardrop Bearer</title>
+  <desc id="desc">Znak na czole</desc>
+  <g fill="none" stroke="#d8bd84" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(120 128) scale(1.3)"><circle cx="0" cy="-39" r="14"/><path d="M-36 49 Q-35 -13 0 -13 Q35 -13 36 49 M-36 49 Q0 62 36 49"/></g><g transform="translate(120 70) scale(0.15)"><path d="M0 -71 C-14 -39 -57 -3 -57 29 A57 57 0 0 0 57 29 C57 -3 14 -39 0 -71 Z"/></g><circle cx="120" cy="94" r="58" opacity="0.38"/><path d="M183.00 94.00 L195.00 94.00" opacity="0.35"/><path d="M164.55 138.55 L173.03 147.03" opacity="0.35"/><path d="M120.00 157.00 L120.00 169.00" opacity="0.35"/><path d="M75.45 138.55 L66.97 147.03" opacity="0.35"/><path d="M57.00 94.00 L45.00 94.00" opacity="0.35"/><path d="M75.45 49.45 L66.97 40.97" opacity="0.35"/><path d="M120.00 31.00 L120.00 19.00" opacity="0.35"/><path d="M164.55 49.45 L173.03 40.97" opacity="0.35"/>
+  </g>
+</svg>

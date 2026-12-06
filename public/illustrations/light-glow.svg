@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240" role="img" aria-labelledby="title desc">
+  <title id="title">The Glow</title>
+  <desc id="desc">Poświata</desc>
+  <g fill="none" stroke="#d8bd84" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="120" cy="120" r="82" opacity="0.2"/><circle cx="120" cy="120" r="62" opacity="0.45"/><circle cx="120" cy="120" r="40" opacity="0.75"/><path d="M120 98 Q123 117 142 120 Q123 123 120 142 Q117 123 98 120 Q117 117 120 98Z"/><circle cx="120" cy="120" r="2.4" fill="#d8bd84" stroke-width="0.1"/>
+  </g>
+</svg>

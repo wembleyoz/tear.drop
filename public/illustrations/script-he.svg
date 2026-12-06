@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240" role="img" aria-labelledby="title desc">
+  <title id="title">He</title>
+  <desc id="desc">Okno, Objawienie, Oddech</desc>
+  <g fill="none" stroke="#d8bd84" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M448 -7V300Q448 369 455.0 412.0Q462 455 467 480V483H109Q86 483 73.0 499.0Q60 515 60 552Q60 572 63.0 591.0Q66 610 74 647H101V637Q101 613 116.0 602.5Q131 592 154 592H500Q517 592 523.5 585.0Q530 578 530 559V492L504 483L517 29Q495 7 463 -7ZM78 -7V262Q78 296 85.0 313.0Q92 330 108 334L140 343L146 336L147 29Q125 7 93 -7Z" transform="translate(78.5015 133.0153) scale(0.140673 -0.140673)" fill="#d8bd84" stroke="none"/><path d="M101 150 H139" opacity="0.45"/><g transform="translate(66 116) scale(.45)"><path d="M48 51 H192 V189 H48Z M120 51 V189 M48 120 H192"/><path d="M199.00 120.00 L219.00 120.00" opacity="0.35"/><path d="M175.86 175.86 L190.00 190.00" opacity="0.35"/><path d="M120.00 199.00 L120.00 219.00" opacity="0.35"/><path d="M64.14 175.86 L50.00 190.00" opacity="0.35"/><path d="M41.00 120.00 L21.00 120.00" opacity="0.35"/><path d="M64.14 64.14 L50.00 50.00" opacity="0.35"/><path d="M120.00 41.00 L120.00 21.00" opacity="0.35"/><path d="M175.86 64.14 L190.00 50.00" opacity="0.35"/></g>
+  </g>
+</svg>

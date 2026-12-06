@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240" role="img" aria-labelledby="title desc">
+  <title id="title">The Initiate</title>
+  <desc id="desc">Pierwszy oddech</desc>
+  <g fill="none" stroke="#d8bd84" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(120 113) scale(1.03)"><path d="M-56 68 V-6 A56 56 0 0 1 56 -6 V68 M-42 68 V-6 A42 42 0 0 1 42 -6 V68 M-70 68 H70"/></g><g transform="translate(120 132) scale(0.65)"><circle cx="0" cy="-39" r="14"/><path d="M-36 49 Q-35 -13 0 -13 Q35 -13 36 49 M-36 49 Q0 62 36 49"/></g><path d="M120 120 Q123 129 132 132 Q123 135 120 144 Q117 135 108 132 Q117 129 120 120Z"/><path d="M138.00 132.00 L144.00 132.00" opacity="0.45"/><path d="M132.73 144.73 L136.97 148.97" opacity="0.45"/><path d="M120.00 150.00 L120.00 156.00" opacity="0.45"/><path d="M107.27 144.73 L103.03 148.97" opacity="0.45"/><path d="M102.00 132.00 L96.00 132.00" opacity="0.45"/><path d="M107.27 119.27 L103.03 115.03" opacity="0.45"/><path d="M120.00 114.00 L120.00 108.00" opacity="0.45"/><path d="M132.73 119.27 L136.97 115.03" opacity="0.45"/>
+  </g>
+</svg>

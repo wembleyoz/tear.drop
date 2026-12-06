@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240" role="img" aria-labelledby="title desc">
+  <title id="title">The Surge</title>
+  <desc id="desc">Napływ</desc>
+  <g fill="none" stroke="#d8bd84" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M24 173 C65 168 75 75 139 60 C177 51 210 76 211 107 C190 80 164 96 165 119 C166 148 193 161 217 162 M24 194 C97 190 101 100 142 84 M75 195 C115 186 134 153 145 123 M153 46 L162 28 M183 54 L200 40 M204 68 L218 62" opacity="0.9"/><circle cx="163" cy="119" r="2.4" fill="#d8bd84" stroke-width="0.1"/>
+  </g>
+</svg>

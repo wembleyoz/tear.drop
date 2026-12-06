@@ -12,3 +12,9 @@ export const SPRIG_PATHS = [
   "M20 -19 C 30 -16 38 -20 42 -26 C 32 -28 26 -24 20 -19 Z",
   "M36 -31 C 46 -30 54 -34 58 -40 C 48 -41 42 -37 36 -31 Z",
 ];
+
+/** Each card's illustration, by its id: gold lines on a clear ground, square (public/illustrations). */
+export const illustrationSrc = (id: string) => `/illustrations/${id}.svg`;
+
+/** A letter's key card carries its letter inside the illustration, so it needs no letter circle. */
+export const isLetterCard = (group: string) => group.toLowerCase() === "script";

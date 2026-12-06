@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240" role="img" aria-labelledby="title desc">
+  <title id="title">The Branch</title>
+  <desc id="desc">Gałąź</desc>
+  <g fill="none" stroke="#d8bd84" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M54 199 Q100 155 166 44 M96 151 Q72 108 57 85 M126 112 Q163 106 192 82 M146 80 Q139 55 132 34"/><path d="M57 85 Q33 60 41 45 Q73 51 57 85Z M192 82 Q196 51 213 49 Q220 75 192 82Z M132 34 Q114 17 121 13 Q142 16 132 34Z M166 44 Q173 20 192 20 Q192 42 166 44Z" opacity="0.75"/>
+  </g>
+</svg>

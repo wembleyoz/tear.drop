@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240" role="img" aria-labelledby="title desc">
+  <title id="title">The Breaker</title>
+  <desc id="desc">Przełom</desc>
+  <g fill="none" stroke="#d8bd84" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M27 169 C70 165 74 79 134 70 C171 62 182 86 177 110 C163 92 145 104 150 128 M27 190 C72 188 101 141 109 118 M155 137 L181 122 L213 147 L202 198 H133Z M181 122 L172 155 L184 169 L170 198 M157 68 L173 46 M185 76 L208 65" opacity="0.9"/>
+  </g>
+</svg>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240" role="img" aria-labelledby="title desc">
+  <title id="title">The Lantern</title>
+  <desc id="desc">Latarnia</desc>
+  <g fill="none" stroke="#d8bd84" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M102 54 A18 18 0 0 1 138 54 M83 61 H157 L169 84 H71Z M77 84 V174 H163 V84 M68 174 H172 V190 H68Z M94 85 V172 M146 85 V172"/><g transform="translate(120 132) scale(0.42)"><path d="M0 -62 C9 -31 36 -20 36 10 C36 39 15 54 0 54 C-28 54 -39 34 -35 11 C-33 -5 -22 -17 -16 -37 C-12 -21 -7 -12 0 -7 C9 -25 4 -44 0 -62 Z"/><path d="M0 47 C-15 33 -11 17 0 4 C-1 22 17 29 0 47" opacity="0.65"/></g><path d="M189.00 125.00 L205.00 125.00" opacity="0.35"/><path d="M168.79 173.79 L180.10 185.10" opacity="0.35"/><path d="M120.00 194.00 L120.00 210.00" opacity="0.35"/><path d="M71.21 173.79 L59.90 185.10" opacity="0.35"/><path d="M51.00 125.00 L35.00 125.00" opacity="0.35"/><path d="M71.21 76.21 L59.90 64.90" opacity="0.35"/><path d="M120.00 56.00 L120.00 40.00" opacity="0.35"/><path d="M168.79 76.21 L180.10 64.90" opacity="0.35"/>
+  </g>
+</svg>

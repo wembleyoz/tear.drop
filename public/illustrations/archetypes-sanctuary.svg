@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240" role="img" aria-labelledby="title desc">
+  <title id="title">The Sanctuary</title>
+  <desc id="desc">Komnata ciszy</desc>
+  <g fill="none" stroke="#d8bd84" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(120 120) scale(1.12)"><path d="M-56 68 V-6 A56 56 0 0 1 56 -6 V68 M-42 68 V-6 A42 42 0 0 1 42 -6 V68 M-70 68 H70"/></g><path d="M76 77 Q95 120 74 196 M164 77 Q145 120 166 196" opacity="0.65"/><circle cx="120" cy="130" r="23" opacity="0.3"/><circle cx="120" cy="130" r="4" fill="#d8bd84" stroke-width="0.1"/>
+  </g>
+</svg>

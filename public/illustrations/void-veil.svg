@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240" role="img" aria-labelledby="title desc">
+  <title id="title">The Veil</title>
+  <desc id="desc">Zasłona</desc>
+  <g fill="none" stroke="#d8bd84" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(120 121) scale(0.95)"><path d="M-56 68 V-6 A56 56 0 0 1 56 -6 V68 M-42 68 V-6 A42 42 0 0 1 42 -6 V68 M-70 68 H70"/></g><path d="M76 65 Q99 120 74 185 M92 52 Q118 116 94 185 M164 65 Q141 120 166 185 M148 52 Q122 116 146 185" opacity="0.65"/><path d="M120 104 Q123 111 130 114 Q123 117 120 124 Q117 117 110 114 Q117 111 120 104Z"/>
+  </g>
+</svg>

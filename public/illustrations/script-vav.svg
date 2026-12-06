@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240" role="img" aria-labelledby="title desc">
+  <title id="title">Vav</title>
+  <desc id="desc">Haczyk, Połączenie</desc>
+  <g fill="none" stroke="#d8bd84" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M182 -7V447Q182 467 177.0 475.0Q172 483 155 483H89Q65 483 52.5 499.5Q40 516 40 555Q40 572 43.0 591.0Q46 610 54 647H81V644Q81 620 94.5 606.0Q108 592 134 592H191Q217 592 227.0 579.5Q237 567 238 535L251 30Q240 18 228.5 9.5Q217 1 197 -7Z" transform="translate(99.5321 133.0153) scale(0.140673 -0.140673)" fill="#d8bd84" stroke="none"/><path d="M101 150 H139" opacity="0.45"/><g transform="translate(66 116) scale(.45)"><path d="M120 43 V151 Q120 193 82 193 Q48 193 48 160 Q48 142 69 136 M101 43 H139 M120 30 V56"/><circle cx="120" cy="43" r="2.4" fill="#d8bd84" stroke-width="0.1"/></g>
+  </g>
+</svg>

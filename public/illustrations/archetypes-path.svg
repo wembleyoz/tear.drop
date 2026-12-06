@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240" role="img" aria-labelledby="title desc">
+  <title id="title">The Path</title>
+  <desc id="desc">Brama</desc>
+  <g fill="none" stroke="#d8bd84" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(120 94) scale(0.8)"><path d="M-56 68 V-6 A56 56 0 0 1 56 -6 V68 M-42 68 V-6 A42 42 0 0 1 42 -6 V68 M-70 68 H70"/></g><path d="M120 148 C112 170 89 181 52 212 M120 148 C128 170 151 181 188 212 M120 160 V212" opacity="0.8"/><path d="M120 76 Q123 86 133 89 Q123 92 120 102 Q117 92 107 89 Q117 86 120 76Z"/>
+  </g>
+</svg>

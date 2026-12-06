@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240" role="img" aria-labelledby="title desc">
+  <title id="title">Chet</title>
+  <desc id="desc">Płot, Życie, Granica</desc>
+  <g fill="none" stroke="#d8bd84" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M122 -7V299Q122 366 129.0 410.5Q136 455 141 480V483H124Q100 483 87.5 499.5Q75 516 75 555Q75 572 78.0 591.0Q81 610 89 647H116V644Q116 620 129.5 606.0Q143 592 169 592H535Q552 592 558.5 585.0Q565 578 565 559V492L539 483L552 29Q530 7 498 -7H483V299Q483 366 490.0 410.5Q497 455 502 480V483H181L191 29Q169 7 137 -7Z" transform="translate(74.9847 133.0153) scale(0.140673 -0.140673)" fill="#d8bd84" stroke="none"/><path d="M101 150 H139" opacity="0.45"/><g transform="translate(66 116) scale(.45)"><path d="M48 65 V195 M96 65 V195 M144 65 V195 M192 65 V195 M35 102 H205 M35 156 H205 M48 65 L48 46 M96 65 V46 M144 65 V46 M192 65 V46"/></g>
+  </g>
+</svg>

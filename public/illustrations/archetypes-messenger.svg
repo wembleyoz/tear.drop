@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240" role="img" aria-labelledby="title desc">
+  <title id="title">The Messenger</title>
+  <desc id="desc">Płomień w dłoni</desc>
+  <g fill="none" stroke="#d8bd84" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M40 163 Q56 152 77 155 L106 162 L140 160 Q154 163 148 176 L115 182 L172 160 Q187 158 188 169 L141 202 Q127 210 103 201 L66 186 H40Z" opacity="0.9"/><g transform="translate(120 101) scale(0.72)"><path d="M0 -62 C9 -31 36 -20 36 10 C36 39 15 54 0 54 C-28 54 -39 34 -35 11 C-33 -5 -22 -17 -16 -37 C-12 -21 -7 -12 0 -7 C9 -25 4 -44 0 -62 Z"/><path d="M0 47 C-15 33 -11 17 0 4 C-1 22 17 29 0 47" opacity="0.65"/></g><circle cx="120" cy="101" r="63" opacity="0.28"/>
+  </g>
+</svg>

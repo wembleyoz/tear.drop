@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240" role="img" aria-labelledby="title desc">
+  <title id="title">The Beam</title>
+  <desc id="desc">Promień</desc>
+  <g fill="none" stroke="#d8bd84" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M120 30 Q123 43 136 46 Q123 49 120 62 Q117 49 104 46 Q117 43 120 30Z"/><path d="M113 65 L66 201 H174 L127 65 M120 68 V201" opacity="0.8"/><path d="M100 97 L81 181 M140 97 L159 181" opacity="0.35"/><ellipse cx="120" cy="201" rx="54" ry="10" opacity="0.5"/>
+  </g>
+</svg>

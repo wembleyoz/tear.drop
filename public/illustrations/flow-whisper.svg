@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240" role="img" aria-labelledby="title desc">
+  <title id="title">The Whisper</title>
+  <desc id="desc">Szept</desc>
+  <g fill="none" stroke="#d8bd84" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M61 194 Q92 116 189 47 C184 105 148 164 61 194Z M61 194 L189 47 M84 155 L76 110 M107 133 L103 86 M132 104 L138 64 M91 159 L137 156 M119 129 L166 120" opacity="0.85"/><path d="M31 86 Q52 72 72 82 M28 60 Q55 42 83 53" opacity="0.4"/>
+  </g>
+</svg>

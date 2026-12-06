@@ -4,6 +4,12 @@ const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
+  // The card pictures draw each card's illustration from public/, which a server function does not
+  // carry unless told to.
+  outputFileTracingIncludes: {
+    "/card/[id]/image": ["./public/illustrations/*.svg"],
+    "/card/today/image": ["./public/illustrations/*.svg"],
+  },
   async headers() {
     return [
       {

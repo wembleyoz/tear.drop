@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240" role="img" aria-labelledby="title desc">
+  <title id="title">The Stillness</title>
+  <desc id="desc">Bezruch</desc>
+  <g fill="none" stroke="#d8bd84" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M30 138 H210 M30 159 H210 M54 181 H186 M79 199 H161" opacity="0.6"/><path d="M42 138 L91 85 L121 115 L154 66 L199 138"/><circle cx="71" cy="62" r="16" opacity="0.55"/>
+  </g>
+</svg>

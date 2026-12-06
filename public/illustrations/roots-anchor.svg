@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240" role="img" aria-labelledby="title desc">
+  <title id="title">The Anchor</title>
+  <desc id="desc">Kotwica</desc>
+  <g fill="none" stroke="#d8bd84" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="120" cy="57" r="14"/><path d="M120 71 V173 M91 93 H149 M51 143 V158 Q51 190 120 190 Q189 190 189 158 V143 M40 154 L51 141 L65 154 M175 154 L189 141 L200 154 M31 202 L62 188 M178 188 L209 202"/>
+  </g>
+</svg>

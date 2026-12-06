@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240" role="img" aria-labelledby="title desc">
+  <title id="title">The Halo</title>
+  <desc id="desc">Aureola</desc>
+  <g fill="none" stroke="#d8bd84" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(120 143) scale(0.88)"><circle cx="0" cy="-39" r="14"/><path d="M-36 49 Q-35 -13 0 -13 Q35 -13 36 49 M-36 49 Q0 62 36 49"/></g><ellipse cx="120" cy="77" rx="47" ry="15"/><ellipse cx="120" cy="77" rx="57" ry="22" opacity="0.35"/><path d="M181.00 79.00 L192.00 79.00" opacity="0.3"/><path d="M163.13 122.13 L170.91 129.91" opacity="0.3"/><path d="M120.00 140.00 L120.00 151.00" opacity="0.3"/><path d="M76.87 122.13 L69.09 129.91" opacity="0.3"/><path d="M59.00 79.00 L48.00 79.00" opacity="0.3"/><path d="M76.87 35.87 L69.09 28.09" opacity="0.3"/><path d="M120.00 18.00 L120.00 7.00" opacity="0.3"/><path d="M163.13 35.87 L170.91 28.09" opacity="0.3"/>
+  </g>
+</svg>

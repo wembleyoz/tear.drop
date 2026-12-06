@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240" role="img" aria-labelledby="title desc">
+  <title id="title">The Wave</title>
+  <desc id="desc">Fala światła</desc>
+  <g fill="none" stroke="#d8bd84" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M25 54 C79 45 88 102 129 105 C170 108 189 76 215 54 M25 74 C79 65 88 122 129 125 C170 128 189 96 215 74 M25 94 C79 85 88 142 129 145 C170 148 189 116 215 94" opacity="0.75"/><g transform="translate(120 169) scale(0.48)"><circle cx="0" cy="-39" r="14"/><path d="M-36 49 Q-35 -13 0 -13 Q35 -13 36 49 M-36 49 Q0 62 36 49"/></g><path d="M103 156 L79 134 M137 156 L161 134"/>
+  </g>
+</svg>

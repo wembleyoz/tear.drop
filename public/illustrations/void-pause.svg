@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240" role="img" aria-labelledby="title desc">
+  <title id="title">The Pause</title>
+  <desc id="desc">Pauza</desc>
+  <g fill="none" stroke="#d8bd84" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="120" cy="120" r="78" opacity="0.4"/><path d="M91 72 H105 V168 H91Z M135 72 H149 V168 H135Z"/><path d="M71 199 H169" opacity="0.35"/>
+  </g>
+</svg>

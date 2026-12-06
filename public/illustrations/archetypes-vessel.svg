@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240" role="img" aria-labelledby="title desc">
+  <title id="title">The Vessel</title>
+  <desc id="desc">Otwarte naczynie</desc>
+  <g fill="none" stroke="#d8bd84" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M48 101 Q51 170 98 184 H142 Q189 170 192 101 M48 101 Q120 124 192 101 M48 101 Q120 79 192 101 M98 184 L91 199 H149 L142 184" opacity="0.9"/><path d="M120 40 Q123 59 142 62 Q123 65 120 84 Q117 65 98 62 Q117 59 120 40Z"/><path d="M120 87 V140" opacity="0.5"/><circle cx="120" cy="144" r="2.4" fill="#d8bd84" stroke-width="0.1"/>
+  </g>
+</svg>

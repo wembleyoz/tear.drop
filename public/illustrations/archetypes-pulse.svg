@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240" role="img" aria-labelledby="title desc">
+  <title id="title">The Pulse</title>
+  <desc id="desc">Pulsująca linia</desc>
+  <g fill="none" stroke="#d8bd84" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="120" cy="120" r="79" opacity="0.28"/><path d="M24 120 H68 L87 98 L103 151 L122 58 L140 168 L157 106 L170 120 H216"/><circle cx="122" cy="58" r="2.4" fill="#d8bd84" stroke-width="0.1"/>
+  </g>
+</svg>

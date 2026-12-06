@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240" role="img" aria-labelledby="title desc">
+  <title id="title">The Witness</title>
+  <desc id="desc">Nieruchome serce</desc>
+  <g fill="none" stroke="#d8bd84" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(120 117) scale(0.85)"><path d="M0 45 C-17 30 -62 1 -52 -28 C-43 -52 -13 -50 0 -29 C13 -50 43 -52 52 -28 C62 1 17 30 0 45Z"/></g><circle cx="120" cy="117" r="69" opacity="0.38"/><path d="M25 187 Q64 163 92 180 M148 180 Q176 163 215 187 M58 202 Q120 218 182 202" opacity="0.45"/><circle cx="120" cy="117" r="3" fill="#d8bd84" stroke-width="0.1"/>
+  </g>
+</svg>

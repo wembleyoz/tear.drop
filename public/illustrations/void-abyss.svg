@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240" role="img" aria-labelledby="title desc">
+  <title id="title">The Abyss</title>
+  <desc id="desc">Otchłań</desc>
+  <g fill="none" stroke="#d8bd84" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M30 64 L80 109 L92 182 M210 64 L160 109 L148 182 M30 94 L66 130 M210 94 L174 130 M46 46 L91 81 M194 46 L149 81" opacity="0.75"/><ellipse cx="120" cy="188" rx="28" ry="12" opacity="0.45"/><g transform="translate(120 137) scale(0.29)"><path d="M-80 0 Q0 -64 80 0 Q0 64 -80 0Z"/><circle cx="0" cy="0" r="23"/><circle cx="0" cy="0" r="7" fill="#d8bd84" stroke-width="0.1"/></g>
+  </g>
+</svg>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240" role="img" aria-labelledby="title desc">
+  <title id="title">The Mirror</title>
+  <desc id="desc">Zwierciadło duszy</desc>
+  <g fill="none" stroke="#d8bd84" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="120" cy="102" rx="51" ry="75"/><ellipse cx="120" cy="102" rx="43" ry="66" opacity="0.5"/><path d="M70 124 Q119 91 169 124 M85 140 Q120 119 155 140 M120 177 V207 M93 207 H147" opacity="0.75"/><path d="M120 60 Q123 74 137 77 Q123 80 120 94 Q117 80 103 77 Q117 74 120 60Z"/>
+  </g>
+</svg>

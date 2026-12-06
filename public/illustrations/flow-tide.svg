@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240" role="img" aria-labelledby="title desc">
+  <title id="title">The Tide</title>
+  <desc id="desc">Pływ</desc>
+  <g fill="none" stroke="#d8bd84" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="120" cy="66" r="29"/><path d="M130 39 A29 29 0 0 0 130 93" opacity="0.55"/><path d="M32 126 Q54 102 76 126 T120 126 T164 126 T208 126" opacity="1"/><path d="M32 153 Q54 129 76 153 T120 153 T164 153 T208 153" opacity="1"/><path d="M32 180 Q54 156 76 180 T120 180 T164 180 T208 180" opacity="1"/>
+  </g>
+</svg>

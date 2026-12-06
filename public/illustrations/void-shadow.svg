@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240" role="img" aria-labelledby="title desc">
+  <title id="title">The Shadow</title>
+  <desc id="desc">Cień</desc>
+  <g fill="none" stroke="#d8bd84" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="120" cy="120" r="79"/><path d="M120 41 C174 41 174 120 120 120 C66 120 66 199 120 199 C164 199 199 164 199 120 C199 76 164 41 120 41Z" opacity="0.18" fill="#d8bd84"/><path d="M120 41 C174 41 174 120 120 120 C66 120 66 199 120 199"/><circle cx="120" cy="82" r="2.4" fill="#d8bd84" stroke-width="0.1"/><circle cx="120" cy="158" r="5"/>
+  </g>
+</svg>

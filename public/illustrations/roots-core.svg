@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240" role="img" aria-labelledby="title desc">
+  <title id="title">The Core</title>
+  <desc id="desc">Rdzeń</desc>
+  <g fill="none" stroke="#d8bd84" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="120" cy="120" r="79" opacity="0.45"/><circle cx="120" cy="120" r="57" opacity="0.7"/><circle cx="120" cy="120" r="34"/><circle cx="120" cy="120" r="12"/><circle cx="120" cy="120" r="4" fill="#d8bd84" stroke-width="0.1"/><path d="M205.00 120.00 L216.00 120.00" opacity="0.45"/><path d="M180.10 180.10 L187.88 187.88" opacity="0.45"/><path d="M120.00 205.00 L120.00 216.00" opacity="0.45"/><path d="M59.90 180.10 L52.12 187.88" opacity="0.45"/><path d="M35.00 120.00 L24.00 120.00" opacity="0.45"/><path d="M59.90 59.90 L52.12 52.12" opacity="0.45"/><path d="M120.00 35.00 L120.00 24.00" opacity="0.45"/><path d="M180.10 59.90 L187.88 52.12" opacity="0.45"/>
+  </g>
+</svg>

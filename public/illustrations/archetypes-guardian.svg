@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240" role="img" aria-labelledby="title desc">
+  <title id="title">The Guardian</title>
+  <desc id="desc">Tarcza światła</desc>
+  <g fill="none" stroke="#d8bd84" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M120 35 Q155 55 196 58 V115 Q196 166 120 206 Q44 166 44 115 V58 Q85 55 120 35Z M120 50 Q151 66 181 70 V115 Q181 158 120 189 Q59 158 59 115 V70 Q89 66 120 50Z" opacity="0.85"/><g transform="translate(120 115) scale(0.58)"><path d="M-80 0 Q0 -64 80 0 Q0 64 -80 0Z"/><circle cx="0" cy="0" r="23"/><circle cx="0" cy="0" r="7" fill="#d8bd84" stroke-width="0.1"/></g>
+  </g>
+</svg>

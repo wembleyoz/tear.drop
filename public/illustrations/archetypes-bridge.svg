@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240" role="img" aria-labelledby="title desc">
+  <title id="title">The Bridge</title>
+  <desc id="desc">Przestrzeń między</desc>
+  <g fill="none" stroke="#d8bd84" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M25 158 H215 M25 172 H215 M35 158 Q120 46 205 158 M52 158 V138 M77 158 V116 M100 158 V104 M140 158 V104 M163 158 V116 M188 158 V138" opacity="0.9"/><path d="M40 192 Q80 181 120 192 T200 192" opacity="0.4"/><circle cx="120" cy="102" r="2.4" fill="#d8bd84" stroke-width="0.1"/>
+  </g>
+</svg>

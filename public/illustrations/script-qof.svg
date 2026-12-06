@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240" role="img" aria-labelledby="title desc">
+  <title id="title">Qof</title>
+  <desc id="desc">Tylna część głowy, Świętość ukryta</desc>
+  <g fill="none" stroke="#d8bd84" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M316 -7Q282 -7 282 24V56Q282 91 288.5 110.5Q295 130 315 149L422 247Q436 260 444.5 269.5Q453 279 456.5 294.5Q460 310 460 338V437Q460 483 408 483H124Q100 483 87.5 499.0Q75 515 75 555Q75 572 78.0 588.5Q81 605 89 647H116V644Q116 619 131.5 605.5Q147 592 167 592H413Q514 592 514 488V347Q514 311 510.0 288.0Q506 265 496.5 249.5Q487 234 469 217L371 126Q357 113 354.0 96.0Q351 79 351 56V24Q351 -7 316 -7ZM86 -240V273Q86 306 93.0 322.5Q100 339 116 346L135 354L141 347L155 -204Q133 -226 101 -240Z" transform="translate(89.4543 109.1071) scale(0.103720 -0.103720)" fill="#d8bd84" stroke="none"/><path d="M101 150 H139" opacity="0.45"/><g transform="translate(66 116) scale(.45)"><path d="M127 197 V171 Q169 158 170 114 Q169 62 120 51 Q73 47 59 87 Q53 108 57 131 L46 148 H65 V176 H100 V197 M145 91 Q164 119 144 142" opacity="0.85"/><path d="M170 41 Q173 51 183 54 Q173 57 170 67 Q167 57 157 54 Q167 51 170 41Z"/></g>
+  </g>
+</svg>

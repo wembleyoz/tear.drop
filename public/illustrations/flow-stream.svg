@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240" role="img" aria-labelledby="title desc">
+  <title id="title">The Stream</title>
+  <desc id="desc">Strumień</desc>
+  <g fill="none" stroke="#d8bd84" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M54 26 C190 55 24 95 120 128 S202 180 72 215 M75 26 C211 55 45 95 141 128 S223 180 93 215 M33 26 C169 55 3 95 99 128 S181 180 51 215" opacity="0.8"/><circle cx="120" cy="128" r="2.4" fill="#d8bd84" stroke-width="0.1"/>
+  </g>
+</svg>

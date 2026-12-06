@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240" role="img" aria-labelledby="title desc">
+  <title id="title">The Watcher</title>
+  <desc id="desc">Oko pośrodku</desc>
+  <g fill="none" stroke="#d8bd84" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(120 120) scale(1)"><path d="M-80 0 Q0 -64 80 0 Q0 64 -80 0Z"/><circle cx="0" cy="0" r="23"/><circle cx="0" cy="0" r="7" fill="#d8bd84" stroke-width="0.1"/></g><path d="M120 32 V57 M120 183 V208 M32 120 H17 M208 120 H223 M55 55 L72 72 M168 168 L185 185 M185 55 L168 72 M72 168 L55 185" opacity="0.45"/><circle cx="120" cy="120" r="87" opacity="0.25"/>
+  </g>
+</svg>

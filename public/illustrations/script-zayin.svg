@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240" role="img" aria-labelledby="title desc">
+  <title id="title">Zayin</title>
+  <desc id="desc">Miecz, Odcięcie, Broń</desc>
+  <g fill="none" stroke="#d8bd84" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M145 -6Q138 34 129.5 86.0Q121 138 115.5 189.5Q110 241 110 277Q110 311 115.0 349.5Q120 388 128.0 423.5Q136 459 143 484L100 490Q72 494 61.0 506.5Q50 519 50 548Q50 570 56.0 590.0Q62 610 77 647H104V639Q104 617 113.5 607.0Q123 597 143 594L223 583Q262 577 262 530Q262 520 260.5 507.0Q259 494 254 469L188 478Q178 425 174.0 386.0Q170 347 170 315Q170 242 184.5 175.5Q199 109 224 30Q203 9 160 -6Z" transform="translate(98.0214 133.1547) scale(0.140888 -0.140888)" fill="#d8bd84" stroke="none"/><path d="M101 150 H139" opacity="0.45"/><g transform="translate(66 116) scale(.45)"><path d="M120 31 L138 63 L127 163 H113 L102 63Z M79 163 H161 M120 163 V205 M109 205 H131"/></g>
+  </g>
+</svg>

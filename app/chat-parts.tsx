@@ -1,6 +1,7 @@
 // How the pieces of a conversation look, shared by the chat and the pages of saved records.
 
 import type { ReactNode } from "react";
+import { illustrationSrc } from "@/lib/card-plate";
 import type { ChatItem } from "@/lib/chat-items";
 import type { UiCard, UiTear } from "@/lib/deck";
 import { asLines } from "@/lib/witness-lines";
@@ -23,6 +24,8 @@ export function Card({ card }: { card: UiCard }) {
   return (
     <figure className="card" data-group={card.group.toLowerCase()}>
       <div className="letter">{card.letter}</div>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img className="art" src={illustrationSrc(card.id)} alt="" width={240} height={240} />
       <div className="title">{card.title}</div>
       <div className="group">{`${card.group} · ${card.group_pl} · ${card.letter_name}`}</div>
       {card.motto && <div className="motto">{card.motto}</div>}

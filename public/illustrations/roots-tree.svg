@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240" role="img" aria-labelledby="title desc">
+  <title id="title">The Tree</title>
+  <desc id="desc">Drzewo</desc>
+  <g fill="none" stroke="#d8bd84" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M120 177 V80 M120 130 L83 94 M120 113 L156 77 M120 151 L167 125 M120 148 L75 126 M120 177 Q90 188 63 210 M120 177 Q149 192 177 210 M120 177 V216 M95 183 L88 208 M145 185 L150 208"/><path d="M45 116 C16 77 52 46 79 54 C88 16 146 16 161 53 C195 42 224 80 195 116 Q181 146 151 143 M89 143 Q57 146 45 116" opacity="0.7"/><circle cx="120" cy="80" r="2.4" fill="#d8bd84" stroke-width="0.1"/>
+  </g>
+</svg>
