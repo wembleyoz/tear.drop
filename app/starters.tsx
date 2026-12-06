@@ -10,12 +10,10 @@
 
 import useEmblaCarousel from "embla-carousel-react";
 import { useCallback, useEffect, useState, type KeyboardEvent } from "react";
-import { authClient } from "@/lib/auth/client";
 
-const ABOUT = "Czym jest Teardrop?";
-
-/** Directions of reflection, after what this is. */
-const DIRECTIONS = [
+/** What this is comes first, for everyone, signed in or not; then directions of reflection. */
+const STARTERS = [
+  "Czym jest Teardrop?",
   "Co jest we mnie prawdziwe?",
   "Czego jeszcze w sobie nie rozumiem?",
   "Co trudno mi przyjąć?",
@@ -24,12 +22,7 @@ const DIRECTIONS = [
   "Chcę spojrzeć na siebie inaczej.",
 ];
 
-/** Someone new first learns what this is; someone with an account knows, so it moves to the end. */
-export const startersFor = (signedIn: boolean) =>
-  signedIn ? [...DIRECTIONS, ABOUT] : [ABOUT, ...DIRECTIONS];
-
 export default function Starters({ onPick }: { onPick: (text: string) => void }) {
-  const signedIn = Boolean(authClient.useSession().data);
   const [viewport, embla] = useEmblaCarousel({ align: "start", dragFree: true, containScroll: "trimSnaps" });
   const [canPrev, setCanPrev] = useState(false);
   const [canNext, setCanNext] = useState(false);
@@ -66,7 +59,7 @@ export default function Starters({ onPick }: { onPick: (text: string) => void })
       </button>
       <div className={`starters-viewport${canPrev ? " fade-start" : ""}${canNext ? " fade-end" : ""}`} ref={viewport}>
         <ul>
-          {startersFor(signedIn).map((text) => (
+          {STARTERS.map((text) => (
             <li key={text}>
               <button type="button" className="starter" onClick={() => onPick(text)}>
                 {text}
