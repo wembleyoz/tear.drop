@@ -336,6 +336,74 @@ main {
 .card .motto { margin-top: 1rem; font-style: italic; font-size: 1.12rem; line-height: 1.5; color: var(--parchment); text-wrap: balance; }
 .card .symbol { margin-top: 0.7rem; font-size: 0.74rem; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase; color: var(--gold-soft); }
 
+/* A card in the author's template (card-plate.tsx): dark ground, thin gold frame, a sprig in each
+   corner. The colours are the ones of the card's picture (lib/card-plate.ts). */
+.plate {
+  position: relative;
+  max-width: 40rem;
+  margin: 1rem auto 1.2rem;
+  padding: clamp(1.8rem, 6vw, 2.6rem) clamp(1.6rem, 6vw, 3rem) clamp(2.6rem, 8vw, 3.4rem);
+  text-align: center;
+  color: #c9ad6e;
+  background: #0b111a;
+  border-radius: 1rem;
+  box-shadow: var(--lift);
+  animation: arrive 1.2s ease-out;
+}
+.plate::before {
+  content: "";
+  position: absolute;
+  inset: clamp(0.5rem, 1.6vw, 0.75rem);
+  border: 1px solid #b39a62;
+  border-radius: 0.75rem;
+  pointer-events: none;
+}
+.plate-sprig { position: absolute; width: clamp(1.7rem, 6vw, 2.9rem); color: #b39a62; }
+.plate-sprig.tl { top: clamp(1rem, 3vw, 1.5rem); left: clamp(1rem, 3vw, 1.7rem); }
+.plate-sprig.tr { top: clamp(1rem, 3vw, 1.5rem); right: clamp(1rem, 3vw, 1.7rem); transform: scaleX(-1); }
+.plate-sprig.bl { bottom: clamp(1rem, 3vw, 1.5rem); left: clamp(1rem, 3vw, 1.7rem); transform: scaleY(-1); }
+.plate-sprig.br { bottom: clamp(1rem, 3vw, 1.5rem); right: clamp(1rem, 3vw, 1.7rem); transform: scale(-1); }
+.plate-letter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: clamp(3.4rem, 10vw, 4.4rem);
+  aspect-ratio: 1;
+  margin: 0 auto;
+  border: 1px solid #b39a62;
+  border-radius: 50%;
+  font-family: var(--hebrew);
+  font-size: clamp(2rem, 6vw, 2.7rem);
+  line-height: 1;
+}
+.plate-title {
+  margin-top: clamp(0.9rem, 3vw, 1.4rem);
+  font-family: var(--display);
+  font-size: calc(clamp(1.7rem, 7.5vw, 3.2rem) * var(--fit, 1));
+  line-height: 1.1;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.plate-symbol { margin-top: 0.7rem; font-family: var(--display); font-size: clamp(0.72rem, 2.2vw, 0.9rem); letter-spacing: 0.24em; text-transform: uppercase; color: #8f7c52; }
+.plate-thread {
+  position: relative;
+  width: min(60%, 15rem);
+  height: 1px;
+  margin: clamp(1.2rem, 4vw, 1.9rem) auto;
+  background: linear-gradient(90deg, transparent, #b39a62, transparent);
+}
+.plate-thread::after {
+  content: "";
+  position: absolute;
+  top: -2px;
+  left: calc(50% - 2.5px);
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #c9ad6e;
+}
+.plate-motto { max-width: 30rem; margin: 0 auto; font-family: var(--display); font-size: clamp(1.05rem, 3.4vw, 1.4rem); line-height: 1.45; text-wrap: balance; }
+
 /* The tear: the person's own sentence first, then the Gospel as light on it. */
 .tear {
   max-width: 32rem;
@@ -719,7 +787,7 @@ button.day-tear[aria-expanded="true"] .drop { filter: drop-shadow(0 0 0.4rem #f0
 /* Today's card at the top of the calendar, as it lies in a conversation. */
 .day-highlight { margin: 1.6rem auto 0.6rem; }
 .day-highlight-label { margin: 0; font-family: var(--sans); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold-soft); }
-.day-highlight .card { margin: 1rem auto 1.2rem; }
+.day-highlight .card, .day-highlight .plate { margin: 1rem auto 1.2rem; }
 .day-highlight-actions { display: flex; justify-content: center; align-items: center; gap: 0.9rem; }
 .day-highlight-actions .talk, .card-tears-actions .talk, .land-actions .talk {
   padding: 0.45rem 1.2rem;

@@ -7,7 +7,7 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import type { UiDay } from "@/lib/daily";
-import { Card } from "../chat-parts";
+import CardPlate from "../card-plate";
 import { sayCalendarDay, sayCalendarMonth, sayWeekday } from "../dates";
 import Drop from "../drop";
 import { TODAYS_CARD_HREF } from "../card-links";
@@ -76,7 +76,7 @@ function Today({ day, tears }: { day: UiDay; tears: TearsByDay }) {
       <h2 id="today-heading" className="day-highlight-label">
         Dzisiaj · {sayCalendarDay(day.date)}
       </h2>
-      <Card card={day.card} />
+      <CardPlate card={day.card} />
       <div className="day-highlight-actions">
         <Link href={TODAYS_CARD_HREF} className="talk">Porozmawiaj przy niej</Link>
         {button}
