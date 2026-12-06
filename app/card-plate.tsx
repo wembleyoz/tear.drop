@@ -22,11 +22,12 @@ function Sprig({ corner }: { corner: (typeof CORNERS)[number] }) {
   );
 }
 
-export default function CardPlate({ card }: { card: UiCard }) {
+/** `compact` is the smaller card a conversation shows when a card comes to the person. */
+export default function CardPlate({ card, compact }: { card: UiCard; compact?: boolean }) {
   // A long name (The Teardrop Bearer) is set smaller, so that it stays on one line.
   const fit = Math.min(1, 11 / card.title.length);
   return (
-    <figure className="plate" data-group={card.group.toLowerCase()}>
+    <figure className={compact ? "plate compact" : "plate"} data-group={card.group.toLowerCase()}>
       {CORNERS.map((c) => (
         <Sprig key={c} corner={c} />
       ))}
@@ -34,6 +35,7 @@ export default function CardPlate({ card }: { card: UiCard }) {
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img className="plate-art" src={illustrationSrc(card.id)} alt="" width={240} height={240} />
       <div className="plate-title" style={{ "--fit": fit } as CSSProperties}>{card.title}</div>
+      <span className="sr-only">, litera {card.letter_name}. </span>
       {card.symbol && <div className="plate-symbol">{card.symbol}</div>}
       <div className="plate-thread" aria-hidden="true" />
       {card.motto && <p className="plate-motto">{card.motto}</p>}

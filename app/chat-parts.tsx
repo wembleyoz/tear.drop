@@ -1,10 +1,10 @@
 // How the pieces of a conversation look, shared by the chat and the pages of saved records.
 
 import type { ReactNode } from "react";
-import { illustrationSrc } from "@/lib/card-plate";
 import type { ChatItem } from "@/lib/chat-items";
 import type { UiCard, UiTear } from "@/lib/deck";
 import { asLines } from "@/lib/witness-lines";
+import CardPlate from "./card-plate";
 import Drop from "./drop";
 
 /** The agent may use **bold** and *italic*. Render just those, as React nodes, never as HTML. */
@@ -20,18 +20,9 @@ function richText(text: string): ReactNode[] {
   return out;
 }
 
+/** A card as it comes to the person in a conversation: the author's template, a little smaller. */
 export function Card({ card }: { card: UiCard }) {
-  return (
-    <figure className="card" data-group={card.group.toLowerCase()}>
-      <div className="letter">{card.letter}</div>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img className="art" src={illustrationSrc(card.id)} alt="" width={240} height={240} />
-      <div className="title">{card.title}</div>
-      <div className="group">{`${card.group} · ${card.group_pl} · ${card.letter_name}`}</div>
-      {card.motto && <div className="motto">{card.motto}</div>}
-      {card.symbol && <div className="symbol">{card.symbol}</div>}
-    </figure>
-  );
+  return <CardPlate card={card} compact />;
 }
 
 /** A tear. Children go below it, for what a page adds. */

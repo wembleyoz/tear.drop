@@ -58,7 +58,7 @@ button, input, textarea { font: inherit; }
 :focus-visible { outline: 2px solid var(--gold-soft); outline-offset: 2px; }
 
 /* Frosted glass, wherever something floats above the light. */
-.rail, .bar, .composer, .card, .tear, .msg.person span, section.form, form.form, .record, .prose {
+.rail, .bar, .composer, .tear, .msg.person span, section.form, form.form, .record, .prose {
   background: var(--glass);
   border: 1px solid var(--glass-edge);
   box-shadow: var(--lift);
@@ -272,13 +272,13 @@ main {
   .chat main:has(> .welcome:only-child) { justify-content: center; }
 }
 /* Today's card in the welcome: small, so that it invites without taking the place of the question. */
-.today-teaser { display: flex; flex-direction: column; align-items: center; gap: 0.15rem; max-width: 17rem; margin: 1.3rem auto 0.3rem; padding: 0.9rem 1.2rem 0.85rem; text-decoration: none; color: var(--text); background: #ffffff08; border: 1px solid var(--gold-line); border-radius: 1.3rem 1.3rem 1rem 1rem; transition: border-color 0.3s, background 0.3s; }
-.today-teaser:hover, .today-teaser:focus-visible { background: #ffffff10; border-color: var(--gold-soft); outline: none; }
-.today-teaser .label { font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold-soft); }
-.today-teaser .letter { font-size: 1.4rem; line-height: 1.3; color: var(--gold-soft); }
-.today-teaser .title { font-family: var(--display); font-size: 1.05rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--parchment); }
-.today-teaser .motto { font-style: italic; font-size: 0.95rem; color: var(--muted); text-wrap: balance; }
-.today-teaser .go { margin-top: 0.35rem; font-size: 0.9rem; color: var(--gold-soft); text-decoration: underline; text-underline-offset: 0.2em; }
+/* The card of the day at the start of a conversation: the deck's own small card, as a link. */
+.today-card { display: flex; flex-direction: column; align-items: center; gap: 0.55rem; width: 11.5rem; margin: 1.3rem auto 0.3rem; text-decoration: none; color: inherit; }
+.today-card .label { font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold-soft); }
+.today-card .mini-card { align-self: stretch; transition: box-shadow 0.3s; }
+.today-card:hover .mini-card, .today-card:focus-visible .mini-card { box-shadow: 0 0.6rem 1.6rem #00000047, 0 0 1.4rem #f0d79430; }
+.today-card:focus-visible { outline: none; }
+.today-card .go { font-size: 0.9rem; color: var(--gold-soft); text-decoration: underline; text-underline-offset: 0.2em; }
 
 /* The conversation. */
 .chat { flex: 1; display: flex; flex-direction: column; min-height: 0; }
@@ -301,41 +301,6 @@ main {
 .msg.witness em { color: var(--gold-soft); }
 .msg.witness.pending::after { content: " ·"; color: var(--gold-soft); animation: breathe 1.6s ease-in-out infinite; }
 .msg.error { color: var(--rose); font-size: 1.02rem; }
-
-/* A drawn card: an arched window of glass, tinted by its group. */
-.card {
-  --tint: #d8bd8426;
-  position: relative;
-  max-width: 17.5rem;
-  margin: 2.2rem auto;
-  padding: 2.7rem 1.4rem 1.6rem;
-  text-align: center;
-  background: linear-gradient(175deg, var(--tint), transparent 70%), var(--glass);
-  border-color: var(--gold-line);
-  border-radius: 9rem 9rem 1.3rem 1.3rem;
-  box-shadow: var(--lift), 0 0 4rem #d8bd8417;
-  animation: arrive 1.2s ease-out;
-}
-.card::before {
-  content: "";
-  position: absolute;
-  inset: 0.45rem;
-  border: 1px solid #d8bd8424;
-  border-radius: 8.6rem 8.6rem 0.9rem 0.9rem;
-  pointer-events: none;
-}
-.card[data-group="roots"] { --tint: #2b4bab6b; }
-.card[data-group="flow"] { --tint: #2b7a9452; }
-.card[data-group="void"] { --tint: #05040a8c; }
-.card[data-group="light"] { --tint: #a68a3a5c; }
-.card[data-group="archetypes"] { --tint: #6d2f9c6b; }
-.card[data-group="script"] { --tint: #96303f5c; }
-.card .letter { font-family: var(--hebrew); font-size: 3.1rem; line-height: 1; color: var(--gold); text-shadow: 0 0 1.2rem #f0d79466; }
-.card .art { display: block; width: 6.5rem; height: auto; margin: 0.6rem auto 0; }
-.card .title { margin-top: 0.8rem; font-family: var(--display); font-size: 1.2rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--parchment); }
-.card .group { margin-top: 0.15rem; font-size: 0.85rem; letter-spacing: 0.06em; color: var(--muted); }
-.card .motto { margin-top: 1rem; font-style: italic; font-size: 1.12rem; line-height: 1.5; color: var(--parchment); text-wrap: balance; }
-.card .symbol { margin-top: 0.7rem; font-size: 0.74rem; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase; color: var(--gold-soft); }
 
 /* A card in the author's template (card-plate.tsx): dark ground, thin gold frame, a sprig in each
    corner. The colours are the ones of the card's picture (lib/card-plate.ts). */
@@ -405,6 +370,26 @@ main {
   border-radius: 50%;
   background: #c9ad6e;
 }
+/* The same card in a conversation: upright, in the proportions of a printed card (5:7), with
+   everything set smaller. A long letter motto may make it taller, never cut it off. */
+.plate.compact {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: min(17rem, 82vw);
+  aspect-ratio: 5 / 7;
+  margin: 2.2rem auto;
+  padding: 2.2rem 2rem;
+}
+.plate.compact .plate-sprig { width: 1.7rem; }
+.plate.compact .plate-letter { width: 2.8rem; font-size: 1.6rem; }
+.plate.compact .plate-art { width: 5.6rem; margin-top: 0.6rem; }
+.plate.compact[data-group="script"] .plate-art { width: 7rem; margin-top: 0; }
+.plate.compact .plate-title { margin-top: 0.7rem; font-size: calc(1.45rem * var(--fit, 1)); }
+.plate.compact .plate-symbol { margin-top: 0.5rem; font-size: 0.66rem; }
+.plate.compact .plate-thread { width: 8rem; margin: 0.9rem auto; }
+.plate.compact .plate-motto { font-size: 0.9rem; line-height: 1.4; }
 .plate-motto { max-width: 30rem; margin: 0 auto; font-family: var(--display); font-size: clamp(1.05rem, 3.4vw, 1.4rem); line-height: 1.45; text-wrap: balance; }
 
 /* The tear: the person's own sentence first, then the Gospel as light on it. */
@@ -592,8 +577,8 @@ button.primary:disabled, button.quiet:disabled { opacity: 0.4; box-shadow: none;
 .continue .problem:empty { padding: 0; background: none; }
 
 .transcript { text-align: left; }
-.transcript .tear, .transcript .card { text-align: center; }
-.transcript .card, .transcript .tear { animation: none; }
+.transcript .tear, .transcript .plate { text-align: center; }
+.transcript .plate, .transcript .tear { animation: none; }
 
 /* Longer texts: consent and privacy. */
 .prose { max-width: 36rem; margin: 1rem auto; padding: 1.2rem 1.5rem 1.4rem; text-align: left; overflow-wrap: anywhere; border-radius: 1.6rem; }
@@ -667,15 +652,14 @@ button.primary:disabled, button.quiet:disabled { opacity: 0.4; box-shadow: none;
 
 /* Where glass cannot be drawn, or is not wanted, the panels are solid. */
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .rail, .bar, .composer, .tear, .msg.person span, section.form, form.form, .record, .prose, .card { background-color: #1d1928; }
+  .rail, .bar, .composer, .tear, .msg.person span, section.form, form.form, .record, .prose { background-color: #1d1928; }
 }
 @media (prefers-reduced-transparency: reduce) {
-  .rail, .bar, .composer, .card, .tear, .msg.person span, section.form, form.form, .record, .prose, .scrim {
+  .rail, .bar, .composer, .tear, .msg.person span, section.form, form.form, .record, .prose, .scrim {
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
   .rail, .bar, .composer, .tear, .msg.person span, section.form, form.form, .record, .prose { background: #1d1928; }
-  .card { background: linear-gradient(175deg, var(--tint), transparent 70%), #1d1928; }
 }
 
 /* Safari: a thin gold thread instead of the white system scrollbar. */
@@ -790,7 +774,7 @@ button.day-tear[aria-expanded="true"] .drop { filter: drop-shadow(0 0 0.4rem #f0
 /* Today's card at the top of the calendar, as it lies in a conversation. */
 .day-highlight { margin: 1.6rem auto 0.6rem; }
 .day-highlight-label { margin: 0; font-family: var(--sans); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold-soft); }
-.day-highlight .card, .day-highlight .plate { margin: 1rem auto 1.2rem; }
+.day-highlight .plate { margin: 1rem auto 1.2rem; }
 .day-highlight-actions { display: flex; justify-content: center; align-items: center; gap: 0.9rem; }
 .day-highlight-actions .talk, .card-tears-actions .talk, .land-actions .talk {
   padding: 0.45rem 1.2rem;
@@ -964,9 +948,6 @@ button.day-tear[aria-expanded="true"] .drop { filter: drop-shadow(0 0 0.4rem #f0
 .land-witness { margin: 1.6rem auto 0; max-width: 28rem; font-style: italic; font-size: 1.08rem; line-height: 1.55; color: var(--text); }
 .land-choice { flex-direction: column; gap: 0.8rem; margin-top: 2.2rem; }
 /* Today's card on the front page: larger, alone, in a soft light of its own. */
-.land .today-teaser { max-width: 19rem; margin-top: clamp(2.8rem, 8vh, 4.2rem); padding: 1.4rem 1.6rem 1.25rem; gap: 0.3rem; background: radial-gradient(120% 90% at 50% 0%, #d8bd8414, transparent 70%), #ffffff06; box-shadow: 0 0 3.5rem #d8bd8412, inset 0 1px 0 #ffffff12; }
-.land .today-teaser .letter { font-size: 2.2rem; text-shadow: 0 0 1.4rem #f0d79455; }
-.land .today-teaser .title { font-size: 1.15rem; }
 .land-actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 1rem 1.4rem; margin-top: 1.8rem; }
 .land-actions .talk { padding: 0.6rem 1.5rem; font-size: 1.05rem; }
 .land-actions .more { color: var(--muted); }
