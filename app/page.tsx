@@ -54,15 +54,6 @@ export default function Landing() {
 
       <div className="thread" aria-hidden="true" />
 
-      <section className="land-section" aria-labelledby="land-tear">
-        <h2 id="land-tear" className="land-label">Łza, która widzi</h2>
-        <p className="land-say">Nie każda łza rodzi się z bólu.</p>
-        <p>Niektóre przychodzą, gdy coś, co od dawna było blisko, staje się wreszcie widoczne.</p>
-        <p>Teardrop jest o tej chwili.</p>
-      </section>
-
-      <div className="thread" aria-hidden="true" />
-
       <section className="land-section" aria-labelledby="land-way">
         <h2 id="land-way" className="land-label">Sztuka wejrzenia</h2>
         <ol className="land-steps">
