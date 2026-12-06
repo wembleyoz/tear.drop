@@ -802,6 +802,9 @@ button.day-tear[aria-expanded="true"] .drop { filter: drop-shadow(0 0 0.4rem #f0
 .card-tears-actions .talk:hover, .card-tears-actions .talk:focus-visible,
 .land-actions .talk:hover, .land-actions .talk:focus-visible { border-color: var(--gold-soft); outline: none; }
 .day-highlight-actions .day-tear .drop { width: 1.1rem; }
+/* Sharing the card of the day: quieter than the way into the conversation, under it. */
+.day-share { margin-top: 0.9rem; }
+.day-share-said { min-height: 1.2em; margin: 0.4rem 0 0; font-size: 0.88rem; color: var(--muted); }
 
 /* Talia: every card small, in the author's template: dark ground, a thin gold frame, the letter in a circle. */
 .deck-group { max-width: 46rem; margin: 0 auto; }

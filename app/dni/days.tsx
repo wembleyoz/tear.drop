@@ -8,6 +8,7 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import type { UiDay } from "@/lib/daily";
 import CardPlate from "../card-plate";
+import ShareToday from "./share-today";
 import { sayCalendarDay, sayCalendarMonth, sayWeekday } from "../dates";
 import Drop from "../drop";
 import { TODAYS_CARD_HREF } from "../card-links";
@@ -85,6 +86,7 @@ function Today({ day, tears, names }: { day: UiDay; tears: TearsByDay; names: Re
         <Link href={TODAYS_CARD_HREF} className="talk">Porozmawiaj przy niej</Link>
         {button}
       </div>
+      <ShareToday card={day.card} />
       {panel}
     </section>
   );
