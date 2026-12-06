@@ -113,3 +113,16 @@ export const conversationDays = pgTable(
   },
   (t) => [primaryKey({ columns: [t.day, t.source, t.campaign] })],
 );
+
+/** New conversations per visitor, for the per-address cap that keeps one visitor (or one bot) from
+ *  using up the shared caps. The key is an HMAC of the IP address with the server's secret, never the
+ *  address itself, and rows are deleted after a day. */
+export const sessionStarts = pgTable(
+  "session_starts",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    visitor: text("visitor").notNull(),
+    startedAt: moment("started_at").notNull().defaultNow(),
+  },
+  (t) => [index("session_starts_visitor_idx").on(t.visitor, t.startedAt)],
+);

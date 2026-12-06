@@ -43,6 +43,10 @@ export const config = {
   /** New conversations allowed in the last hour and the last 24 hours, across all visitors. */
   sessionsPerHour: () => number("TEARDROP_SESSIONS_PER_HOUR", 20),
   sessionsPerDay: () => number("TEARDROP_SESSIONS_PER_DAY", 100),
+  /** New conversations one visitor (one IP address) may begin in the last hour and the last 24 hours,
+   *  so that nobody alone can use up the caps above. */
+  sessionsPerVisitorHour: () => number("TEARDROP_SESSIONS_PER_VISITOR_HOUR", 5),
+  sessionsPerVisitorDay: () => number("TEARDROP_SESSIONS_PER_VISITOR_DAY", 12),
   /** Messages a person can send in one conversation. */
   maxTurns: () => number("TEARDROP_MAX_TURNS", 40),
   /** Longest message accepted, in characters. */

@@ -2,6 +2,7 @@
 // session token. `terms` is the version of the consent to the conversation that the person gave;
 // `campaign` is the campaign tag they came in by, if any, and only goes into the daily count.
 
+import { checkBotId } from "botid/server";
 import { readCampaign } from "@/lib/campaign";
 import { config } from "@/lib/config";
 import { TERMS_VERSION } from "@/lib/consent";
@@ -9,10 +10,12 @@ import { jsonError, sameOrigin } from "@/lib/guard";
 import { processRemovals } from "@/lib/removals";
 import { countConversation } from "@/lib/db/conversation-days";
 import { savedAmong } from "@/lib/db/conversations";
+import { forgetOldStarts, noteStart, startsOf } from "@/lib/db/session-starts";
 import { queueUnsaved } from "@/lib/db/session-removals";
 import { saveNewConversation } from "@/lib/saving";
 import { tokenFor } from "@/lib/token";
 import { sweepUnsavedNow } from "@/lib/unsaved";
+import { ipOf, visitorFull, visitorKey } from "@/lib/visitor";
 import { createSession, LimitError, sessionsApi, sessionsCreatedBefore } from "@/lib/witness";
 import { after } from "next/server";
 
@@ -27,6 +30,13 @@ export async function POST(request: Request) {
   if ((body as { terms?: unknown } | null)?.terms !== TERMS_VERSION) {
     return jsonError(428, "Zanim zaczniesz, potrzebna jest Twoja zgoda na rozmowę. Odśwież stronę.");
   }
+  // Scripts and bots may not start conversations: the caps are shared, so a bot could use them up for
+  // everyone. Locally this always lets the request through.
+  if ((await checkBotId()).isBot) return jsonError(403, "Nie udało się potwierdzić, że piszesz z przeglądarki. Odśwież stronę.");
+  const visitor = await visitorCheck(request);
+  if (visitor === "full") {
+    return jsonError(429, "Z tego miejsca zaczęło się ostatnio wiele rozmów. Spróbuj ponownie za jakiś czas.");
+  }
   // Without holding up the answer: unsaved conversations older than a week join the queue, and
   // deletions that could not be finished earlier are tried again.
   after(async () => {
@@ -38,6 +48,8 @@ export async function POST(request: Request) {
     await processRemovals(sessionsApi, 20_000);
   });
   try {
+    // Counted before the session is made, so a burst of parallel requests mostly sees itself.
+    if (visitor) await noteStart(visitor).catch((e) => console.error("visitor count failed:", (e as Error).message));
     const sessionId = await createSession();
     // Counted after the answer, and never at the cost of the conversation itself.
     const campaign = readCampaign((body as { campaign?: unknown }).campaign);
@@ -50,5 +62,22 @@ export async function POST(request: Request) {
     if (error instanceof LimitError) return jsonError(429, error.message);
     console.error("create session failed:", (error as Error).message);
     return jsonError(502, "Nie udało się rozpocząć rozmowy.");
+  }
+}
+
+/** The visitor's key when they may begin another conversation, "full" when they have reached their
+ *  own cap, null when there is nothing to count by (no database or no address). A database that
+ *  cannot answer never stops a conversation: the shared caps still hold. */
+async function visitorCheck(request: Request): Promise<string | "full" | null> {
+  const ip = ipOf(request);
+  if (!ip || !process.env.DATABASE_URL) return null;
+  const key = visitorKey(ip, config.sessionSecret());
+  try {
+    const starts = await startsOf(key);
+    after(() => forgetOldStarts().catch(() => {}));
+    return visitorFull(starts, { hour: config.sessionsPerVisitorHour(), day: config.sessionsPerVisitorDay() }) ? "full" : key;
+  } catch (error) {
+    console.error("visitor check failed:", (error as Error).message);
+    return null;
   }
 }

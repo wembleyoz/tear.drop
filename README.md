@@ -26,6 +26,8 @@ Ustawienia są w `.env.local` (nie trafia do gita). Zmienne opisuje tabela niże
 | `TEARDROP_SESSION_BUDGET_CENTS` | `20` | twardy limit kosztu jednej rozmowy w centach USD, pilnowany przez platformę |
 | `TEARDROP_SESSIONS_PER_HOUR` | `20` | nowe rozmowy w ostatniej godzinie (wszyscy odwiedzający razem) |
 | `TEARDROP_SESSIONS_PER_DAY` | `100` | nowe rozmowy w ostatnich 24 godzinach |
+| `TEARDROP_SESSIONS_PER_VISITOR_HOUR` | `5` | nowe rozmowy z jednego adresu IP w ostatniej godzinie |
+| `TEARDROP_SESSIONS_PER_VISITOR_DAY` | `12` | nowe rozmowy z jednego adresu IP w ostatnich 24 godzinach |
 | `TEARDROP_MAX_TURNS` | `40` | wiadomości w jednej rozmowie |
 | `TEARDROP_MAX_MESSAGE_CHARS` | `2000` | najdłuższa wiadomość |
 | `DATABASE_URL` | wymagana dla kont | Postgres na Neon przez pooler (host z `-pooler`); tego połączenia używa aplikacja |
@@ -109,6 +111,8 @@ npm test
 ```
 
 ### Licznik rozmów (kampanie)
+
+Ochrona limitów przed botami: `/api/session` przyjmuje tylko przeglądarkę potwierdzoną przez Vercel BotID (`instrumentation-client.ts`, `checkBotId()`; lokalnie zawsze przepuszcza). Każda trasa sprawdzana przez `checkBotId()` musi być na liście `protect`, inaczej każde żądanie wygląda na bota. Do tego limit na adres IP: tabela `session_starts` (migracja `0005`) trzyma tylko HMAC adresu z `TEARDROP_SESSION_SECRET` i czas, wpisy starsze niż doba są kasowane. Gdy baza nie odpowiada, limit na adres nie blokuje rozmowy (wspólne limity dalej działają).
 
 Tabela `conversation_days` (migracja `0004`) liczy rozpoczęte rozmowy: dzień (czas polski), `utm_source`, `utm_campaign` i liczba. Rozmowa powstaje dopiero przy pierwszej wiadomości, więc to liczba osób, które naprawdę napisały do Świadka. Nic tu nie wskazuje na osobę ani rozmowę, a liczby zostają także po usunięciu rozmów (niezapisane znikają u Anthropic po 7 dniach).
 
