@@ -804,7 +804,7 @@ button.day-tear[aria-expanded="true"] .drop { filter: drop-shadow(0 0 0.4rem #f0
   align-items: center;
   gap: 0.45rem;
   min-height: 12.5rem;
-  padding: 1.3rem 1rem 1.1rem;
+  padding: 1.3rem 1rem 2.2rem;
   text-align: center;
   color: #c9ad6e;
   background: #0b111a;
@@ -833,6 +833,11 @@ button.day-tear[aria-expanded="true"] .drop { filter: drop-shadow(0 0 0.4rem #f0
   font-size: 1.45rem;
   line-height: 1;
 }
+.mini-card .plate-sprig { width: 1rem; }
+.mini-card .plate-sprig.tl { top: 0.65rem; left: 0.65rem; }
+.mini-card .plate-sprig.tr { top: 0.65rem; right: 0.65rem; }
+.mini-card .plate-sprig.bl { bottom: 0.65rem; left: 0.65rem; }
+.mini-card .plate-sprig.br { bottom: 0.65rem; right: 0.65rem; }
 .mini-card .art { width: 4.6rem; height: auto; }
 .mini-card[data-group="script"] .art { width: 5.6rem; }
 .mini-card .title { margin-top: 0.35rem; font-family: var(--display); font-size: 0.84rem; letter-spacing: 0.12em; text-transform: uppercase; }

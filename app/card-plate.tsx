@@ -8,9 +8,10 @@ import { illustrationSrc, isLetterCard, SPRIG_PATHS } from "@/lib/card-plate";
 import type { CSSProperties } from "react";
 import type { UiCard } from "@/lib/deck";
 
-const CORNERS = ["tl", "tr", "bl", "br"] as const;
+export const CORNERS = ["tl", "tr", "bl", "br"] as const;
 
-function Sprig({ corner }: { corner: (typeof CORNERS)[number] }) {
+/** A sprig for one corner, drawn in the colour of the text around it. */
+export function Sprig({ corner }: { corner: (typeof CORNERS)[number] }) {
   return (
     <svg className={`plate-sprig ${corner}`} viewBox="-4 -80 60 84" aria-hidden="true">
       <g transform="rotate(-20)" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round">
