@@ -14,7 +14,7 @@ export const QUESTIONS: Question[] = [
   },
   {
     q: "W jaki sposób Teardrop pomaga zrozumieć siebie?",
-    a: "Teardrop nie jest kompasem, który wskazuje, dokąd masz iść. Jest żyroskopem, który pomaga Ci dostrzec, jak ustawiasz się wobec rzeczywistości.",
+    a: "Piszesz, z czym przychodzisz: sytuację, myśl albo uczucie. Świadek nie ocenia i nie doradza. Zadaje pytania, które pomagają Ci zobaczyć, co w tym jest naprawdę Twoje. Jeśli chcesz, karta podsuwa obraz, od którego można zacząć.\n\nGdy coś dostrzeżesz, Świadek może zaprosić Cię, żeby nazwać to jednym zdaniem. To zdanie zostaje jako łza i możesz do niego wrócić.",
   },
   {
     q: "Czy Teardrop jest tarotem?",

@@ -34,7 +34,6 @@ export default function Landing() {
         <Drop />
         <h1>Teardrop</h1>
         <p className="land-essence">{ESSENCE}</p>
-        <p className="land-lead">Przestrzeń rozmowy i wejrzenia.</p>
         <p className="land-witness">
           Teardrop nie mówi, kim jesteś.
           <br />
