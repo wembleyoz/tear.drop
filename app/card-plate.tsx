@@ -23,7 +23,7 @@ export function Sprig({ corner }: { corner: (typeof CORNERS)[number] }) {
   );
 }
 
-/** `compact` is the smaller card a conversation shows when a card comes to the person. */
+/** `compact` is the upright card (5:7) a conversation and the card of the day on /dni show. */
 export default function CardPlate({ card, compact }: { card: UiCard; compact?: boolean }) {
   // A long name (The Teardrop Bearer) is set smaller, so that it stays on one line.
   const fit = Math.min(1, 11 / card.title.length);

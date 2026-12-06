@@ -80,7 +80,7 @@ function Today({ day, tears, names }: { day: UiDay; tears: TearsByDay; names: Re
       <h2 id="today-heading" className="day-highlight-label">
         Dzisiaj · {sayCalendarDay(day.date)}
       </h2>
-      <CardPlate card={day.card} />
+      <CardPlate card={day.card} compact />
       <div className="day-highlight-actions">
         <Link href={TODAYS_CARD_HREF} className="talk">Porozmawiaj przy niej</Link>
         {button}
