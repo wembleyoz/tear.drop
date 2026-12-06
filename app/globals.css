@@ -803,37 +803,66 @@ button.day-tear[aria-expanded="true"] .drop { filter: drop-shadow(0 0 0.4rem #f0
 .land-actions .talk:hover, .land-actions .talk:focus-visible { border-color: var(--gold-soft); outline: none; }
 .day-highlight-actions .day-tear .drop { width: 1.1rem; }
 
-/* Talia: every card as a small arched window, tinted by its group. */
+/* Talia: every card small, in the author's template: dark ground, a thin gold frame, the letter in a circle. */
 .deck-group { max-width: 46rem; margin: 0 auto; }
 /* The space's word and sentence, quietly under the heading. */
 .deck-space { margin: -0.4rem 0 1.2rem; text-align: center; font-size: 0.98rem; color: var(--muted); }
 .deck-space em { font-family: var(--display); font-style: normal; color: var(--gold-soft); }
 .deck-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); gap: 0.8rem; margin: 0.6rem 0 0; padding: 0; list-style: none; }
 .mini-card {
-  --tint: #d8bd8426;
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.35rem;
-  padding: 1.3rem 0.8rem 1rem;
+  gap: 0.45rem;
+  min-height: 12.5rem;
+  padding: 1.3rem 1rem 1.1rem;
   text-align: center;
-  background: linear-gradient(175deg, var(--tint), transparent 75%), var(--glass);
-  border: 1px solid var(--gold-line);
-  border-radius: 5rem 5rem 1rem 1rem;
+  color: #c9ad6e;
+  background: #0b111a;
+  border: 1px solid #b39a6233;
+  border-radius: 0.8rem;
+  box-shadow: 0 0.6rem 1.6rem #00000047;
 }
-.mini-card[data-group="roots"] { --tint: #2b4bab5c; }
-.mini-card[data-group="flow"] { --tint: #2b7a9445; }
-.mini-card[data-group="void"] { --tint: #05040a80; }
-.mini-card[data-group="light"] { --tint: #a68a3a4d; }
-.mini-card[data-group="archetypes"] { --tint: #6d2f9c5c; }
-.mini-card[data-group="script"] { --tint: #96303f4d; }
-.mini-card .letter { font-family: var(--hebrew); font-size: 1.8rem; line-height: 1; color: var(--gold); text-shadow: 0 0 0.9rem #f0d79455; }
-.mini-card .title { margin-top: 0.2rem; font-family: var(--display); font-size: 0.82rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--parchment); }
-.mini-card .motto { font-style: italic; font-size: 0.92rem; line-height: 1.4; color: var(--muted); text-wrap: balance; }
+/* The thin gold frame, inside the edge as on the printed card. */
+.mini-card::before {
+  content: "";
+  position: absolute;
+  inset: 0.4rem;
+  border: 1px solid #b39a62;
+  border-radius: 0.55rem;
+  pointer-events: none;
+}
+.mini-card .letter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.6rem;
+  aspect-ratio: 1;
+  border: 1px solid #b39a62;
+  border-radius: 50%;
+  font-family: var(--hebrew);
+  font-size: 1.45rem;
+  line-height: 1;
+}
+.mini-card .title { margin-top: 0.35rem; font-family: var(--display); font-size: 0.84rem; letter-spacing: 0.12em; text-transform: uppercase; }
+/* The gold thread with its bead, between the name and the motto. */
+.mini-card .motto { position: relative; margin-top: 0.3rem; padding-top: 0.75rem; font-family: var(--display); font-size: 0.9rem; line-height: 1.4; color: #b9a26e; text-wrap: balance; }
+.mini-card .motto::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: calc(50% - 2.6rem);
+  width: 5.2rem;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #b39a62, transparent);
+}
+.mini-card .motto::after { content: ""; position: absolute; top: -1.5px; left: calc(50% - 2px); width: 4px; height: 4px; border-radius: 50%; background: #c9ad6e; }
 /* A card with the person's tears: a little more light, and a drop that opens them. */
 .deck-grid { grid-auto-flow: row dense; }
-.mini-card.has-tears { border-color: #d8bd8473; box-shadow: 0 0 1.4rem #f0d79414, inset 0 0 1.2rem #f0d7940d; }
-.card-tear { display: inline-flex; align-items: center; gap: 0.3rem; margin-top: 0.35rem; padding: 0.3rem 0.5rem; color: var(--gold-soft); background: none; border: 0; border-radius: 1rem; cursor: pointer; }
+.mini-card.has-tears { box-shadow: 0 0.6rem 1.6rem #00000047, 0 0 1.4rem #f0d79424; }
+.mini-card.has-tears::before { border-color: #d8bd84; }
+.card-tear { position: relative; display: inline-flex; align-items: center; gap: 0.3rem; margin-top: auto; padding: 0.3rem 0.5rem; color: var(--gold-soft); background: none; border: 0; border-radius: 1rem; cursor: pointer; }
 .card-tear:hover, .card-tear:focus-visible { background: #d8bd841f; outline: none; }
 .card-tear[aria-expanded="true"] .drop { filter: drop-shadow(0 0 0.4rem #f0d794aa); }
 .card-tear .drop { width: 0.95rem; }
