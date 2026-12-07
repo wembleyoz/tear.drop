@@ -11,16 +11,17 @@
 import useEmblaCarousel from "embla-carousel-react";
 import { useCallback, useEffect, useState, type KeyboardEvent } from "react";
 
-/** What this is comes first, for everyone, signed in or not; then directions of reflection. */
+/**
+ * Short, plain questions about the present, without gender, that do not assume a wound. Joy and
+ * waiting come first, so Teardrop does not open only on what is hard. What Teardrop is, the front
+ * page answers in its questions.
+ */
 const STARTERS = [
-  "Czym jest Teardrop?",
-  "Co jest we mnie prawdziwe?",
-  "Czego jeszcze w sobie nie rozumiem?",
-  "Co trudno mi przyjąć?",
+  "Czym się dziś cieszę?",
+  "Na co czekam?",
   "Co we mnie zamarzło?",
+  "Co trudno mi przyjąć?",
   "Co mogę już puścić?",
-  "Czy żyję w zgodzie ze sobą?",
-  "Chcę spojrzeć na siebie inaczej.",
 ];
 
 export default function Starters({ onPick }: { onPick: (text: string) => void }) {
