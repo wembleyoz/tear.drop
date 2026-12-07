@@ -1,6 +1,7 @@
 // The campaign a person came in by, read from the utm_source and utm_campaign of the address. Only
 // a short, plain tag is kept: anything else in the address is ignored, so a link cannot smuggle
-// personal data into the counts.
+// personal data into the counts. A Meta ad link without utm tags still carries fbclid: it counts as
+// "facebook", and its value is never read.
 
 export type Campaign = { source: string; campaign: string };
 
@@ -17,7 +18,7 @@ export function cleanTag(value: unknown): string {
 export function campaignIn(search: string): Campaign | null {
   const params = new URLSearchParams(search);
   const source = cleanTag(params.get("utm_source"));
-  if (!source) return null;
+  if (!source) return params.has("fbclid") ? { source: "facebook", campaign: "" } : null;
   return { source, campaign: cleanTag(params.get("utm_campaign")) };
 }
 

@@ -14,6 +14,15 @@ test("an address without utm_source names no campaign", () => {
   assert.equal(campaignIn(""), null);
 });
 
+test("a Meta ad link without utm tags counts as facebook, without the click id", () => {
+  assert.deepEqual(campaignIn("?fbclid=IwAR0abc123"), { source: "facebook", campaign: "" });
+  // utm tags, when the ad has them, say more and win.
+  assert.deepEqual(campaignIn("?utm_source=instagram&utm_campaign=zima&fbclid=IwAR0abc123"), {
+    source: "instagram",
+    campaign: "zima",
+  });
+});
+
 test("anything but a short plain tag is left out", () => {
   assert.equal(cleanTag("jan.kowalski@example.com"), "");
   assert.equal(cleanTag("ala ma kota"), "");

@@ -74,8 +74,8 @@ export default function PrivacyPage() {
             przeglądarki (sessionStorage).
           </li>
           <li>
-            Oznaczenie kampanii, z której przychodzisz, na przykład z reklamy (utm_source i utm_campaign z adresu), do
-            zamknięcia karty przeglądarki (sessionStorage).
+            Oznaczenie kampanii, z której przychodzisz, na przykład z reklamy (utm_source i utm_campaign z adresu, a przy
+            linku z reklamy Meta bez nich samo „facebook”), do zamknięcia karty przeglądarki (sessionStorage).
           </li>
           <li>Twoja zgoda na rozmowę: jej wersja i chwila udzielenia (localStorage).</li>
           <li>
