@@ -36,7 +36,7 @@ export default function Landing() {
       <section className="land-hero">
         <Drop />
         <h1>Teardrop</h1>
-        <p className="land-headline">Sztuka poznawania siebie.</p>
+        <p className="land-headline">Czy znasz to drżenie, gdy nagle coś w{" "}sobie rozpoznajesz?</p>
         <p className="land-essence">{ESSENCE}</p>
         <p className="land-what">
           Rozmowa ze Świadkiem, który poprzez pytania i symbolikę 74 kart pomaga Ci dostrzec siebie.
