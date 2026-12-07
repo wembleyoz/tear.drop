@@ -953,9 +953,6 @@ button.day-tear[aria-expanded="true"] .drop { filter: drop-shadow(0 0 0.4rem #f0
 .land-essence { margin: 0.8rem auto 0; max-width: 28rem; font-style: italic; font-size: 1.05rem; line-height: 1.5; color: var(--text); text-wrap: balance; }
 .land-what { margin: 1rem auto 0; max-width: 25rem; font-size: 0.98rem; line-height: 1.55; color: var(--muted); text-wrap: balance; }
 .land-hint { margin: 0; max-width: 22rem; font-size: 0.88rem; letter-spacing: 0.02em; color: var(--muted); }
-.land-draw { font-size: 0.95rem; color: var(--gold-soft); text-decoration: underline; text-decoration-color: #d8bd8466; text-underline-offset: 0.22em; }
-.land-draw:hover { text-decoration-color: currentColor; }
-.land-draw:focus-visible { outline: 1px solid var(--gold-soft); outline-offset: 3px; border-radius: 0.2rem; }
 .land-actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 1rem 1.4rem; margin-top: 1.8rem; }
 .land-actions .talk { padding: 0.6rem 1.5rem; font-size: 1.05rem; }
 .land-actions .more { color: var(--muted); }

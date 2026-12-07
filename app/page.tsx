@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ABOUT, DESCRIPTION, ESSENCE, SITE_URL } from "@/lib/site";
-import { CHAT_PATH, DRAW_HASH } from "./card-links";
+import { CHAT_PATH } from "./card-links";
 import BeforeYouEnter, { faqJsonLd } from "./before-you-enter";
 import Drop from "./drop";
 
 // The front page, a quiet room rather than a portal: few words and much space. Someone arriving from
 // an ad should know at once what this is and how to begin, on a phone without scrolling: a plain
 // headline, the essence, one sentence on what happens here, then the way in with its price (none).
-// A second, lighter way in lets a drawn card bring the question. No card of the day here: the
-// front page invites into the conversation, the cards wait inside it. The open text
+// One way in only, with no card of the day and no draw link: the front page invites into the
+// conversation, the cards wait inside it. The open text
 // explains little and names no Christian examples. What people ask before entering, where it comes from included, is
 // answered plainly but folded, in "Zanim wejdziesz".
 // Sections are parted by the same fading gold thread as the tears in the calendar.
@@ -44,7 +44,6 @@ export default function Landing() {
         <div className="land-actions land-choice">
           <Link href={CHAT_PATH} className="talk whisper">Rozpocznij rozmowę</Link>
           <p className="land-hint">Bezpłatnie · Bez zakładania konta</p>
-          <Link href={`${CHAT_PATH}#${DRAW_HASH}`} className="land-draw">lub niech karta Cię wybierze.</Link>
         </div>
       </section>
 
