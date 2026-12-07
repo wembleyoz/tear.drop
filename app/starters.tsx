@@ -22,6 +22,7 @@ const STARTERS = [
   "Co we mnie zamarzło?",
   "Co trudno mi przyjąć?",
   "Co mogę już puścić?",
+  "Co do mnie wraca?",
 ];
 
 export default function Starters({ onPick }: { onPick: (text: string) => void }) {
