@@ -2,6 +2,6 @@
   <title id="title">Resh</title>
   <desc id="desc">Głowa, Początek człowieka</desc>
   <g fill="none" stroke="#d8bd84" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M350 -7V417Q350 444 337.0 463.5Q324 483 280 483H61Q37 483 24.5 499.0Q12 515 12 555Q12 572 15.0 588.5Q18 605 26 647H53V644Q53 619 68.5 605.5Q84 592 104 592H281Q316 592 343.5 580.0Q371 568 388.0 538.0Q405 508 406 454L419 29Q397 7 365 -7Z" transform="translate(89.6850 133.0153) scale(0.140673 -0.140673)" fill="#d8bd84" stroke="none"/><path d="M101 150 H139" opacity="0.45"/><g transform="translate(66 116) scale(.45)"><path d="M95 202 V176 H64 V153 H46 L62 127 Q55 88 83 63 Q112 36 151 56 Q184 75 182 117 Q180 156 145 171 V202"/><circle cx="89" cy="111" r="3" fill="#d8bd84" stroke-width="0.1"/></g>
+    <path d="M350 -7V417Q350 444 337.0 463.5Q324 483 280 483H61Q37 483 24.5 499.0Q12 515 12 555Q12 572 15.0 588.5Q18 605 26 647H53V644Q53 619 68.5 605.5Q84 592 104 592H281Q316 592 343.5 580.0Q371 568 388.0 538.0Q405 508 406 454L419 29Q397 7 365 -7Z" transform="translate(89.6850 117.0153) scale(0.140673 -0.140673)" fill="#d8bd84" stroke="none"/><g transform="translate(120 181) scale(1.0000) translate(-117.35 -172.15)"><g transform="translate(66 116) scale(.45)"><path d="M95 202 V176 H64 V153 H46 L62 127 Q55 88 83 63 Q112 36 151 56 Q184 75 182 117 Q180 156 145 171 V202"/><circle cx="89" cy="111" r="3" fill="#d8bd84" stroke-width="0.1"/></g></g>
   </g>
 </svg>

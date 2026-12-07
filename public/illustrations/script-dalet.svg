@@ -2,6 +2,6 @@
   <title id="title">Dalet</title>
   <desc id="desc">Drzwi, Przejście</desc>
   <g fill="none" stroke="#d8bd84" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M320 -7V304Q320 371 327.0 414.0Q334 457 339 482V483H61Q38 483 25.0 499.0Q12 515 12 552Q12 572 15.0 591.0Q18 610 26 647H53V644Q53 620 66.5 606.0Q80 592 106 592H412Q429 592 435.5 585.0Q442 578 442 559V483H375L389 29Q367 7 335 -7Z" transform="translate(88.0673 133.0153) scale(0.140673 -0.140673)" fill="#d8bd84" stroke="none"/><path d="M101 150 H139" opacity="0.45"/><g transform="translate(66 116) scale(.45)"><path d="M58 199 V42 H182 V199 M76 194 V58 L155 76 V210Z"/><circle cx="137" cy="133" r="4" fill="#d8bd84" stroke-width="0.1"/></g>
+    <path d="M320 -7V304Q320 371 327.0 414.0Q334 457 339 482V483H61Q38 483 25.0 499.0Q12 515 12 552Q12 572 15.0 591.0Q18 610 26 647H53V644Q53 620 66.5 606.0Q80 592 106 592H412Q429 592 435.5 585.0Q442 578 442 559V483H375L389 29Q367 7 335 -7Z" transform="translate(88.0673 117.0153) scale(0.140673 -0.140673)" fill="#d8bd84" stroke="none"/><g transform="translate(120 181) scale(0.9259) translate(-120.00 -172.70)"><g transform="translate(66 116) scale(.45)"><path d="M58 199 V42 H182 V199 M76 194 V58 L155 76 V210Z"/><circle cx="137" cy="133" r="4" fill="#d8bd84" stroke-width="0.1"/></g></g>
   </g>
 </svg>
