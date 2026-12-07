@@ -945,20 +945,23 @@ button.day-tear[aria-expanded="true"] .drop { filter: drop-shadow(0 0 0.4rem #f0
 /* The front page: a quiet room. The name, the essence, much space, sections parted by a fading gold
    thread as in the calendar, and today's card as a single precious object in soft light. */
 /* main keeps its full width, so its scrollbar stays at the window's edge; the column is the sections. */
-.land { padding-top: clamp(2rem, 9vh, 6rem); padding-bottom: 4rem; text-align: center; }
+.land { padding-top: clamp(1.2rem, 5vh, 4.5rem); padding-bottom: 4rem; text-align: center; }
 .land > section { max-width: 34rem; margin-inline: auto; }
 .land .drop { width: 2rem; filter: drop-shadow(0 0 1.1rem #d8bd8438); }
 .land h1 { margin: 1.1rem auto 0; font-family: var(--display); font-weight: 400; font-size: 0.95rem; letter-spacing: 0.42em; text-indent: 0.42em; text-transform: uppercase; color: var(--gold-soft); }
-.land-essence { margin: 1.2rem auto 0; max-width: 32rem; font-family: var(--display); font-size: clamp(1.55rem, 4.6vw, 2.15rem); line-height: 1.3; color: var(--parchment); text-wrap: balance; }
-.land-witness { margin: 1.6rem auto 0; max-width: 28rem; font-style: italic; font-size: 1.08rem; line-height: 1.55; color: var(--text); }
-.land-choice { flex-direction: column; gap: 0.8rem; margin-top: 2.2rem; }
-.land-hint { margin: 0; max-width: 22rem; font-size: 0.92rem; color: var(--muted); text-wrap: balance; }
-.land-hero .today-card { margin-top: clamp(2rem, 6vh, 2.8rem); }
-/* Today's card on the front page: larger, alone, in a soft light of its own. */
+.land-headline { margin: 0.9rem auto 0; max-width: 32rem; font-family: var(--display); font-size: clamp(1.75rem, 6vw, 2.4rem); line-height: 1.2; color: var(--parchment); text-wrap: balance; }
+.land-essence { margin: 0.8rem auto 0; max-width: 28rem; font-style: italic; font-size: 1.05rem; line-height: 1.5; color: var(--text); text-wrap: balance; }
+.land-what { margin: 1rem auto 0; max-width: 25rem; font-size: 0.98rem; line-height: 1.55; color: var(--muted); text-wrap: balance; }
+.land-hint { margin: 0; max-width: 22rem; font-size: 0.88rem; letter-spacing: 0.02em; color: var(--muted); }
+.land-draw { font-size: 0.95rem; color: var(--gold-soft); text-decoration: underline; text-decoration-color: #d8bd8466; text-underline-offset: 0.22em; }
+.land-draw:hover { text-decoration-color: currentColor; }
+.land-draw:focus-visible { outline: 1px solid var(--gold-soft); outline-offset: 3px; border-radius: 0.2rem; }
 .land-actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 1rem 1.4rem; margin-top: 1.8rem; }
 .land-actions .talk { padding: 0.6rem 1.5rem; font-size: 1.05rem; }
 .land-actions .more { color: var(--muted); }
 .land-actions .more:hover { color: var(--gold-soft); }
+.land-actions.land-choice { flex-direction: column; gap: 0.55rem; margin-top: 1.5rem; }
+.land-choice .land-hint { margin-top: 0.15rem; }
 /* The way in on the front page: a drop of glass with a faint gold light of its own, breathing slowly. */
 .land-choice .whisper {
   display: inline-flex;

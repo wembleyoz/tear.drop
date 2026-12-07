@@ -4,8 +4,7 @@ import { cardForUi } from "@/lib/deck";
 import { TODAYS_CARD_HASH } from "./card-links";
 import MiniCardFace from "./mini-card";
 
-/** Today's card, as the deck shows it, as a way into a conversation at it: on the chat's own page,
- *  and on the front page, which passes the chat's address with the hash. */
+/** Today's card, as the deck shows it, as a way into a conversation at it, on the chat's own page. */
 export default async function TodaysCard({ href = `#${TODAYS_CARD_HASH}` }: { href?: string }) {
   await connection();
   const card = cardForUi(cardOfToday().card);
