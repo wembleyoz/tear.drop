@@ -12,11 +12,12 @@ import useEmblaCarousel from "embla-carousel-react";
 import { useCallback, useEffect, useState, type KeyboardEvent } from "react";
 
 /**
- * Short, plain questions about the present, without gender, that do not assume a wound. What holds
- * a person comes first, then joy and waiting, so Teardrop does not open only on what is hard. What
- * Teardrop is, the front page answers in its questions.
+ * Short, plain words about the present, without gender, that do not assume a wound. One statement
+ * opens the list, then what holds a person, joy and waiting, so Teardrop does not open only on what
+ * is hard. What Teardrop is, the front page answers in its questions.
  */
 const STARTERS = [
+  "Nie jestem tym, kim mnie widzą. Jestem kimś więcej.",
   "Na czym mogę się oprzeć?",
   "Czym się dziś cieszę?",
   "Na co czekam?",
