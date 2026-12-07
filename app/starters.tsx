@@ -17,6 +17,7 @@ const STARTERS = [
   "Co jest we mnie prawdziwe?",
   "Czego jeszcze w sobie nie rozumiem?",
   "Co trudno mi przyjąć?",
+  "Co we mnie zamarzło?",
   "Co mogę już puścić?",
   "Czy żyję w zgodzie ze sobą?",
   "Chcę spojrzeć na siebie inaczej.",
