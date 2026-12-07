@@ -33,6 +33,10 @@ export const QUESTIONS: Question[] = [
     a: "Teardrop czerpie inspirację z Ewangelii, mistyki chrześcijańskiej i symboliki hebrajskiej, ale nie wymaga przyjęcia żadnego światopoglądu. W talii znajdziesz również fragmenty Ewangelii, które możesz odczytywać duchowo, filozoficznie lub symbolicznie.\n\nNiezależnie od tego, w co wierzysz, jest tu miejsce dla Ciebie.",
   },
   {
+    q: "Czy Teardrop to medytacja?",
+    a: "Nie w sensie techniki: nie uczysz się tu oddechu ani skupienia. Teardrop jest bliższy temu, co różne tradycje kontemplacyjne znają jako nagłe rozpoznanie: w mistyce chrześcijańskiej, ale też na przykład w zenie, który nazywa je satori. Takiej chwili nie da się nikomu podać. Można tylko zrobić dla niej miejsce, i tym jest rozmowa ze Świadkiem.",
+  },
+  {
     q: "Dlaczego nie wybieram karty samodzielnie?",
     a: "Kartę losuje aplikacja. Jej symbol staje się punktem wyjścia do rozmowy, a nie odpowiedzią na Twoje pytania. To Ty odkrywasz, jakie znaczenie ma dla Ciebie.",
   },
