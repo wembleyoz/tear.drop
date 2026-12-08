@@ -7,7 +7,8 @@ import Drop from "./drop";
 
 // The front page, a quiet room rather than a portal: few words and much space. Someone arriving from
 // an ad should know at once what this is and how to begin, on a phone without scrolling: a plain
-// headline, the essence, one sentence on what happens here, then the way in with its price (none).
+// headline, the essence, one sentence on what happens here, then the way in. No word on price: "free"
+// makes people look for the catch. That question is answered in "Zanim wejdziesz".
 // One way in only, with no card of the day and no draw link: the front page invites into the
 // conversation, the cards wait inside it. The open text
 // explains little and names no Christian examples. What people ask before entering, where it comes from included, is
@@ -49,7 +50,7 @@ export default function Landing() {
         </p>
         <div className="land-actions land-choice">
           <Link href={CHAT_PATH} className="talk whisper">Porozmawiaj</Link>
-          <p className="land-hint">Bezpłatnie · Bez zakładania konta</p>
+          <p className="land-hint">Bez zakładania konta</p>
         </div>
       </section>
 
