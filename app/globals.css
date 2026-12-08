@@ -414,7 +414,29 @@ main {
 .records .card-light li + li::before { content: none; }
 .tear .more { display: inline-block; margin-top: 1.1rem; font-size: 0.95rem; color: var(--muted); }
 .tear .more:hover { color: var(--gold-soft); }
-.tear .meta, .record .meta { margin: 1.2rem 0 0.7rem; font-size: 0.92rem; color: var(--muted); }
+.tear .meta, /* The name with its pencil, and the field that takes its place while it is changed. */
+.called-row { display: flex; justify-content: center; align-items: center; gap: 0.35rem; margin: 0 0 0.3rem; }
+.called-row .called { margin: 0; }
+.rename-open { flex: none; display: grid; place-items: center; width: 2rem; height: 2rem; padding: 0; color: var(--muted); background: none; border: 1px solid transparent; border-radius: 50%; cursor: pointer; transition: color 0.3s, border-color 0.3s; }
+.rename-open:hover, .rename-open:focus-visible { color: var(--gold-soft); border-color: var(--gold-line); }
+.rename-open svg { width: 0.95rem; height: 0.95rem; }
+.rename { display: flex; flex-direction: column; align-items: center; gap: 0.6rem; max-width: 25rem; margin: 0 auto 0.5rem; }
+.rename input {
+  width: 100%;
+  padding: 0.6rem 1.1rem;
+  text-align: center;
+  font-family: var(--display);
+  font-size: 1.15rem;
+  color: var(--parchment);
+  background: #00000033;
+  border: 1px solid var(--glass-edge);
+  border-radius: 2rem;
+  box-shadow: inset 0 2px 6px #00000040;
+}
+.rename input:focus { border-color: var(--gold-soft); outline: none; box-shadow: 0 0 0 4px #d8bd8421; }
+.rename .problem { margin: 0; }
+.rename .problem:empty { display: none; }
+.record .meta { margin: 1.2rem 0 0.7rem; font-size: 0.92rem; color: var(--muted); }
 
 /* Pause: the screen dims and the input rests for a moment. */
 .veil { position: fixed; inset: 0; z-index: 5; background: #000; opacity: 0; pointer-events: none; transition: opacity 2.5s ease; }

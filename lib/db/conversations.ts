@@ -130,6 +130,20 @@ export async function conversationWriter(
   };
 }
 
+/** Gives one of this user's conversations the name the person chose, in place of any other. False
+ *  when there is no such conversation or consent to saving does not stand. */
+export async function renameConversation(userId: string, conversationId: string, title: string): Promise<boolean> {
+  const renamed = await whileConsented(userId, async (tx) => {
+    const rows = await tx
+      .update(conversations)
+      .set({ title: seal(title, titleContext(userId, conversationId)) })
+      .where(ownById(userId, conversationId))
+      .returning({ id: conversations.id });
+    return rows.length > 0;
+  });
+  return renamed ?? false;
+}
+
 const openTitle = (userId: string, conversationId: string, title: Sealed | null) =>
   title ? unseal(title, titleContext(userId, conversationId)) : null;
 

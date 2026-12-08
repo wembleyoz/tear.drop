@@ -1,6 +1,6 @@
 "use client";
 
-// A saved conversation, to read, with the way back into it and the way to delete it.
+// A saved conversation, to read, with its name to change, the way back into it and the way to delete it.
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -12,6 +12,7 @@ import { sayDayAndTime } from "../../dates";
 import { requestDeletion, useAccountRecord } from "../../use-account-record";
 import SignedIn from "../signed-in";
 import Continue from "./continue";
+import Title from "./title";
 
 export default function Preview({ id }: { id: string }) {
   return (
@@ -22,7 +23,7 @@ export default function Preview({ id }: { id: string }) {
 }
 
 function Transcript({ id }: { id: string }) {
-  const { data, missing, problem, retry } = useAccountRecord<ConversationDetail>(
+  const { data, missing, problem, retry, change } = useAccountRecord<ConversationDetail>(
     `/api/conversations/${encodeURIComponent(id)}`,
   );
   const router = useRouter();
@@ -53,7 +54,7 @@ function Transcript({ id }: { id: string }) {
   if (!data) return <p className="lead">Chwila…</p>;
   return (
     <>
-      {data.title && <h2 className="called">{data.title}</h2>}
+      <Title id={id} title={data.title} onRenamed={(title) => change({ ...data, title })} />
       <p className="lead">{sayDayAndTime(data.at)}</p>
       <div className="transcript">
         {data.items.map((item, i) => (
