@@ -4,8 +4,10 @@
 // person who does not believe is as natural a guest as the one who does. Native <details>, so it
 // works without JavaScript and with a keyboard; the opening is animated in CSS where the browser can.
 
+import Link from "next/link";
+
 /** An answer may have several paragraphs, parted by an empty line. */
-type Question = { q: string; a: string };
+type Question = { q: string; a: string; more?: { href: string; label: string } };
 
 export const QUESTIONS: Question[] = [
   {
@@ -21,12 +23,8 @@ export const QUESTIONS: Question[] = [
     a: "Nie. Teardrop nie służy do wróżenia ani przewidywania przyszłości. Karty są symbolami, które otwierają przestrzeń do refleksji nad teraźniejszością.",
   },
   {
-    q: "Kim jest Świadek?",
-    a: "Świadek to lustro, które towarzyszy Ci w rozmowie. Jest układem odniesienia, który pozwala spojrzeć na własną interpretację z innej perspektywy. Nie mówi, kim jesteś, nie osądza i nie narzuca znaczeń. Pomaga Ci dostrzec siebie.",
-  },
-  {
-    q: "Dlaczego rozmowę prowadzi AI?",
-    a: "AI jest tu układem odniesienia, który pozwala spojrzeć na własną interpretację z innej perspektywy. Znaczenie nadal należy do Ciebie.",
+    q: "Kim jest Świadek i dlaczego jest sztuczną inteligencją?",
+    a: "Świadek jest technologicznym żyroskopem do interpretowania rzeczywistości. Nie wskazuje Ci kierunku, lecz daje dodatkowy punkt odniesienia, dzięki któremu możesz spojrzeć na własne doświadczenia z innej perspektywy.\n\nNie mówi, kim jesteś. Nie rozstrzyga, co jest prawdą. Może się mylić.\n\nPomaga Ci dostrzec siebie. Rozpoznanie należy do Ciebie.",
   },
   {
     q: "Czy Teardrop jest aplikacją religijną?",
@@ -49,12 +47,13 @@ export const QUESTIONS: Question[] = [
     a: "Nie. Teardrop jest przestrzenią kontemplacji i autorefleksji, a nie narzędziem diagnostycznym ani formą profesjonalnej pomocy psychologicznej.",
   },
   {
-    q: "Czy korzystanie z Teardrop jest bezpłatne?",
-    a: "Tak. Rozmowa, karty i zapis łez nic nie kosztują.",
+    q: "Czy Teardrop jest bezpłatne i czy muszę zakładać konto?",
+    a: "Rozmowa, karty i zapis łez nic nie kosztują. Konto nie jest potrzebne: bez niego Twoje łzy zostają w tej przeglądarce. Konto pozwala zachować rozmowy i łzy na dłużej i mieć je na każdym urządzeniu.",
   },
   {
-    q: "Czy muszę zakładać konto?",
-    a: "Nie. Możesz rozmawiać bez konta, a Twoje łzy zostają wtedy w tej przeglądarce. Konto pozwala zachować rozmowy i łzy na dłużej i mieć je na każdym urządzeniu.",
+    q: "Czy moje rozmowy są prywatne?",
+    a: "Rozmowę prowadzi model Claude firmy Anthropic, więc Twoje wiadomości trafiają do Anthropic. Według Anthropic nie służą do trenowania modeli bez wyraźnego pozwolenia.\n\nBez konta strona usuwa rozmowę po 7 dniach, a łzy zostają tylko w Twojej przeglądarce. Z kontem rozmowy i łzy są zapisywane tylko za Twoją wyraźną zgodą, zaszyfrowane, w bazie w Unii Europejskiej. Możesz je w każdej chwili usunąć. Prowadzący stronę ma klucz, więc technicznie mógłby je odczytać.\n\nStatystyki odwiedzin nie obejmują treści rozmów ani łez. Nie ma tu reklam.",
+    more: { href: "/prywatnosc", label: "Więcej o prywatności" },
   },
 ];
 
@@ -76,7 +75,7 @@ export default function BeforeYouEnter() {
       <h2 id="land-before" className="land-label">Zanim wejdziesz</h2>
       <p className="before-lead">Najczęściej zadawane pytania.</p>
       <div className="faq">
-        {QUESTIONS.map(({ q, a }) => (
+        {QUESTIONS.map(({ q, a, more }) => (
           <details key={q}>
             <summary>
               <span>{q}</span>
@@ -85,6 +84,11 @@ export default function BeforeYouEnter() {
               {a.split("\n\n").map((paragraph, i) => (
                 <p key={i}>{paragraph}</p>
               ))}
+              {more && (
+                <p>
+                  <Link href={more.href}>{more.label}</Link>
+                </p>
+              )}
             </div>
           </details>
         ))}
