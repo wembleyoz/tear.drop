@@ -13,7 +13,7 @@ import Drop from "./drop";
 // conversation, the cards wait inside it. The open text
 // explains little and names no Christian examples. What people ask before entering, where it comes from included, is
 // answered plainly but folded, in "Zanim wejdziesz".
-// After the hero: where Teardrop comes from ("Rozpoznanie"), what a conversation is like
+// After the hero: what Teardrop is about ("Rozpoznanie"), what a conversation is like
 // ("Spotkanie"), the questions, the invitation.
 // Sections are parted by the same fading gold thread as the tears in the calendar.
 
@@ -52,19 +52,16 @@ export default function Landing() {
 
       <div className="thread" aria-hidden="true" />
 
-      {/* Where Teardrop comes from: the moment of recognition, which may come with silence, trembling
-          or a tear. None of them is asked of the person, nor promised. */}
+      {/* What Teardrop is about: the moment of recognition, and why a truth one recognises oneself is
+          not the same as one given by somebody else. */}
       <section className="land-section land-recognition" aria-labelledby="land-recognition">
         <h2 id="land-recognition" className="land-label">Rozpoznanie</h2>
         <p className="land-say">
-          Są rzeczy, które wiemy od lat. A jednak dopiero pewnego dnia naprawdę je rozumiemy.
+          Prawda podana przez kogoś działa jak opinia, z którą można się kłócić.
+          <br />
+          <strong>Prawda rozpoznana samemu porusza.</strong>
         </p>
-        <p>Czasem takiej chwili towarzyszy cisza. Czasem drżenie. Czasem łza.</p>
-        <p>
-          Nie dlatego, że dowiadujemy się czegoś nowego, ale dlatego, że zaczynamy inaczej rozumieć własne
-          doświadczenie.
-        </p>
-        <p className="land-origin">Z fascynacji tą chwilą powstał Teardrop.</p>
+        <p className="land-origin">O tym jest Teardrop.</p>
       </section>
 
       <div className="thread" aria-hidden="true" />
@@ -74,7 +71,7 @@ export default function Landing() {
       <section className="land-section land-meeting" aria-labelledby="land-meeting">
         <h2 id="land-meeting" className="land-label">Spotkanie</h2>
         <p className="land-say">Nie musisz wiedzieć, od czego zacząć.</p>
-        <p>Możesz przyjść z myślą, pytaniem, radością, wątpliwością albo zwykłą ciekawością.</p>
+        <p>Wystarczy, że przyjdziesz z intencją.</p>
         <p className="land-say land-roles">
           Karta otwiera pytanie.
           <br />
