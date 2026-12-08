@@ -5,11 +5,11 @@
 // about oneself as much as for hard moments. The person is invited to discover, not to fix oneself.
 // A starter only fills the input: the person can still change it before sending.
 //
-// Four at a time, each on its own line and read whole: many who come are over 65, and a carousel
-// that has to be swiped sideways, with the first line cut off, hid the way in. "Inne podpowiedzi"
-// shows the next four.
+// A carousel on Embla, the engine of shadcn's Carousel: swiped on a phone, dragged with a mouse,
+// moved with the arrows or the keyboard's arrow keys. It never moves by itself.
 
-import { useState } from "react";
+import useEmblaCarousel from "embla-carousel-react";
+import { useCallback, useEffect, useState, type KeyboardEvent } from "react";
 
 /**
  * Short, plain words about the present, without gender, that do not assume a wound. One statement
@@ -27,29 +27,61 @@ const STARTERS = [
   "Co do mnie wraca?",
 ];
 
-const AT_ONCE = 4;
-const PAGES = Math.ceil(STARTERS.length / AT_ONCE);
-
 export default function Starters({ onPick }: { onPick: (text: string) => void }) {
-  const [page, setPage] = useState(0);
-  const shown = STARTERS.slice(page * AT_ONCE, page * AT_ONCE + AT_ONCE);
+  const [viewport, embla] = useEmblaCarousel({ align: "start", dragFree: true, containScroll: "trimSnaps" });
+  const [canPrev, setCanPrev] = useState(false);
+  const [canNext, setCanNext] = useState(false);
+
+  const update = useCallback(() => {
+    setCanPrev(embla?.canScrollPrev() ?? false);
+    setCanNext(embla?.canScrollNext() ?? false);
+  }, [embla]);
+
+  useEffect(() => {
+    if (!embla) return;
+    update();
+    embla.on("select", update).on("reInit", update).on("scroll", update);
+    return () => {
+      embla.off("select", update).off("reInit", update).off("scroll", update);
+    };
+  }, [embla, update]);
+
+  const onKeyDown = (e: KeyboardEvent) => {
+    if (e.key === "ArrowLeft") embla?.scrollPrev();
+    else if (e.key === "ArrowRight") embla?.scrollNext();
+  };
 
   return (
-    <nav className="starters" aria-label="Jak zacząć">
-      <ul>
-        {shown.map((text) => (
-          <li key={text}>
-            <button type="button" className="starter" onClick={() => onPick(text)}>
-              {text}
-            </button>
-          </li>
-        ))}
-      </ul>
-      {PAGES > 1 && (
-        <button type="button" className="starters-more" onClick={() => setPage((page + 1) % PAGES)}>
-          Inne podpowiedzi
-        </button>
-      )}
+    <nav className="starters" aria-label="Jak zacząć" onKeyDown={onKeyDown}>
+      <button
+        type="button"
+        className="starters-arrow prev"
+        aria-label="Wcześniejsze podpowiedzi"
+        onClick={() => embla?.scrollPrev()}
+        disabled={!canPrev}
+      >
+        ‹
+      </button>
+      <div className={`starters-viewport${canPrev ? " fade-start" : ""}${canNext ? " fade-end" : ""}`} ref={viewport}>
+        <ul>
+          {STARTERS.map((text) => (
+            <li key={text}>
+              <button type="button" className="starter" onClick={() => onPick(text)}>
+                {text}
+              </button>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <button
+        type="button"
+        className="starters-arrow next"
+        aria-label="Dalsze podpowiedzi"
+        onClick={() => embla?.scrollNext()}
+        disabled={!canNext}
+      >
+        ›
+      </button>
     </nav>
   );
 }

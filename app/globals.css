@@ -688,26 +688,51 @@ html::-webkit-scrollbar-thumb, .entries::-webkit-scrollbar-thumb { background: #
 
 /* Conversation starters: one quiet row above the input, a carousel moved by hand (swipe, drag,
    arrows), never by itself. */
-/* Starters: four at a time, each whole on its own line, large enough to read and to tap. */
-.starters { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; width: calc(100% - 1.4rem); max-width: 30rem; margin: 0 auto; padding: 0.3rem 0 0.2rem; }
-.starters ul { display: flex; flex-direction: column; gap: 0.5rem; width: 100%; margin: 0; padding: 0; list-style: none; }
+.starters { display: flex; align-items: center; gap: 0.3rem; width: 100%; max-width: 42rem; margin: 0 auto; padding: 0.3rem 0.4rem 0.1rem; }
+.starters-viewport { flex: 1; min-width: 0; overflow: hidden; cursor: grab; }
+.starters-viewport:active { cursor: grabbing; }
+.starters-viewport.fade-start { mask-image: linear-gradient(90deg, transparent, #000 1.2rem); }
+.starters-viewport.fade-end { mask-image: linear-gradient(90deg, #000 calc(100% - 1.2rem), transparent); }
+.starters-viewport.fade-start.fade-end { mask-image: linear-gradient(90deg, transparent, #000 1.2rem calc(100% - 1.2rem), transparent); }
+.starters ul { display: flex; gap: 0.5rem; margin: 0; padding: 0.1rem 0; list-style: none; touch-action: pan-y pinch-zoom; }
+.starters li { flex: none; }
 .starter {
-  width: 100%;
-  min-height: 2.9rem;
-  padding: 0.55rem 1.1rem;
+  padding: 0.4rem 1rem;
   font: inherit;
-  font-size: 1.08rem;
-  line-height: 1.35;
-  text-align: left;
-  color: var(--text);
+  font-size: 0.95rem;
+  white-space: nowrap;
+  color: var(--muted);
   background: #ffffff0a;
   border: 1px solid var(--glass-edge);
-  border-radius: 1.4rem;
+  border-radius: 2rem;
   cursor: pointer;
+  user-select: none;
   transition: color 0.3s, border-color 0.3s;
 }
 .starter:hover, .starter:focus-visible { color: var(--gold-soft); border-color: var(--gold-line); outline: none; }
-.starters-more { padding: 0.4rem 0.8rem; font: inherit; font-size: 1rem; color: var(--gold-soft); background: none; border: 0; text-decoration: underline; text-underline-offset: 0.22em; text-decoration-thickness: 1px; cursor: pointer; }
+.starters-arrow {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0 0 0.15rem;
+  font: inherit;
+  font-size: 1.35rem;
+  line-height: 1;
+  color: var(--gold-soft);
+  background: #ffffff0a;
+  border: 1px solid var(--gold-line);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: opacity 0.3s, border-color 0.3s;
+}
+.starters-arrow:hover:not(:disabled), .starters-arrow:focus-visible { border-color: var(--gold-soft); outline: none; }
+.starters-arrow:disabled { opacity: 0; cursor: default; }
+/* On a touch screen the finger is enough: no arrows. */
+@media (hover: none) and (pointer: coarse) {
+  .starters-arrow { display: none; }
+}
 @media (prefers-reduced-motion: no-preference) {
   .starters { animation: arrive 1.6s ease-out; }
 }
