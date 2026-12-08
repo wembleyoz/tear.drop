@@ -5,6 +5,9 @@ Działa na produkcji: [www.teardrop.in](https://www.teardrop.in)
 
 ![Teardrop](public/og.png)
 
+> Prawda podana przez kogoś działa jak opinia, z którą można się kłócić.
+> **Prawda rozpoznana samemu porusza.**
+
 Teardrop pomaga człowiekowi zobaczyć coś prawdziwego o sobie, zamiast mu to mówić. Świadek (agent na Claude) nie ocenia i nie doradza: zadaje jedno pytanie naraz, czasem zatrzymuje rozmowę pauzą, a gdy człowiek coś rozpozna, zaprasza go, żeby ujął to w jedno własne zdanie. To zdanie zostaje zapisane jako „łza”, razem z kartą, przy której powstało.
 
 To repozytorium zawiera aplikację webową: Next.js na Vercelu, Postgres na Neon i agenta w Claude Managed Agents. Definicja agenta (prompt, narzędzia) i zestaw testów rozmów leżą w osobnym, prywatnym repozytorium, bo są sercem produktu.
@@ -130,11 +133,11 @@ Budżet na pojedynczą sesję jest ustawiony w samym API, więc żadna rozmowa g
 **5. Karta dnia deterministyczna, bez bazy.**
 Ta sama karta dla wszystkich do północy czasu polskiego, wyliczana z sekretnego ziarna i daty (`lib/daily.ts`). Nie wymaga żadnej tabeli ani crona, a cały kalendarz jest powtarzalny.
 
-**6. Licznik kampanii bez danych osobowych.**
-`conversation_days` trzyma tylko dzień, źródło, kampanię i liczbę. Link z reklamy Meta bez znaczników `utm` liczy się jako „facebook” po samej obecności `fbclid`, którego wartość nie jest nigdzie zapisywana.
+**6. Liczniki kampanii i lejka bez danych osobowych.**
+`conversation_days` trzyma tylko dzień, źródło, kampanię i liczbę. Link z reklamy Meta bez znaczników `utm` liczy się jako „facebook” po samej obecności `fbclid`, którego wartość nie jest nigdzie zapisywana. `chat_steps` to dzienne sumy kroków w drodze do rozmowy: pytanie o zgodę pokazane, odłożone, przyjęte, pierwsza wiadomość, pierwsza odpowiedź Świadka, błąd i odmowa startu. Same liczby, więc widać, na którym kroku ludzie odpadają, bez śledzenia nikogo.
 
 **7. Świadomie odłożone.**
-Wersja angielska (prompt wymaga osobnego dopracowania tonu), wielojęzyczna talia, rozbudowana analityka lejka i własny serwer SMTP do kodów logowania.
+Wersja angielska (prompt wymaga osobnego dopracowania tonu) i wielojęzyczna talia.
 
 ## Bezpieczeństwo i prywatność
 
@@ -181,6 +184,11 @@ erDiagram
     date day
     string source
     string campaign
+    int count
+  }
+  CHAT_STEPS {
+    date day
+    string step "zgoda, pierwsza wiadomość, odpowiedź, błąd"
     int count
   }
   SESSION_STARTS {

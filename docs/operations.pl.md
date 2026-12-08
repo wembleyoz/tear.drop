@@ -133,6 +133,12 @@ Suma dzienna, bez podziału na kampanie:
 select day, sum(count) as rozmowy from conversation_days group by day order by day desc;
 ```
 
+Tabela `chat_steps` (migracja `0006`) liczy dziennie kroki w drodze do rozmowy, też bez niczego, co wskazuje na osobę. Przeglądarka zgłasza przez `/api/step`: `consent-shown`, `consent-later`, `consent-given` (pytanie o zgodę pokazane, odłożone, przyjęte), `first-message` (pierwsza wiadomość nowej rozmowy), `first-reply` (przyszła pierwsza odpowiedź Świadka) i `chat-error` (błąd w rozmowie). Serwer dopisuje `refused-bot` i `refused-cap`, gdy odmówi startu. Nowy krok trzeba dopisać w `lib/db/chat-steps.ts`, a strona prywatności musi go wymieniać.
+
+```sql
+select day, step, count from chat_steps order by day desc, step;
+```
+
 ### Trusted domains
 
 Neon Auth przyjmuje logowanie tylko z dozwolonych adresów. Localhost jest dozwolony na gałęzi `dev`. Każdy adres podglądu na Vercelu trzeba dodać osobno, dokładnie, na gałęzi, której używa ten podgląd:
@@ -177,7 +183,23 @@ Migracje na `main` (dopiero tuż przed wdrożeniem, świadomie; zmienna z polece
 DATABASE_URL_UNPOOLED="$(neon connection-string main --project-id steep-poetry-90864965)" npm run db:migrate
 ```
 
-W konsoli Neon (Settings, Better Auth) trzeba jeszcze ustawić własny serwer SMTP i nazwę aplikacji `Teardrop`. Wspólny nadawca `auth@mail.myneon.app` ma niskie limity i służy do prób. Zmienne dla Vercela (produkcja: gałąź `main`) dodaje się przez `vercel env add`.
+Kody logowania na `main` wysyła od 8.12.2026 własny serwer SMTP: `smtpout.secureserver.net`, port 465, konto `hello@teardrop.in` (GoDaddy), nadawca „Teardrop”. Domena ma SPF, DKIM i DMARC. Hasło wpisuje się tylko w ukrytym polu, nigdy w poleceniu ani w repozytorium. Sprawdzenie i wiadomość próbna:
+
+```bash
+neon neon-auth config email-provider get --project-id steep-poetry-90864965 --branch main
+```
+
+```bash
+neon neon-auth config email-provider test --project-id steep-poetry-90864965 --branch main --recipient-email hello@teardrop.in
+```
+
+Gdy kody przestaną dochodzić, to polecenie przywraca wspólnego nadawcę Neon (`auth@mail.myneon.app`, niskie limity, dobry do prób):
+
+```bash
+neon neon-auth config email-provider update --project-id steep-poetry-90864965 --branch main --type shared
+```
+
+Zmienne dla Vercela (produkcja: gałąź `main`) dodaje się przez `vercel env add`.
 
 ## Wygląd
 
