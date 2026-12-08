@@ -45,7 +45,7 @@ function TearsFor() {
       <p className="lead">
         {error
           ? "Nie udało się sprawdzić logowania. Poniżej łzy z tej przeglądarki."
-          : "To łzy z tej przeglądarki. Po zalogowaniu można je zachować na koncie i mieć je także na innych urządzeniach."}
+          : "Te łzy są tylko w tej przeglądarce. Po zalogowaniu możesz je mieć na każdym urządzeniu."}
       </p>
       <p>
         <Link href="/logowanie">Zaloguj</Link>
