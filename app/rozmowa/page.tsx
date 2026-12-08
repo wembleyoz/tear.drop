@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 };
 
 // No card of the day here: on a phone it took half the screen and drew the eye away from the first
-// message. The day's card lives on /dni, and the Witness still brings it when someone asks for it.
+// message. The day's card lives on /karta-dnia, and the Witness still brings it when someone asks for it.
 export default function ConversationPage() {
   return (
     <Chat

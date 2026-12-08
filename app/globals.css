@@ -710,7 +710,7 @@ html::-webkit-scrollbar-thumb, .entries::-webkit-scrollbar-thumb { background: #
   .starters { animation: arrive 1.6s ease-out; }
 }
 
-/* Karty dni: one row per day, newest first, a drop where a tear was kept. */
+/* Karta dnia: one row per day, newest first, a drop where a tear was kept. */
 .days { max-width: 34rem; margin: 0 auto; text-align: left; }
 .days .section { text-align: center; }
 .days ol { list-style: none; margin: 0; padding: 0; }
@@ -942,15 +942,12 @@ button.day-tear[aria-expanded="true"] .drop { filter: drop-shadow(0 0 0.4rem #f0
 .land .drop { width: 2rem; filter: drop-shadow(0 0 1.1rem #d8bd8438); }
 .land h1 { margin: 1.1rem auto 0; font-family: var(--display); font-weight: 400; font-size: 0.95rem; letter-spacing: 0.42em; text-indent: 0.42em; text-transform: uppercase; color: var(--gold-soft); }
 .land-essence { margin: 0.8rem auto 0; max-width: 28rem; font-style: italic; font-size: 1.05rem; line-height: 1.5; color: var(--text); text-wrap: balance; }
-.land-lead { margin: 1rem auto 0; max-width: 28rem; color: var(--muted); text-wrap: pretty; }
 .land-witness { margin: 1.4rem auto 0; max-width: 28rem; font-family: var(--display); font-size: clamp(1.3rem, 4.6vw, 1.6rem); line-height: 1.35; color: var(--parchment); text-wrap: balance; }
-.land-hint { margin: 0; max-width: 22rem; font-size: 0.88rem; letter-spacing: 0.02em; color: var(--muted); }
 .land-actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 1rem 1.4rem; margin-top: 1.8rem; }
 .land-actions .talk { padding: 0.6rem 1.5rem; font-size: 1.05rem; }
 .land-actions .more { color: var(--muted); }
 .land-actions .more:hover { color: var(--gold-soft); }
 .land-actions.land-choice { flex-direction: column; gap: 0.55rem; margin-top: 1.5rem; }
-.land-choice .land-hint { margin-top: 0.15rem; }
 /* The way in on the front page: a drop of glass with a faint gold light of its own, breathing slowly. */
 .land-choice .whisper {
   display: inline-flex;
@@ -983,6 +980,7 @@ button.day-tear[aria-expanded="true"] .drop { filter: drop-shadow(0 0 0.4rem #f0
 .land-own .land-say strong { font-weight: 400; -webkit-text-stroke: 0.035em currentColor; }
 .land-section a { color: var(--gold-soft); }
 .land-end .land-actions { margin-top: 1.4rem; }
+.land-actions.land-stack { flex-direction: column; gap: 0.9rem; }
 .land-section .land-note { font-size: 0.85rem; margin-top: 2rem; }
 .land-footer { display: flex; flex-direction: column; align-items: center; gap: 1.2rem; margin-top: 3rem; }
 /* The deck and the calendar, small at the foot: reachable, not in the way down to the questions. */

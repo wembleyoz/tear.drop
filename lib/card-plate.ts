@@ -1,5 +1,5 @@
 // The author's card template, shared by the picture of a card (card-image.tsx) and the card of the
-// day on /dni (app/card-plate.tsx): a dark ground, a thin gold frame and a sprig in each corner.
+// day on /karta-dnia (app/card-plate.tsx): a dark ground, a thin gold frame and a sprig in each corner.
 
 export const PLATE = { ink: "#0b111a", gold: "#c9ad6e", line: "#b39a62", dim: "#8f7c52" };
 

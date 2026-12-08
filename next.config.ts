@@ -10,6 +10,10 @@ const nextConfig: NextConfig = {
     "/card/[id]/image": ["./public/illustrations/*.svg"],
     "/card/today/image": ["./public/illustrations/*.svg"],
   },
+  // The calendar of day cards moved from /dni to /karta-dnia on 2026-12-08; old links keep working.
+  async redirects() {
+    return [{ source: "/dni", destination: "/karta-dnia", permanent: true }];
+  },
   async headers() {
     return [
       {

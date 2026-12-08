@@ -117,9 +117,9 @@ export function MenuLinks() {
         </NavLink>
       )}
       <div className="links-sep" aria-hidden="true" />
-      <NavLink href="/dni">
+      <NavLink href="/karta-dnia">
         <CalendarDays aria-hidden="true" />
-        Karty dni
+        Karta dnia
       </NavLink>
       <NavLink href="/talia">
         <Layers aria-hidden="true" />

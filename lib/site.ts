@@ -5,7 +5,7 @@ export const SITE_URL = "https://www.teardrop.in";
 
 /** The immutable essence of Teardrop. */
 export const ESSENCE =
-  "Łza, która nie płynie z bólu, a z rozpoznania prawdy.";
+  "Łza, która nie płynie z bólu, a z rozpoznania.";
 
 /** The purpose of Teardrop, beyond its mechanics. */
 export const ABOUT =

@@ -43,14 +43,8 @@ export default function Landing() {
           <br />
           Pomaga Ci dostrzec siebie.
         </p>
-        <p className="land-lead">
-          Przestrzeń rozmowy i wejrzenia.
-          <br />
-          Towarzyszą jej 74 karty.
-        </p>
         <div className="land-actions land-choice">
           <Link href={CHAT_PATH} className="talk whisper">Porozmawiaj</Link>
-          <p className="land-hint">Bez zakładania konta</p>
         </div>
       </section>
 
@@ -78,8 +72,10 @@ export default function Landing() {
           <br />
           Wystarczy, że rozpoznasz jedno.
         </p>
-        <div className="land-actions">
+        <div className="land-actions land-stack">
           <Link href={CHAT_PATH} className="talk">Z czym przychodzisz?</Link>
+          {/* /logowanie creates the account at the first sign-in. */}
+          <Link href="/logowanie" className="more">Załóż konto</Link>
         </div>
         <p className="land-note">
           Świadek jest sztuczną inteligencją, nie człowiekiem. Nie zastępuje profesjonalnego wsparcia. W kryzysie:{" "}
@@ -89,7 +85,7 @@ export default function Landing() {
 
       <footer className="land-footer">
         <p className="land-more">
-          <Link href="/talia">Talia</Link> · <Link href="/dni">Karty dni</Link>
+          <Link href="/talia">Talia</Link> · <Link href="/karta-dnia">Karta dnia</Link>
         </p>
         {/* The odpalone.pl badge, in the form the directory asks for, on the front page only. */}
         {/* eslint-disable-next-line @next/next/no-img-element */}

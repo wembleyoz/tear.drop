@@ -7,20 +7,19 @@ import { cardNames } from "@/lib/deck";
 import Days from "./days";
 
 export const metadata: Metadata = {
-  title: "Karty dni",
+  title: "Karta dnia",
   description:
     "Karta dnia Teardrop: jedna karta dla wszystkich, od północy do północy czasu polskiego, i karty minionych dni.",
-  alternates: { canonical: "/dni" },
+  alternates: { canonical: "/karta-dnia" },
 };
 
 export default function DaysPage() {
   return (
     <main className="page">
-      <h1>Karty dni</h1>
+      <h1>Karta dnia</h1>
       <div className="divider short" aria-hidden="true" />
       <p className="lead">
-        Każdego dnia na stole leży jedna karta, ta sama dla wszystkich do północy. Talia idzie po kolei przez
-        wszystkie 52 karty, zanim któraś wróci.
+        Każdego dnia na stole leży jedna karta, ta sama dla wszystkich do północy.
       </p>
       <Suspense fallback={<p className="lead">Chwila…</p>}>
         <DaysSoFar />
