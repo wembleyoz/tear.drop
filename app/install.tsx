@@ -34,6 +34,10 @@ const subscribe = (l: () => void) => {
 
 type State = "hidden" | "prompt" | "ios" | "other";
 
+// Safari on iOS, as the author checked it: Share sits in the address bar, and the item is lower in the
+// sheet, so the person has to scroll to it.
+const IOS_STEPS = "„Udostępnij” w pasku adresu, przewiń w dół i wybierz „Dodaj do ekranu głównego”.";
+
 function current(): State {
   const standalone =
     window.matchMedia("(display-mode: standalone)").matches ||
@@ -73,8 +77,8 @@ export default function Install() {
       {help && (
         <p className="install-help">
           {state === "ios"
-            ? "W Safari stuknij Udostępnij, a potem „Do ekranu początkowego”. Teardrop otworzy się wtedy jak aplikacja."
-            : "Otwórz menu przeglądarki i wybierz „Zainstaluj aplikację” albo „Dodaj do ekranu głównego”. Na iPhonie zrób to w Safari."}
+            ? `W Safari stuknij ${IOS_STEPS} Teardrop otworzy się wtedy jak aplikacja.`
+            : `Otwórz menu przeglądarki i wybierz „Zainstaluj aplikację” albo „Dodaj do ekranu głównego”. Na iPhonie: w Safari stuknij ${IOS_STEPS}`}
         </p>
       )}
     </div>
