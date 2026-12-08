@@ -266,6 +266,11 @@ main {
 .welcome .essence { margin: 0.5rem auto 0; max-width: 24rem; font-style: italic; font-size: 1.18rem; color: var(--gold-soft); text-wrap: balance; }
 .welcome p { text-wrap: pretty; }
 .welcome .honest { font-size: 0.97rem; margin: 0.7rem 0; }
+.welcome .ask { font-family: var(--display); font-size: 1.35rem; color: var(--parchment); }
+.welcome .voice-hint { display: none; margin-top: -0.3rem; font-size: 1rem; }
+@media (hover: none) and (pointer: coarse) {
+  .welcome .voice-hint { display: block; }
+}
 /* An empty chat: the welcome sits low, near the input, on a phone, and in the middle on a wide screen. */
 .chat main:has(> .welcome:only-child) { display: flex; flex-direction: column; justify-content: flex-end; }
 @media (min-width: 60rem) {
@@ -457,7 +462,7 @@ main {
 .composer.resting { opacity: 0; pointer-events: none; }
 /* One quiet line under the input: who the Witness is, and where to call in a crisis. */
 .nowrap { white-space: nowrap; }
-.ai-note { margin: 0 auto max(0.6rem, env(safe-area-inset-bottom)); padding: 0 1rem; font-size: 0.78rem; text-align: center; color: var(--muted); opacity: 0.8; }
+.ai-note { margin: 0 auto max(0.6rem, env(safe-area-inset-bottom)); padding: 0 1rem; font-size: 0.9rem; text-align: center; color: var(--muted); }
 .composer textarea {
   flex: 1;
   min-width: 0;
@@ -683,51 +688,26 @@ html::-webkit-scrollbar-thumb, .entries::-webkit-scrollbar-thumb { background: #
 
 /* Conversation starters: one quiet row above the input, a carousel moved by hand (swipe, drag,
    arrows), never by itself. */
-.starters { display: flex; align-items: center; gap: 0.3rem; width: 100%; max-width: 42rem; margin: 0 auto; padding: 0.3rem 0.4rem 0.1rem; }
-.starters-viewport { flex: 1; min-width: 0; overflow: hidden; cursor: grab; }
-.starters-viewport:active { cursor: grabbing; }
-.starters-viewport.fade-start { mask-image: linear-gradient(90deg, transparent, #000 1.2rem); }
-.starters-viewport.fade-end { mask-image: linear-gradient(90deg, #000 calc(100% - 1.2rem), transparent); }
-.starters-viewport.fade-start.fade-end { mask-image: linear-gradient(90deg, transparent, #000 1.2rem calc(100% - 1.2rem), transparent); }
-.starters ul { display: flex; gap: 0.5rem; margin: 0; padding: 0.1rem 0; list-style: none; touch-action: pan-y pinch-zoom; }
-.starters li { flex: none; }
+/* Starters: four at a time, each whole on its own line, large enough to read and to tap. */
+.starters { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; width: calc(100% - 1.4rem); max-width: 30rem; margin: 0 auto; padding: 0.3rem 0 0.2rem; }
+.starters ul { display: flex; flex-direction: column; gap: 0.5rem; width: 100%; margin: 0; padding: 0; list-style: none; }
 .starter {
-  padding: 0.4rem 1rem;
+  width: 100%;
+  min-height: 2.9rem;
+  padding: 0.55rem 1.1rem;
   font: inherit;
-  font-size: 0.95rem;
-  white-space: nowrap;
-  color: var(--muted);
+  font-size: 1.08rem;
+  line-height: 1.35;
+  text-align: left;
+  color: var(--text);
   background: #ffffff0a;
   border: 1px solid var(--glass-edge);
-  border-radius: 2rem;
+  border-radius: 1.4rem;
   cursor: pointer;
-  user-select: none;
   transition: color 0.3s, border-color 0.3s;
 }
 .starter:hover, .starter:focus-visible { color: var(--gold-soft); border-color: var(--gold-line); outline: none; }
-.starters-arrow {
-  flex: none;
-  display: grid;
-  place-items: center;
-  width: 2rem;
-  height: 2rem;
-  padding: 0 0 0.15rem;
-  font: inherit;
-  font-size: 1.35rem;
-  line-height: 1;
-  color: var(--gold-soft);
-  background: #ffffff0a;
-  border: 1px solid var(--gold-line);
-  border-radius: 50%;
-  cursor: pointer;
-  transition: opacity 0.3s, border-color 0.3s;
-}
-.starters-arrow:hover:not(:disabled), .starters-arrow:focus-visible { border-color: var(--gold-soft); outline: none; }
-.starters-arrow:disabled { opacity: 0; cursor: default; }
-/* On a touch screen the finger is enough: no arrows. */
-@media (hover: none) and (pointer: coarse) {
-  .starters-arrow { display: none; }
-}
+.starters-more { padding: 0.4rem 0.8rem; font: inherit; font-size: 1rem; color: var(--gold-soft); background: none; border: 0; text-decoration: underline; text-underline-offset: 0.22em; text-decoration-thickness: 1px; cursor: pointer; }
 @media (prefers-reduced-motion: no-preference) {
   .starters { animation: arrive 1.6s ease-out; }
 }
@@ -963,10 +943,10 @@ button.day-tear[aria-expanded="true"] .drop { filter: drop-shadow(0 0 0.4rem #f0
 .land > section { max-width: 34rem; margin-inline: auto; }
 .land .drop { width: 2rem; filter: drop-shadow(0 0 1.1rem #d8bd8438); }
 .land h1 { margin: 1.1rem auto 0; font-family: var(--display); font-weight: 400; font-size: 0.95rem; letter-spacing: 0.42em; text-indent: 0.42em; text-transform: uppercase; color: var(--gold-soft); }
-.land-essence { margin: 0.8rem auto 0; max-width: 28rem; font-style: italic; font-size: 1.05rem; line-height: 1.5; color: var(--text); text-wrap: balance; }
+.land-essence { margin: 0.8rem auto 0; max-width: 28rem; font-style: italic; font-size: 1.15rem; line-height: 1.5; color: var(--text); text-wrap: balance; }
 .land-witness { margin: 1.4rem auto 0; max-width: 28rem; font-family: var(--display); font-size: clamp(1.3rem, 4.6vw, 1.6rem); line-height: 1.35; color: var(--parchment); text-wrap: balance; }
 .land-actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 1rem 1.4rem; margin-top: 1.8rem; }
-.land-actions .talk { padding: 0.6rem 1.5rem; font-size: 1.05rem; }
+.land-actions .talk { padding: 0.7rem 1.6rem; font-size: 1.15rem; }
 .land-actions .more { color: var(--muted); }
 .land-actions .more:hover { color: var(--gold-soft); }
 .land-actions.land-choice { flex-direction: column; gap: 0.55rem; margin-top: 1.5rem; }
@@ -995,7 +975,7 @@ button.day-tear[aria-expanded="true"] .drop { filter: drop-shadow(0 0 0.4rem #f0
   @keyframes whisper-glow { 50% { box-shadow: 0 0 1.9rem #d8bd8436, 0 0 4.4rem #d8bd8418, inset 0 1px 0 #ffffff1f; } }
 }
 .thread { width: min(12rem, 60%); height: 1px; margin: clamp(3.8rem, 11vh, 6.5rem) auto; background: linear-gradient(90deg, transparent, #d8bd8480, transparent); }
-.land-label { margin: 0 0 1.1rem; font-family: var(--sans); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold-soft); }
+.land-label { margin: 0 0 1.1rem; font-family: var(--sans); font-size: 0.9rem; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold-soft); }
 .land-section p { margin: 0.8rem auto 0; max-width: 30rem; color: var(--muted); text-wrap: pretty; }
 .land-section .land-say { font-family: var(--display); font-size: 1.22rem; line-height: 1.45; color: var(--parchment); text-wrap: balance; }
 /* Marcellus has one weight, so the bold line is drawn a little heavier with a stroke. */
@@ -1006,16 +986,16 @@ button.day-tear[aria-expanded="true"] .drop { filter: drop-shadow(0 0 0.4rem #f0
 .land-section a { color: var(--gold-soft); }
 .land-end .land-actions { margin-top: 1.4rem; }
 .land-actions.land-stack { flex-direction: column; gap: 0.9rem; }
-.land-section .land-note { font-size: 0.85rem; margin-top: 2rem; }
+.land-section .land-note { font-size: 1rem; margin-top: 2rem; }
 .land-footer { display: flex; flex-direction: column; align-items: center; gap: 1.2rem; margin-top: 3rem; }
 /* The deck and the calendar, small at the foot: reachable, not in the way down to the questions. */
-.land-more { margin: 0; font-size: 0.85rem; color: var(--muted); }
+.land-more { margin: 0; font-size: 1rem; color: var(--muted); }
 .land-more a { color: var(--gold-soft); }
 .land-footer img { display: block; }
 
 /* "Zanim wejdziesz": folded questions on the front page. Thin gold lines part them, + opens, − closes. */
 .land > section.before { max-width: 36rem; }
-.land-section .before-lead { margin-top: -0.3rem; font-size: 0.92rem; font-style: italic; }
+.land-section .before-lead { margin-top: -0.3rem; font-size: 1rem; font-style: italic; }
 .faq {
   --faq-line: linear-gradient(90deg, transparent, #d8bd8466 18% 82%, transparent);
   margin-top: 2.2rem; text-align: left; interpolate-size: allow-keywords;

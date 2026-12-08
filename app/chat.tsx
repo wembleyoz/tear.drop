@@ -339,6 +339,7 @@ export default function Chat({ welcome, cardTitles }: { welcome: ReactNode; card
             value={input}
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={onKeyDown}
+            placeholder="Napisz tutaj"
             autoFocus
           />
           <button type="submit" aria-label="Wyślij" disabled={busy || !ready || !input.trim()}>

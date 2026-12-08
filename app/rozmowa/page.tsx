@@ -21,7 +21,10 @@ export default function ConversationPage() {
           <Drop />
           <p className="essence">{ESSENCE}</p>
           <div className="divider" aria-hidden="true" />
-          <p>Z czym przychodzisz?</p>
+          <p className="ask">Z czym przychodzisz?</p>
+          {/* Typing on a phone is hard for many, especially older people; the keyboard's microphone
+              is there but few know. Shown on touch screens only. */}
+          <p className="voice-hint">Możesz pisać albo mówić: stuknij mikrofon na klawiaturze.</p>
         </section>
       }
     />
