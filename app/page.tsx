@@ -69,22 +69,12 @@ export default function Landing() {
 
       <div className="thread" aria-hidden="true" />
 
-      {/* What a conversation is like, shown once and still: one question and the Witness's answer. The
-          answer is a real one, given by the Witness to this question in a test conversation, never a
-          person's private conversation. No typing animation, no simulated chat. */}
+      {/* What one may come with, and who does what in a conversation. No example exchange: the author
+          found none good enough to stand for the conversation (2026-12-08). */}
       <section className="land-section land-meeting" aria-labelledby="land-meeting">
         <h2 id="land-meeting" className="land-label">Spotkanie</h2>
         <p className="land-say">Nie musisz wiedzieć, od czego zacząć.</p>
         <p>Możesz przyjść z myślą, pytaniem, radością, wątpliwością albo zwykłą ciekawością.</p>
-        <figure className="land-example">
-          <div className="msg person">
-            <span>Co jest we mnie prawdziwe?</span>
-          </div>
-          <div className="msg witness">
-            Tego nie wiem za ciebie. Co w tobie przychodzi najpierw, gdy pytasz o to, co prawdziwe?
-          </div>
-          <figcaption>Przykładowa rozmowa</figcaption>
-        </figure>
         <p className="land-say land-roles">
           Karta otwiera pytanie.
           <br />
