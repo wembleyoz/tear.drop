@@ -1,4 +1,4 @@
-// The ways from other pages into a conversation at a card. The chat only fills the message box with
+// The ways from other pages into a conversation, most of them at a card. The chat only fills the message box with
 // the person's request; the Witness opens the card itself when the person sends it (todays_card
 // for the card of the day, open_card for a card the person returns to).
 
@@ -14,6 +14,11 @@ export const ASK_FOR_TODAYS_CARD = "Chcę porozmawiać przy karcie dnia.";
  *  earlier still work. */
 export const DRAW_HASH = "niech-karta-wybierze";
 export const ASK_TO_DRAW = "Niech karta mnie wybierze.";
+
+/** From the front page's button: the person's own question about what nearly slipped by today. */
+export const ALMOST_MISSED_HASH = "prawie-umknelo";
+export const ALMOST_MISSED_HREF = `${CHAT_PATH}#${ALMOST_MISSED_HASH}`;
+export const ASK_ALMOST_MISSED = "Co mi dziś prawie umknęło?";
 
 const RETURN_PREFIX = "wroc-do-karty=";
 
@@ -60,6 +65,7 @@ export function requestForTear(tear: ReturnTear, cardNames: Record<string, strin
 export function requestForHash(hash: string, cardTitles: Record<string, string>): string | undefined {
   if (hash === TODAYS_CARD_HASH) return ASK_FOR_TODAYS_CARD;
   if (hash === DRAW_HASH) return ASK_TO_DRAW;
+  if (hash === ALMOST_MISSED_HASH) return ASK_ALMOST_MISSED;
   if (!hash.startsWith(RETURN_PREFIX)) return undefined;
   const title = cardTitles[decodeURIComponent(hash.slice(RETURN_PREFIX.length))];
   return title ? `Chcę wrócić do karty ${title}.` : undefined;

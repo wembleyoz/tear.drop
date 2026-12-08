@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ABOUT, DESCRIPTION, ESSENCE, SITE_URL } from "@/lib/site";
-import { CHAT_PATH } from "./card-links";
+import { ALMOST_MISSED_HREF, CHAT_PATH } from "./card-links";
 import BeforeYouEnter, { faqJsonLd } from "./before-you-enter";
 import Drop from "./drop";
 
@@ -44,7 +44,7 @@ export default function Landing() {
           Pomaga Ci dostrzec siebie.
         </p>
         <div className="land-actions land-choice">
-          <Link href={CHAT_PATH} className="talk whisper">Porozmawiaj</Link>
+          <Link href={ALMOST_MISSED_HREF} className="talk whisper">Zobacz, co Ci prawie umknęło</Link>
         </div>
       </section>
 
