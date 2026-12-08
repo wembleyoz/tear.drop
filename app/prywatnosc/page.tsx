@@ -96,8 +96,10 @@ export default function PrivacyPage() {
         </p>
         <p>
           Strona liczy też, ile rozmów zaczyna się każdego dnia i z której kampanii, jeśli adres ją oznaczał, oraz ile
-          razy pokazała pytanie o zgodę na rozmowę, ile razy ktoś je odłożył albo się zgodził i ile razy rozmowy nie
-          udało się zacząć. Zapisuje tylko te liczby, bez niczego, co wskazuje na osobę albo rozmowę.
+          razy pokazała pytanie o zgodę na rozmowę, ile razy ktoś je odłożył albo się zgodził, ile razy padła pierwsza
+          wiadomość nowej rozmowy i przyszła na nią pierwsza odpowiedź Świadka, ile razy w rozmowie pojawił się błąd i
+          ile razy rozmowy nie udało się zacząć. Zapisuje tylko te liczby, bez niczego, co wskazuje na osobę albo
+          rozmowę.
         </p>
         <p>
           Podstawa: prawnie uzasadniony interes, czyli wiedza, czy i jak strona jest używana (art. 6 ust. 1 lit. f

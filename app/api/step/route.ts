@@ -1,5 +1,6 @@
-// POST /api/step { step }: counts one step on the way into a first conversation (the consent shown,
-// put off or given). Only a daily number goes up; nothing about the person is kept.
+// POST /api/step { step }: counts one step on the way into a conversation (the consent shown, put
+// off or given, the first message sent, the first answer arrived, an error shown). Only a daily
+// number goes up; nothing about the person or the conversation is kept.
 
 import { countStep, isBrowserStep } from "@/lib/db/chat-steps";
 import { foreignOrigin, jsonError, sameOrigin } from "@/lib/guard";

@@ -6,6 +6,7 @@
 import Link from "next/link";
 import { useEffect, useEffectEvent, useLayoutEffect, useRef, useState, type FormEvent, type KeyboardEvent, type ReactNode } from "react";
 import { endedWithTear } from "@/lib/chat-items";
+import type { BrowserStep } from "@/lib/db/chat-steps";
 import type { UiEvent } from "@/lib/witness";
 import { Item } from "./chat-parts";
 import { TERMS_VERSION } from "@/lib/consent";
@@ -45,9 +46,9 @@ async function errorMessage(res: Response): Promise<string> {
 }
 
 /** `cardTitles` (id to the name a person uses, cardNames) lets a link from the deck name the card the person returns to. */
-/** Tells the server that a step on the way into a first conversation happened, for a daily count
- *  only. Fire and forget: a lost count never holds up the conversation. */
-function reportStep(step: "consent-shown" | "consent-later" | "consent-given"): void {
+/** Tells the server that a step on the way into a conversation happened, for a daily count only.
+ *  Fire and forget: a lost count never holds up the conversation. */
+function reportStep(step: BrowserStep): void {
   void fetch("/api/step", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -154,9 +155,14 @@ export default function Chat({ welcome, cardTitles }: { welcome: ReactNode; card
     setAsking(false);
     turn.add({ kind: "person", text });
     let saved = false;
+    // The first message of a new conversation, and whether the Witness's first answer came.
+    let opening = false;
+    let answered = false;
     try {
       let token = sessionStorage.getItem(TOKEN_KEY);
       if (!token) {
+        opening = true;
+        reportStep("first-message");
         const started = await fetch("/api/session", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -178,7 +184,13 @@ export default function Chat({ welcome, cardTitles }: { welcome: ReactNode; card
 
       for await (const ev of readEvents(res)) {
         if (ev.type === "delta") turn.writeWitness(ev.id, ev.text, false);
-        else if (ev.type === "message") turn.writeWitness(ev.id, ev.text, true);
+        else if (ev.type === "message") {
+          turn.writeWitness(ev.id, ev.text, true);
+          if (opening && !answered) {
+            answered = true;
+            reportStep("first-reply");
+          }
+        }
         else if (ev.type === "card") turn.add({ kind: "card", card: ev.card });
         else if (ev.type === "pause") {
           if (turn.current()) setPaused(true);
@@ -190,11 +202,13 @@ export default function Chat({ welcome, cardTitles }: { welcome: ReactNode; card
           turn.add({ kind: "tear", tear });
         } else if (ev.type === "error") {
           turn.add({ kind: "error", text: ev.message });
+          reportStep("chat-error");
           if (ev.ended && turn.current()) sessionStorage.removeItem(TOKEN_KEY);
         }
       }
     } catch (error) {
       turn.add({ kind: "error", text: (error as Error).message || "Coś poszło nie tak." });
+      reportStep("chat-error");
     } finally {
       if (saved) touchHistory();
       setBusy(false);
