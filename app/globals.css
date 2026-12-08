@@ -271,14 +271,6 @@ main {
 @media (min-width: 60rem) {
   .chat main:has(> .welcome:only-child) { justify-content: center; }
 }
-/* Today's card in the welcome: small, so that it invites without taking the place of the question. */
-/* The card of the day at the start of a conversation: the deck's own small card, as a link. */
-.today-card { display: flex; flex-direction: column; align-items: center; gap: 0.55rem; width: 11.5rem; margin: 1.3rem auto 0.3rem; text-decoration: none; color: inherit; }
-.today-card .label { font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold-soft); }
-.today-card .mini-card { align-self: stretch; transition: box-shadow 0.3s; }
-.today-card:hover .mini-card, .today-card:focus-visible .mini-card { box-shadow: 0 0.6rem 1.6rem #00000047, 0 0 1.4rem #f0d79430; }
-.today-card:focus-visible { outline: none; }
-.today-card .go { font-size: 0.9rem; color: var(--gold-soft); text-decoration: underline; text-underline-offset: 0.2em; }
 
 /* The conversation. */
 .chat { flex: 1; display: flex; flex-direction: column; min-height: 0; }
@@ -949,9 +941,9 @@ button.day-tear[aria-expanded="true"] .drop { filter: drop-shadow(0 0 0.4rem #f0
 .land > section { max-width: 34rem; margin-inline: auto; }
 .land .drop { width: 2rem; filter: drop-shadow(0 0 1.1rem #d8bd8438); }
 .land h1 { margin: 1.1rem auto 0; font-family: var(--display); font-weight: 400; font-size: 0.95rem; letter-spacing: 0.42em; text-indent: 0.42em; text-transform: uppercase; color: var(--gold-soft); }
-.land-headline { margin: 0.9rem auto 0; max-width: 32rem; font-family: var(--display); font-size: clamp(1.75rem, 6vw, 2.4rem); line-height: 1.2; color: var(--parchment); text-wrap: balance; }
 .land-essence { margin: 0.8rem auto 0; max-width: 28rem; font-style: italic; font-size: 1.05rem; line-height: 1.5; color: var(--text); text-wrap: balance; }
-.land-what { margin: 1rem auto 0; max-width: 25rem; font-size: 0.98rem; line-height: 1.55; color: var(--muted); text-wrap: balance; }
+.land-lead { margin: 1rem auto 0; max-width: 28rem; color: var(--muted); text-wrap: pretty; }
+.land-witness { margin: 1.4rem auto 0; max-width: 28rem; font-family: var(--display); font-size: clamp(1.3rem, 4.6vw, 1.6rem); line-height: 1.35; color: var(--parchment); text-wrap: balance; }
 .land-hint { margin: 0; max-width: 22rem; font-size: 0.88rem; letter-spacing: 0.02em; color: var(--muted); }
 .land-actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 1rem 1.4rem; margin-top: 1.8rem; }
 .land-actions .talk { padding: 0.6rem 1.5rem; font-size: 1.05rem; }

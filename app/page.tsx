@@ -36,13 +36,19 @@ export default function Landing() {
       <section className="land-hero">
         <Drop />
         <h1>Teardrop</h1>
-        <p className="land-headline">Czy znasz to drżenie, gdy nagle coś w{" "}sobie rozpoznajesz?</p>
         <p className="land-essence">{ESSENCE}</p>
-        <p className="land-what">
-          Rozmowa ze Świadkiem, który poprzez pytania i symbolikę 74 kart pomaga Ci dostrzec siebie.
+        <p className="land-witness">
+          Teardrop nie mówi, kim jesteś.
+          <br />
+          Pomaga Ci dostrzec siebie.
+        </p>
+        <p className="land-lead">
+          Przestrzeń rozmowy i wejrzenia.
+          <br />
+          Towarzyszą jej 74 karty.
         </p>
         <div className="land-actions land-choice">
-          <Link href={CHAT_PATH} className="talk whisper">Rozpocznij rozmowę</Link>
+          <Link href={CHAT_PATH} className="talk whisper">Porozmawiaj</Link>
           <p className="land-hint">Bezpłatnie · Bez zakładania konta</p>
         </div>
       </section>

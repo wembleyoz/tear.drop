@@ -45,6 +45,17 @@ async function errorMessage(res: Response): Promise<string> {
 }
 
 /** `cardTitles` (id to the name a person uses, cardNames) lets a link from the deck name the card the person returns to. */
+/** Tells the server that a step on the way into a first conversation happened, for a daily count
+ *  only. Fire and forget: a lost count never holds up the conversation. */
+function reportStep(step: "consent-shown" | "consent-later" | "consent-given"): void {
+  void fetch("/api/step", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ step }),
+    keepalive: true,
+  }).catch(() => {});
+}
+
 export default function Chat({ welcome, cardTitles }: { welcome: ReactNode; cardTitles: Record<string, string> }) {
   const { items, saved, ready, loading, quiet, startTurn, reset } = useConversation();
   const [input, setInput] = useState("");
@@ -195,12 +206,16 @@ export default function Chat({ welcome, cardTitles }: { welcome: ReactNode; card
     const text = input.trim();
     if (!text || busy || !ready) return;
     // The message waits in the box until the person has answered.
-    if (!termsAccepted()) return setAskingTerms(true);
+    if (!termsAccepted()) {
+      reportStep("consent-shown");
+      return setAskingTerms(true);
+    }
     setInput("");
     void send(text);
   }
 
   function agreeAndSend() {
+    reportStep("consent-given");
     acceptTerms();
     setAskingTerms(false);
     const text = input.trim();
@@ -210,6 +225,7 @@ export default function Chat({ welcome, cardTitles }: { welcome: ReactNode; card
   }
 
   function notNow() {
+    reportStep("consent-later");
     setAskingTerms(false);
     field.current?.focus();
   }

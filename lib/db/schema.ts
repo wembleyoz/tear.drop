@@ -126,3 +126,17 @@ export const sessionStarts = pgTable(
   },
   (t) => [index("session_starts_visitor_idx").on(t.visitor, t.startedAt)],
 );
+
+/** How often each step on the way into a first conversation happened each day (Polish time): the
+ *  consent to the conversation shown, put off ("Nie teraz") or given, and a start refused by the bot
+ *  check or the per-address cap. Only counts, nothing that points at a person. Shows where people
+ *  stop before they write to the Witness. */
+export const chatSteps = pgTable(
+  "chat_steps",
+  {
+    day: date("day").notNull(),
+    step: text("step").notNull(),
+    count: integer("count").notNull().default(0),
+  },
+  (t) => [primaryKey({ columns: [t.day, t.step] })],
+);

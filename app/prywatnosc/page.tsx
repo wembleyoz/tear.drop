@@ -95,8 +95,9 @@ export default function PrivacyPage() {
           zapytania, który według Vercel znika po 24 godzinach. Strona nie przekazuje tam treści rozmów ani łez.
         </p>
         <p>
-          Strona liczy też, ile rozmów zaczyna się każdego dnia i z której kampanii, jeśli adres ją oznaczał. Zapisuje
-          tylko te liczby, bez niczego, co wskazuje na osobę albo rozmowę.
+          Strona liczy też, ile rozmów zaczyna się każdego dnia i z której kampanii, jeśli adres ją oznaczał, oraz ile
+          razy pokazała pytanie o zgodę na rozmowę, ile razy ktoś je odłożył albo się zgodził i ile razy rozmowy nie
+          udało się zacząć. Zapisuje tylko te liczby, bez niczego, co wskazuje na osobę albo rozmowę.
         </p>
         <p>
           Podstawa: prawnie uzasadniony interes, czyli wiedza, czy i jak strona jest używana (art. 6 ust. 1 lit. f

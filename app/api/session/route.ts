@@ -8,6 +8,7 @@ import { config } from "@/lib/config";
 import { TERMS_VERSION } from "@/lib/consent";
 import { jsonError, sameOrigin } from "@/lib/guard";
 import { processRemovals } from "@/lib/removals";
+import { countStep, type ServerStep } from "@/lib/db/chat-steps";
 import { countConversation } from "@/lib/db/conversation-days";
 import { savedAmong } from "@/lib/db/conversations";
 import { forgetOldStarts, noteStart, startsOf } from "@/lib/db/session-starts";
@@ -22,6 +23,11 @@ import { after } from "next/server";
 // Leaves time for waiting deletions at Anthropic, after the answer has gone out.
 export const maxDuration = 60;
 
+/** Counts a refused start after the answer has gone out; a failed count changes nothing. */
+function countRefusal(step: ServerStep): void {
+  after(() => countStep(step).catch(() => {}));
+}
+
 export async function POST(request: Request) {
   if (!config.chatEnabled()) return jsonError(503, "Rozmowa ze Świadkiem jest teraz wyłączona.");
   if (!sameOrigin(request)) return jsonError(403, "Niedozwolone źródło żądania.");
@@ -32,9 +38,13 @@ export async function POST(request: Request) {
   }
   // Scripts and bots may not start conversations: the caps are shared, so a bot could use them up for
   // everyone. Locally this always lets the request through.
-  if ((await checkBotId()).isBot) return jsonError(403, "Nie udało się potwierdzić, że piszesz z przeglądarki. Odśwież stronę.");
+  if ((await checkBotId()).isBot) {
+    countRefusal("refused-bot");
+    return jsonError(403, "Nie udało się potwierdzić, że piszesz z przeglądarki. Odśwież stronę.");
+  }
   const visitor = await visitorCheck(request);
   if (visitor === "full") {
+    countRefusal("refused-cap");
     return jsonError(429, "Z tego miejsca zaczęło się ostatnio wiele rozmów. Spróbuj ponownie za jakiś czas.");
   }
   // Without holding up the answer: unsaved conversations older than a week join the queue, and
