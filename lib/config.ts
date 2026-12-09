@@ -47,6 +47,10 @@ export const config = {
    *  so that nobody alone can use up the caps above. */
   sessionsPerVisitorHour: () => number("TEARDROP_SESSIONS_PER_VISITOR_HOUR", 5),
   sessionsPerVisitorDay: () => number("TEARDROP_SESSIONS_PER_VISITOR_DAY", 12),
+  /** Accounts (user ids, comma-separated) that the per-visitor cap does not count: the author, who
+   *  tests the Witness often from one network. The shared caps still hold for them. */
+  uncappedUsers: () =>
+    (process.env.TEARDROP_UNCAPPED_USERS ?? "").split(",").map((id) => id.trim()).filter(Boolean),
   /** Messages a person can send in one conversation. */
   maxTurns: () => number("TEARDROP_MAX_TURNS", 40),
   /** Longest message accepted, in characters. */

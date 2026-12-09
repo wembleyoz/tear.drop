@@ -4,6 +4,7 @@
 
 import { checkBotId } from "botid/server";
 import { readCampaign } from "@/lib/campaign";
+import { optionalUser } from "@/lib/auth/session";
 import { config } from "@/lib/config";
 import { TERMS_VERSION } from "@/lib/consent";
 import { jsonError, sameOrigin } from "@/lib/guard";
@@ -42,7 +43,7 @@ export async function POST(request: Request) {
     countRefusal("refused-bot");
     return jsonError(403, "Nie udało się potwierdzić, że piszesz z przeglądarki. Odśwież stronę.");
   }
-  const visitor = await visitorCheck(request);
+  const visitor = (await uncapped()) ? null : await visitorCheck(request);
   if (visitor === "full") {
     countRefusal("refused-cap");
     return jsonError(429, "Z tego miejsca zaczęło się ostatnio wiele rozmów. Spróbuj ponownie za jakiś czas.");
@@ -73,6 +74,15 @@ export async function POST(request: Request) {
     console.error("create session failed:", (error as Error).message);
     return jsonError(502, "Nie udało się rozpocząć rozmowy.");
   }
+}
+
+/** Whether the signed-in account is one the per-visitor cap leaves out. A sign-in service that cannot
+ *  answer counts as no: the cap then holds as for anyone. */
+async function uncapped(): Promise<boolean> {
+  const ids = config.uncappedUsers();
+  if (!ids.length) return false;
+  const user = await optionalUser().catch(() => null);
+  return !!user && ids.includes(user.id);
 }
 
 /** The visitor's key when they may begin another conversation, "full" when they have reached their
