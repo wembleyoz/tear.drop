@@ -10,14 +10,17 @@
 
 import useEmblaCarousel from "embla-carousel-react";
 import { useCallback, useEffect, useState, type KeyboardEvent } from "react";
+import { ASK_FOR_TODAYS_CARD } from "./card-links";
 
 /**
  * Short, plain words about the present, without gender, that do not assume a wound. One statement
  * opens the list, then what holds a person, joy and waiting, so Teardrop does not open only on what
- * is hard. What Teardrop is, the front page answers in its questions.
+ * is hard. Second comes the way to the card of the day: not the card itself on this page, only the
+ * request, so the person still chooses to meet it. What Teardrop is, the front page answers.
  */
 const STARTERS = [
   "Nie jestem tym, kim mnie widzą. Jestem kimś więcej.",
+  ASK_FOR_TODAYS_CARD,
   "Na czym mogę się oprzeć?",
   "Czym się dziś cieszę?",
   "Na co czekam?",
