@@ -62,6 +62,8 @@ export default function Chat({ welcome, cardTitles }: { welcome: ReactNode; card
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
   const [paused, setPaused] = useState(false);
+  /** The Witness's reply whose gold line sounds, answering the person's trembling. */
+  const [sounding, setSounding] = useState<string | null>(null);
   const [asking, setAsking] = useState(false);
   /** The consent to the conversation is being asked, before the first message from this browser. */
   const [askingTerms, setAskingTerms] = useState(false);
@@ -125,6 +127,7 @@ export default function Chat({ welcome, cardTitles }: { welcome: ReactNode; card
   function beginAgain() {
     setAsking(false);
     setPaused(false);
+    setSounding(null);
     reset();
     field.current?.focus();
   }
@@ -161,6 +164,10 @@ export default function Chat({ welcome, cardTitles }: { welcome: ReactNode; card
     // The first message of a new conversation, and whether the Witness's first answer came.
     let opening = false;
     let answered = false;
+    // The string belongs to the reply that answers the trembling: the one already written in this
+    // turn, or else the next one to come.
+    let lastReply: string | null = null;
+    let trembleWaits = false;
     try {
       let token = sessionStorage.getItem(TOKEN_KEY);
       if (!token) {
@@ -186,6 +193,11 @@ export default function Chat({ welcome, cardTitles }: { welcome: ReactNode; card
       turn.setSaved(saved);
 
       for await (const ev of readEvents(res)) {
+        if ((ev.type === "delta" || ev.type === "message") && ev.id !== lastReply) {
+          lastReply = ev.id;
+          if (trembleWaits && turn.current()) setSounding(ev.id);
+          trembleWaits = false;
+        }
         if (ev.type === "delta") turn.writeWitness(ev.id, ev.text, false);
         else if (ev.type === "message") {
           turn.writeWitness(ev.id, ev.text, true);
@@ -197,6 +209,9 @@ export default function Chat({ welcome, cardTitles }: { welcome: ReactNode; card
         else if (ev.type === "card") turn.add({ kind: "card", card: ev.card });
         else if (ev.type === "pause") {
           if (turn.current()) setPaused(true);
+        } else if (ev.type === "tremble") {
+          if (lastReply && turn.current()) setSounding(lastReply);
+          else trembleWaits = true;
         } else if (ev.type === "tear") {
           const { type, saved, ...tear } = ev;
           void type;
@@ -273,6 +288,7 @@ export default function Chat({ welcome, cardTitles }: { welcome: ReactNode; card
           <Item
             key={item.kind === "witness" ? item.id : i}
             item={item}
+            sounding={item.kind === "witness" && item.id === sounding}
             underTear={<Link className="more" href="/lzy">Twoje łzy</Link>}
           />
         ))}

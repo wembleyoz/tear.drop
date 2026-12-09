@@ -6,6 +6,7 @@ import type { UiCard, UiTear } from "@/lib/deck";
 import { asLines } from "@/lib/witness-lines";
 import CardPlate from "./card-plate";
 import Drop from "./drop";
+import StringSound from "./string-sound";
 
 /** The agent may use **bold** and *italic*. Render just those, as React nodes, never as HTML. */
 function richText(text: string): ReactNode[] {
@@ -41,12 +42,18 @@ export function Tear({ tear, children }: { tear: UiTear; children?: ReactNode })
   );
 }
 
-export function Item({ item, underTear }: { item: ChatItem; underTear?: ReactNode }) {
+/** `sounding`: this reply answers the person's trembling, and its gold line sounds once. */
+export function Item({ item, underTear, sounding }: { item: ChatItem; underTear?: ReactNode; sounding?: boolean }) {
   switch (item.kind) {
     case "person":
       return <div className="msg person"><span>{item.text}</span></div>;
     case "witness":
-      return <div className="msg witness">{richText(asLines(item.text))}</div>;
+      return (
+        <div className="msg witness">
+          {richText(asLines(item.text))}
+          {sounding && <StringSound />}
+        </div>
+      );
     case "card":
       return <Card card={item.card} />;
     case "tear":

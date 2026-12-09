@@ -29,6 +29,7 @@ export type UiEvent =
   | { type: "message"; id: string; text: string } // final text of that message, replaces the preview
   | { type: "card"; card: UiCard }
   | { type: "pause" }
+  | { type: "tremble" } // the gold line by this reply sounds once, like a plucked string
   | ({ type: "tear"; /** Kept on the person's account, so the browser need not keep it. */ saved?: boolean } & UiTear)
   | { type: "error"; message: string; ended?: boolean }
   | { type: "done" };
@@ -178,6 +179,12 @@ async function runTool(
         "Interfejs przygasł na chwilę. Teraz napisz jedno krótkie zdanie bez pytania: weź jedną, najżywszą rzecz " +
           "z tego, co człowiek powiedział, jego słowami, i zostań przy niej. Nie streszczaj całej wiadomości.",
         [{ type: "pause" }],
+      ];
+    case "tremble":
+      return [
+        "Złota nić przy twojej odpowiedzi drgnęła jak struna. Teraz przyjmij drżenie krótko, w czasie teraźniejszym, " +
+          "razem z tym, co zostało zobaczone, bez pytania i bez zaproszenia.",
+        [{ type: "tremble" }],
       ];
     case "save_tear": {
       const sentence = String(input.sentence ?? "").trim();

@@ -292,6 +292,10 @@ main {
 .msg.witness { padding-left: 1.1rem; background: linear-gradient(var(--gold-soft), transparent) left / 1px 100% no-repeat; }
 .msg.witness strong { font-weight: 600; color: var(--parchment); }
 .msg.witness em { color: var(--gold-soft); }
+/* Trembling: the gold line sounds once like a plucked string (string-sound.tsx), then is still. */
+.msg.witness:has(> .string) { position: relative; background-image: none; }
+.msg.witness > .string { position: absolute; left: -6px; top: 0; width: 13px; height: 100%; overflow: visible; pointer-events: none; }
+.msg.witness > .string path { fill: none; stroke-width: 1; stroke-linecap: round; }
 .msg.witness.pending::after { content: " ·"; color: var(--gold-soft); animation: breathe 1.6s ease-in-out infinite; }
 .msg.error { color: var(--rose); font-size: 1.02rem; }
 
