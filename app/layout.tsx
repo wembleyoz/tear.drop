@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Frank_Ruhl_Libre, Marcellus, Ysabeau } from "next/font/google";
 import { DESCRIPTION, SITE_URL, TITLE } from "@/lib/site";
 import "./globals.css";
-import Analytics from "./analytics";
+import ForgetGoogle from "./forget-google";
 import ServiceWorker from "./service-worker";
 import Shell from "./shell";
 import VisitCounter from "./visit-counter";
@@ -41,7 +41,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Shell>{children}</Shell>
         <ServiceWorker />
         <VisitCounter />
-        <Analytics />
+        <ForgetGoogle />
       </body>
     </html>
   );

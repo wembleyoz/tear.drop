@@ -4,7 +4,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import TermsChoice from "./terms-choice";
-import { AnalyticsChoice } from "../analytics";
 
 export const metadata: Metadata = {
   title: "Prywatność (szkic)",
@@ -83,7 +82,6 @@ export default function PrivacyPage() {
             na konto, oraz to, że zostają tu na Twoje życzenie (localStorage).
           </li>
           <li>Po zalogowaniu: pliki cookie niezbędne do utrzymania logowania.</li>
-          <li>Twoja decyzja o statystykach (localStorage), a po zgodzie także pliki cookie Google Analytics (_ga).</li>
         </ul>
         <p>Nie ma tu reklam.</p>
 
@@ -107,26 +105,15 @@ export default function PrivacyPage() {
           miesiąc, i czy to liczenie nie wymaga zgody.]
         </p>
 
-        <h3 id="statystyki">Statystyki odwiedzin</h3>
-        <p>
-          Za Twoją zgodą strona wczytuje Google Tag Manager i liczy odwiedziny w Google Analytics. Bez zgody nic z tego
-          się nie wczytuje, a Twoja przeglądarka nie łączy się z Google. Statystyki obejmują między innymi odwiedzone
-          adresy stron, rodzaj urządzenia i przeglądarki oraz przybliżoną lokalizację wyliczoną z adresu IP. Strona nie
-          przekazuje do nich treści rozmów ani łez. Zgoda na reklamy i ich personalizację jest zawsze odmówiona (Google
-          Consent Mode).
+        <p id="statystyki">
+          Strona nie korzysta z Google Analytics ani innych statystyk Google. Jeśli ta przeglądarka miała kiedyś na nie
+          zgodę, przy najbliższej wizycie strona usuwa ich pliki cookie i zapisaną decyzję.
         </p>
-        <p>
-          Podstawą jest Twoja zgoda (art. 6 ust. 1 lit. a RODO). Możesz ją wycofać w każdej chwili, tak samo łatwo, jak
-          ją dajesz. Wtedy strona usuwa pliki cookie Google Analytics z tej przeglądarki. [Do sprawdzenia: jak długo
-          Google Analytics przechowuje dane.]
-        </p>
-        <AnalyticsChoice />
 
         <h3>Komu dane są powierzane</h3>
         <ul>
           <li>Anthropic (Stany Zjednoczone): prowadzenie rozmowy.</li>
           <li>Neon (Databricks): baza danych i logowanie, region Unii Europejskiej.</li>
-          <li>Google (Irlandia i Stany Zjednoczone): statystyki odwiedzin, tylko po Twojej zgodzie.</li>
           <li>
             Vercel (firma ze Stanów Zjednoczonych): działanie strony i liczenie odwiedzin. Serwer strony działa we
             Frankfurcie, w Unii Europejskiej. Gotowe strony i pliki mogą być podawane z serwerów w innych krajach.
