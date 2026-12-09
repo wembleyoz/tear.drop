@@ -110,7 +110,7 @@ export default function Landing() {
 
       <footer className="land-footer">
         <p className="land-more">
-          <Link href="/talia">Talia</Link> · <Link href="/karta-dnia">Karta dnia</Link> · <Link href="/prywatnosc">Prywatność</Link>
+          <Link href="/talia">Talia</Link> · <Link href="/karta-dnia">Karta dnia</Link> · <Link href="/prywatnosc">Prywatność</Link> · <a href="/llms.txt">llms.txt</a>
         </p>
         {/* The odpalone.pl badge, in the form the directory asks for, on the front page only. */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
