@@ -43,6 +43,10 @@ export const QUESTIONS: Question[] = [
     a: "Łza to jedno zdanie, w którym własnymi słowami nazywasz to, co udało Ci się dostrzec. Nie musi towarzyszyć jej płacz. Jej istotą jest rozpoznanie.",
   },
   {
+    q: "Czym jest Światło i Mapa Światła?",
+    a: "Każda karta ma swoje Światło: kilka jakości, które w sobie niesie. Gdy łza powstaje w rozmowie przy karcie, w „Twoich łzach” możesz zaznaczyć pod nią to Światło, które w niej rozpoznajesz. Nikt nie zaznacza go za Ciebie.\n\nNa Mapie Światła zapalają się karty, przy których powstały Twoje łzy, a te, w których rozpoznajesz Światło, świecą jaśniej. Z czasem układają się w konstelacje.\n\nŁza z rozmowy bez karty nie ma Światła. Zostaje tym, czym jest: jednym zdaniem rozpoznania.",
+  },
+  {
     q: "Czy Teardrop zastępuje psychoterapię?",
     a: "Nie. Teardrop jest przestrzenią kontemplacji i autorefleksji, a nie narzędziem diagnostycznym ani formą profesjonalnej pomocy psychologicznej.",
   },
