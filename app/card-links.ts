@@ -17,7 +17,10 @@ export const ASK_TO_DRAW = "Niech karta mnie wybierze.";
 
 /** From the front page's button: the person's own question about what nearly slipped by today. */
 export const ALMOST_MISSED_HASH = "prawie-umknelo";
-export const ALMOST_MISSED_HREF = `${CHAT_PATH}#${ALMOST_MISSED_HASH}`;
+/** The request rides in the query as well as the hash: some mobile browsers (Arc on a phone) drop
+ *  the hash on the way in, and the box stayed empty. */
+export const REQUEST_PARAM = "z";
+export const ALMOST_MISSED_HREF = `${CHAT_PATH}?${REQUEST_PARAM}=${ALMOST_MISSED_HASH}#${ALMOST_MISSED_HASH}`;
 export const ASK_ALMOST_MISSED = "Co mi dziś prawie umknęło?";
 
 const RETURN_PREFIX = "wroc-do-karty=";

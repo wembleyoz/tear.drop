@@ -13,7 +13,7 @@ import { TERMS_VERSION } from "@/lib/consent";
 import { acceptTerms, keepTear, onNewChatWanted, termsAccepted, TOKEN_KEY, touchHistory } from "./chat-storage";
 import TearsOffer from "./tears-offer";
 import Starters from "./starters";
-import { RETURN_TEAR_HASH, requestForHash, requestForTear, takeTearToReturn } from "./card-links";
+import { REQUEST_PARAM, RETURN_TEAR_HASH, requestForHash, requestForTear, takeTearToReturn } from "./card-links";
 import { useConversation } from "./use-conversation";
 import { storedCampaign } from "@/lib/campaign";
 
@@ -77,11 +77,14 @@ export default function Chat({ welcome, cardTitles }: { welcome: ReactNode; card
   // Also for a link on this very page, such as the card of the day in the welcome.
   useEffect(() => {
     const take = () => {
-      const hash = location.hash.slice(1);
+      const params = new URLSearchParams(location.search);
+      const hash = location.hash.slice(1) || params.get(REQUEST_PARAM) || "";
       const tear = hash === RETURN_TEAR_HASH ? takeTearToReturn() : undefined;
       const request = tear ? requestForTear(tear, cardTitles) : requestForHash(hash, cardTitles);
       if (!request) return;
-      history.replaceState(null, "", location.pathname + location.search);
+      params.delete(REQUEST_PARAM);
+      const query = params.toString();
+      history.replaceState(null, "", location.pathname + (query ? `?${query}` : ""));
       setInput(request);
       field.current?.focus();
     };

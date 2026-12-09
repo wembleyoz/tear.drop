@@ -267,10 +267,6 @@ main {
 .welcome p { text-wrap: pretty; }
 .welcome .honest { font-size: 0.97rem; margin: 0.7rem 0; }
 .welcome .ask { font-family: var(--display); font-size: 1.35rem; color: var(--parchment); }
-.welcome .voice-hint { display: none; margin-top: -0.3rem; font-size: 1rem; }
-@media (hover: none) and (pointer: coarse) {
-  .welcome .voice-hint { display: block; }
-}
 /* An empty chat: the welcome sits low, near the input, on a phone, and in the middle on a wide screen. */
 .chat main:has(> .welcome:only-child) { display: flex; flex-direction: column; justify-content: flex-end; }
 @media (min-width: 60rem) {
