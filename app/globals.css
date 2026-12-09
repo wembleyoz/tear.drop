@@ -987,6 +987,11 @@ button.day-tear[aria-expanded="true"] .drop { filter: drop-shadow(0 0 0.4rem #f0
 .land-end .land-actions { margin-top: 1.4rem; }
 .land-actions.land-stack { flex-direction: column; gap: 0.9rem; }
 .land-section .land-note { font-size: 1rem; margin-top: 2rem; }
+/* A fragment of a conversation, in the chat's own look: the person on the right, the Witness on the
+   left, the tear at the end. */
+.land-dialog { max-width: 34rem; margin: 0 auto; text-align: left; }
+.land-dialog .msg { font-size: 1.05rem; line-height: 1.55; }
+.land-dialog .tear { margin: 2rem auto 0; animation: none; }
 .land-footer { display: flex; flex-direction: column; align-items: center; gap: 1.2rem; margin-top: 3rem; }
 /* The deck and the calendar, small at the foot: reachable, not in the way down to the questions. */
 .land-more { margin: 0; font-size: 1rem; color: var(--muted); }

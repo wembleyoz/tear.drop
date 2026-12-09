@@ -4,6 +4,7 @@ import { ABOUT, DESCRIPTION, ESSENCE, SITE_URL } from "@/lib/site";
 import { ALMOST_MISSED_HREF, CHAT_PATH } from "./card-links";
 import BeforeYouEnter, { faqJsonLd } from "./before-you-enter";
 import Drop from "./drop";
+import ExampleConversation from "./example-conversation";
 
 // The front page, a quiet room rather than a portal: few words and much space. Someone arriving from
 // an ad should know at once what this is and how to begin, on a phone without scrolling: a plain
@@ -13,8 +14,8 @@ import Drop from "./drop";
 // conversation, the cards wait inside it. The open text
 // explains little and names no Christian examples. What people ask before entering, where it comes from included, is
 // answered plainly but folded, in "Zanim wejdziesz".
-// After the hero: what Teardrop is about ("Rozpoznanie"), what a conversation is like
-// ("Spotkanie"), the questions, the invitation.
+// After the hero: what Teardrop is about ("Rozpoznanie"), a fragment of a real conversation that
+// shows it happen, who does what in one ("Spotkanie"), the questions, the invitation.
 // Sections are parted by the same fading gold thread as the tears in the calendar.
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
@@ -66,8 +67,11 @@ export default function Landing() {
 
       <div className="thread" aria-hidden="true" />
 
-      {/* What one may come with, and who does what in a conversation. No example exchange: the author
-          found none good enough to stand for the conversation (2026-12-08). */}
+      <ExampleConversation />
+
+      <div className="thread" aria-hidden="true" />
+
+      {/* What one may come with, and who does what in a conversation: named after the fragment above. */}
       <section className="land-section land-meeting" aria-labelledby="land-meeting">
         <h2 id="land-meeting" className="land-label">Spotkanie</h2>
         <p className="land-say">Nie musisz wiedzieć, od czego zacząć.</p>
