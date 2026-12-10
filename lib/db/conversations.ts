@@ -76,6 +76,8 @@ export async function endConversation(userId: string, conversationId: string): P
  *  untitled conversation the title `make` comes up with; it does nothing for one already named. */
 export type AccountWriter = TurnWriter & {
   keepsConversation: boolean;
+  /** The saved conversation this turn goes to, when the whole conversation is kept. */
+  conversationId?: string;
   name(make: () => Promise<string | null>): Promise<void>;
 };
 
@@ -124,6 +126,7 @@ export async function conversationWriter(
   if (!found) return tearsOnly(userId);
   return {
     keepsConversation: true,
+    conversationId: found.id,
     add: (entry) => addEntry(userId, found.id, entry),
     end: () => endConversation(userId, found.id),
     name: (make) => nameOnce(userId, found.id, make),
@@ -192,7 +195,7 @@ export async function readConversation(userId: string, agentSessionId: string): 
     .from(conversations)
     .where(own(userId, agentSessionId));
   if (!found) return null;
-  return { items: await readItems(userId, found.id), ended: found.endedAt !== null };
+  return { id: found.id, items: await readItems(userId, found.id), ended: found.endedAt !== null };
 }
 
 const ownById = (userId: string, conversationId: string) =>

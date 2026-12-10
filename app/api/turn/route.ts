@@ -1,6 +1,7 @@
 // POST /api/turn { token, text }: sends one message to the Witness and streams the reply back
 // as Server-Sent Events (see UiEvent in lib/witness.ts). For a signed-in person who agreed to saving,
-// the turn is saved on the way, and the X-Teardrop-Saved header says so. Of a conversation that is
+// the turn is saved on the way, and the X-Teardrop-Saved header says so (X-Teardrop-Conversation says
+// which saved conversation it is, so the side menu can mark it). Of a conversation that is
 // not on the account, only the tears are saved, each one's event says so.
 
 import { config } from "@/lib/config";
@@ -80,6 +81,7 @@ export async function POST(request: Request) {
       "Cache-Control": "no-store, no-transform",
       "X-Accel-Buffering": "no",
       "X-Teardrop-Saved": writer?.keepsConversation ? "1" : "0",
+      ...(writer?.conversationId ? { "X-Teardrop-Conversation": writer.conversationId } : {}),
     },
   });
 }

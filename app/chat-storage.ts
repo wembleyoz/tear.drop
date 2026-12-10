@@ -12,6 +12,7 @@ const TERMS_KEY = "teardrop-conversation-terms";
 const CHAT_KEY = "teardrop-chat";
 const TEARS_KEY = "teardrop-tears";
 const DECLINED_KEY = "teardrop-tears-kept-here";
+const CURRENT_KEY = "teardrop-conversation-id";
 
 export type Snapshot = {
   /** The account this conversation was held under, or null if nobody was signed in. */
@@ -46,9 +47,10 @@ export function writeSnapshot(snapshot: Snapshot): void {
 
 /** Puts a saved conversation in this tab, in place of the one there. The chat reads it from the
  *  account when the page is loaded again. */
-export function continueSaved(token: string, owner: string): void {
+export function continueSaved(token: string, owner: string, conversationId: string): void {
   sessionStorage.setItem(TOKEN_KEY, token);
   writeSnapshot({ owner, saved: true, items: [] });
+  setCurrentConversation(conversationId);
 }
 
 /** Whether replacing the conversation in this tab would lose something: one that is not saved to
@@ -83,6 +85,7 @@ export function withdrawTerms(): void {
 export function forgetConversation(): void {
   sessionStorage.removeItem(TOKEN_KEY);
   sessionStorage.removeItem(CHAT_KEY);
+  setCurrentConversation(null);
 }
 
 /** A tear kept in this browser, with the qualities of its card's Light the person recognized in it. */
@@ -180,6 +183,30 @@ export function touchHistory(): void {
 }
 
 export const useHistoryRevision = () => useSyncExternalStore(subscribe, () => historyRevision, () => 0);
+
+// Which saved conversation is the one in this tab, so the side menu can mark it while the chat is on
+// screen. Kept in sessionStorage with the rest of the tab's conversation, so a reload keeps it.
+
+export function setCurrentConversation(id: string | null): void {
+  try {
+    if (sessionStorage.getItem(CURRENT_KEY) === id) return;
+    if (id) sessionStorage.setItem(CURRENT_KEY, id);
+    else sessionStorage.removeItem(CURRENT_KEY);
+  } catch {
+    // No storage: the menu just does not mark it.
+  }
+  listeners.forEach((listener) => listener());
+}
+
+function currentConversation(): string | null {
+  try {
+    return sessionStorage.getItem(CURRENT_KEY);
+  } catch {
+    return null;
+  }
+}
+
+export const useCurrentConversation = () => useSyncExternalStore(subscribe, currentConversation, () => null);
 
 // "Nowa rozmowa" pressed in the side menu. The chat may not be on screen at that moment, so the
 // wish waits until it is.

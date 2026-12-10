@@ -11,7 +11,7 @@ export type ChatItem =
   | { kind: "error"; text: string };
 
 /** What /api/conversation answers. */
-export type SavedConversation = { items: ChatItem[]; ended: boolean };
+export type SavedConversation = { id: string; items: ChatItem[]; ended: boolean };
 
 /** Whether the last thing the person brought has led to a tear. */
 export function endedWithTear(items: ChatItem[]): boolean {

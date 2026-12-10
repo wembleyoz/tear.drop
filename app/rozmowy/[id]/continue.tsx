@@ -59,7 +59,7 @@ export default function Continue({ id }: { id: string }) {
       setProblem(body?.error ?? FAILED);
       return;
     }
-    continueSaved(body.token, user);
+    continueSaved(body.token, user, id);
     // A full load on purpose, so that nothing of the earlier conversation stays behind in the chat.
     window.location.assign(CHAT_PATH);
   }

@@ -10,7 +10,15 @@ import type { BrowserStep } from "@/lib/db/chat-steps";
 import type { UiEvent } from "@/lib/witness";
 import { Item } from "./chat-parts";
 import { TERMS_VERSION } from "@/lib/consent";
-import { acceptTerms, keepTear, onNewChatWanted, termsAccepted, TOKEN_KEY, touchHistory } from "./chat-storage";
+import {
+  acceptTerms,
+  keepTear,
+  onNewChatWanted,
+  setCurrentConversation,
+  termsAccepted,
+  TOKEN_KEY,
+  touchHistory,
+} from "./chat-storage";
 import TearsOffer from "./tears-offer";
 import Starters from "./starters";
 import { REQUEST_PARAM, RETURN_TEAR_HASH, requestForHash, requestForTear, takeTearToReturn } from "./card-links";
@@ -191,6 +199,8 @@ export default function Chat({ welcome, cardTitles }: { welcome: ReactNode; card
       if (!res.ok) throw new Error(await errorMessage(res));
       saved = res.headers.get("X-Teardrop-Saved") === "1";
       turn.setSaved(saved);
+      const conversationId = res.headers.get("X-Teardrop-Conversation");
+      if (conversationId && turn.current()) setCurrentConversation(conversationId);
 
       for await (const ev of readEvents(res)) {
         if ((ev.type === "delta" || ev.type === "message") && ev.id !== lastReply) {

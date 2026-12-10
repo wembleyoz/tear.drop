@@ -8,24 +8,35 @@ import { usePathname } from "next/navigation";
 import { Suspense, useState, type ReactNode } from "react";
 import { authClient } from "@/lib/auth/client";
 import type { ConversationSummary } from "@/lib/records";
-import { useDataRevision, useHistoryRevision } from "./chat-storage";
+import { CHAT_PATH } from "./card-links";
+import { useCurrentConversation, useDataRevision, useHistoryRevision } from "./chat-storage";
 import { groupByDay } from "./dates";
 import Drop from "./drop";
 import Install from "./install";
 import { useAccountRecord } from "./use-account-record";
 
+type NavProps = {
+  href: string;
+  children: ReactNode;
+  className?: string;
+  /** A saved conversation's id: its link is also current while that conversation is in the chat. */
+  conversation?: string;
+};
+
 /** A link that knows whether its page is the one on screen. The address of some pages is known only
  *  in the browser, hence the plain link until then. */
-function NavLink(props: { href: string; children: ReactNode; className?: string }) {
+function NavLink({ conversation, ...props }: NavProps) {
   return (
     <Suspense fallback={<Link {...props} />}>
-      <Current {...props} />
+      <Current conversation={conversation} {...props} />
     </Suspense>
   );
 }
 
-function Current(props: { href: string; children: ReactNode; className?: string }) {
-  const here = usePathname() === props.href;
+function Current({ conversation, ...props }: NavProps) {
+  const path = usePathname();
+  const inChat = useCurrentConversation();
+  const here = path === props.href || (conversation !== undefined && path === CHAT_PATH && inChat === conversation);
   return <Link {...props} aria-current={here ? "page" : undefined} />;
 }
 
@@ -75,7 +86,7 @@ function Saved() {
           <ul>
             {group.entries.map(({ item, when }) => (
               <li key={item.id}>
-                <NavLink href={`/rozmowy/${item.id}`} className="entry">
+                <NavLink href={`/rozmowy/${item.id}`} conversation={item.id} className="entry">
                   <span className="name">{item.title ?? item.cardTitle ?? "Rozmowa"}</span>
                   <span className="when">{when}</span>
                   {item.hasTear && (

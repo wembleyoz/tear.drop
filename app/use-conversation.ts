@@ -7,7 +7,15 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { authClient } from "@/lib/auth/client";
 import type { ChatItem, SavedConversation } from "@/lib/chat-items";
-import { forgetConversation, readSnapshot, TOKEN_KEY, useDataRevision, writeSnapshot, type Snapshot } from "./chat-storage";
+import {
+  forgetConversation,
+  readSnapshot,
+  setCurrentConversation,
+  TOKEN_KEY,
+  useDataRevision,
+  writeSnapshot,
+  type Snapshot,
+} from "./chat-storage";
 
 const NOT_LOADED = "Nie udało się wczytać zapisanej rozmowy. Odśwież stronę albo pisz dalej.";
 
@@ -28,6 +36,7 @@ async function loadSaved(): Promise<ChatItem[]> {
   }
   const found: SavedConversation | null = response?.ok ? await response.json().catch(() => null) : null;
   if (!found) return [{ kind: "error", text: NOT_LOADED }];
+  setCurrentConversation(found.id);
   if (found.ended) sessionStorage.removeItem(TOKEN_KEY);
   return found.items;
 }
