@@ -77,10 +77,6 @@ export default function Landing() {
         <p className="land-say">Nie musisz wiedzieć, od czego zacząć.</p>
         <p>Wystarczy, że przyjdziesz z intencją.</p>
         <p className="land-say land-roles">
-          Karta otwiera pytanie.
-          <br />
-          Świadek towarzyszy.
-          <br />
           <strong>Rozpoznanie należy do Ciebie.</strong>
         </p>
         <div className="land-actions">

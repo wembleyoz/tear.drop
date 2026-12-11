@@ -56,7 +56,7 @@ export const QUESTIONS: Question[] = [
   },
   {
     q: "Czy moje rozmowy są prywatne?",
-    a: "Rozmowę prowadzi model Claude firmy Anthropic, więc Twoje wiadomości trafiają do Anthropic. Według Anthropic nie służą do trenowania modeli bez wyraźnego pozwolenia.\n\nBez konta strona usuwa rozmowę po 7 dniach, a łzy zostają tylko w Twojej przeglądarce. Z kontem rozmowy i łzy są zapisywane tylko za Twoją wyraźną zgodą, zaszyfrowane, w bazie w Unii Europejskiej. Możesz je w każdej chwili usunąć. Prowadzący stronę ma klucz, więc technicznie mógłby je odczytać.\n\nStatystyki odwiedzin nie obejmują treści rozmów ani łez. Nie ma tu reklam.",
+    a: "Twoje wiadomości trafiają do Anthropic. Według Anthropic nie służą do trenowania modeli bez wyraźnego pozwolenia.\n\nBez konta strona usuwa rozmowę po 7 dniach, a łzy zostają tylko w Twojej przeglądarce. Z kontem rozmowy i łzy są zapisywane tylko za Twoją wyraźną zgodą, zaszyfrowane, w bazie w Unii Europejskiej. Możesz je w każdej chwili usunąć.\n\nStatystyki odwiedzin nie obejmują treści rozmów ani łez. Nie ma tu reklam.",
     more: { href: "/prywatnosc", label: "Więcej o prywatności" },
   },
 ];
