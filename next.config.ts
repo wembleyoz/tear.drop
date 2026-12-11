@@ -11,8 +11,15 @@ const nextConfig: NextConfig = {
     "/card/today/image": ["./public/illustrations/*.svg"],
   },
   // The calendar of day cards moved from /dni to /karta-dnia on 2026-12-08; old links keep working.
+  // Someone who clicks an ad (Meta adds fbclid to the address, campaigns add utm_source) comes
+  // straight into the conversation: from the front page few found their way in. The query goes
+  // along, so the campaign is still counted. Everyone else still sees the front page.
   async redirects() {
-    return [{ source: "/dni", destination: "/karta-dnia", permanent: true }];
+    return [
+      { source: "/dni", destination: "/karta-dnia", permanent: true },
+      { source: "/", has: [{ type: "query", key: "fbclid" }], destination: "/rozmowa", permanent: false },
+      { source: "/", has: [{ type: "query", key: "utm_source" }], destination: "/rozmowa", permanent: false },
+    ];
   },
   async headers() {
     return [
