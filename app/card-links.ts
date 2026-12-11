@@ -15,12 +15,19 @@ export const ASK_FOR_TODAYS_CARD = "Chcę porozmawiać przy karcie dnia.";
 export const DRAW_HASH = "niech-karta-wybierze";
 export const ASK_TO_DRAW = "Niech karta mnie wybierze.";
 
-/** From the front page's button: the person's own question about what nearly slipped by today. */
-export const ALMOST_MISSED_HASH = "prawie-umknelo";
 /** The request rides in the query as well as the hash: some mobile browsers (Arc on a phone) drop
  *  the hash on the way in, and the box stayed empty. */
 export const REQUEST_PARAM = "z";
-export const ALMOST_MISSED_HREF = `${CHAT_PATH}?${REQUEST_PARAM}=${ALMOST_MISSED_HASH}#${ALMOST_MISSED_HASH}`;
+
+/** From the front page's button: a newcomer asks what Teardrop is, and the Witness answers and
+ *  invites them into a first conversation. */
+export const WHAT_IS_HASH = "czym-jest-teardrop";
+export const WHAT_IS_HREF = `${CHAT_PATH}?${REQUEST_PARAM}=${WHAT_IS_HASH}#${WHAT_IS_HASH}`;
+export const ASK_WHAT_IS = "Czym jest Teardrop?";
+
+/** The front page's earlier button, about what nearly slipped by today. No page links here any
+ *  more; addresses shared earlier still work. */
+export const ALMOST_MISSED_HASH = "prawie-umknelo";
 export const ASK_ALMOST_MISSED = "Co mi dziś prawie umknęło?";
 
 const RETURN_PREFIX = "wroc-do-karty=";
@@ -68,6 +75,7 @@ export function requestForTear(tear: ReturnTear, cardNames: Record<string, strin
 export function requestForHash(hash: string, cardTitles: Record<string, string>): string | undefined {
   if (hash === TODAYS_CARD_HASH) return ASK_FOR_TODAYS_CARD;
   if (hash === DRAW_HASH) return ASK_TO_DRAW;
+  if (hash === WHAT_IS_HASH) return ASK_WHAT_IS;
   if (hash === ALMOST_MISSED_HASH) return ASK_ALMOST_MISSED;
   if (!hash.startsWith(RETURN_PREFIX)) return undefined;
   const title = cardTitles[decodeURIComponent(hash.slice(RETURN_PREFIX.length))];
