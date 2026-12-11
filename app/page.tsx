@@ -40,29 +40,22 @@ export default function Landing() {
       <section className="land-hero">
         <Drop />
         <h1>Teardrop</h1>
-        <p className="land-essence">{ESSENCE}</p>
-        <p className="land-witness">
-          Teardrop nie mówi, kim jesteś.
-          <br />
-          Pomaga Ci dostrzec siebie.
-        </p>
-        <div className="land-actions land-choice">
-          <Link href={CHAT_PATH} className="talk whisper">Wejdź</Link>
-        </div>
-      </section>
-
-      <div className="thread" aria-hidden="true" />
-
-      {/* What Teardrop is about: the moment of recognition, and why a truth one recognises oneself is
-          not the same as one given by somebody else. */}
-      <section className="land-section land-recognition" aria-labelledby="land-recognition">
-        <h2 id="land-recognition" className="land-label">Rozpoznanie</h2>
+        {/* The thought that opens the page: a truth one recognises oneself is not the same as one
+            given by somebody else. The essence and the way in follow from it. */}
         <p className="land-say">
           Prawda podana przez kogoś działa jak opinia, z którą można się kłócić.
           <br />
           <strong>Prawda rozpoznana samemu porusza.</strong>
         </p>
-        <p className="land-origin">O tym jest Teardrop.</p>
+        <p className="land-essence">{ESSENCE}</p>
+        <div className="land-actions land-choice">
+          <Link href={CHAT_PATH} className="talk whisper">Wejdź</Link>
+        </div>
+        <p className="land-witness">
+          Teardrop nie mówi, kim jesteś.
+          <br />
+          Pomaga Ci dostrzec siebie.
+        </p>
       </section>
 
       <div className="thread" aria-hidden="true" />
