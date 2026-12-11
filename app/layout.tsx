@@ -16,7 +16,8 @@ const text = Ysabeau({ variable: "--font-ysabeau", subsets: ["latin", "latin-ext
 const hebrew = Frank_Ruhl_Libre({ variable: "--font-frank-ruhl", subsets: ["hebrew"], weight: "400" });
 
 // The picture a shared link shows: public/og.jpg, a lighter 1200 x 630 copy of public/og.png, cut to the Open Graph shape.
-const preview = { url: "/og.jpg", width: 1200, height: 630, alt: "Teardrop: złota kropla na fioletowym tle" };
+// The version in the address makes Facebook fetch a new picture instead of its cached one; raise it when og.jpg changes.
+const preview = { url: "/og.jpg?v=2", width: 1200, height: 630, alt: "Teardrop, sztuka wejrzenia: kryształowa łza pełna światła obok spokojnej twarzy" };
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
