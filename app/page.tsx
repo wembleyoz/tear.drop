@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ABOUT, DESCRIPTION, ESSENCE, SITE_URL } from "@/lib/site";
+import { ABOUT, DESCRIPTION, ESSENCE, OPEN_GRAPH, SITE_URL } from "@/lib/site";
 import { CHAT_PATH } from "./card-links";
 import BeforeYouEnter, { faqJsonLd } from "./before-you-enter";
 import Drop from "./drop";
@@ -18,7 +18,8 @@ import ExampleConversation from "./example-conversation";
 // shows it happen, who does what in one ("Spotkanie"), the questions, the invitation.
 // Sections are parted by the same fading gold thread as the tears in the calendar.
 
-export const metadata: Metadata = { alternates: { canonical: "/" } };
+// The front page's link preview names its own address (og:url); other pages share the preview without it.
+export const metadata: Metadata = { alternates: { canonical: "/" }, openGraph: { ...OPEN_GRAPH, url: "/" } };
 
 const jsonLd = {
   "@context": "https://schema.org",

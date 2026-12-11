@@ -15,11 +15,42 @@ export const ABOUT =
  *  Universal invitation, independent of worldview.
  */
 export const DESCRIPTION =
-  "Odkrywaj prawdę o sobie poprzez zrozumienie. " +
-  "Doświadczenie kontemplacji w rozmowie ze Świadkiem AI, któremu towarzyszy talia 74 kart.";
+  "Doświadczenie kontemplacji, przestrzeń rozmowy, która pomaga głębiej zrozumieć siebie. " +
+  "Pomaga zobaczyć to, co już jest.";
 
 /** The signature of the project. */
 export const TITLE = "Teardrop · Sztuka wejrzenia";
+
+/** The bold line under a shared link's picture. The picture already says "Teardrop, sztuka
+ *  wejrzenia", so the line carries the essence, without its full stop. */
+export const PREVIEW_TITLE = ESSENCE.replace(/\.$/, "");
+
+/** The picture a shared link shows: public/og.jpg, a lighter 1200 x 630 copy of public/og.png, cut
+ *  to the Open Graph shape. The version in the address makes Facebook fetch a new picture instead of
+ *  its cached one; raise it when og.jpg changes. */
+export const PREVIEW_IMAGE = {
+  url: "/og.jpg?v=2",
+  width: 1200,
+  height: 630,
+  alt: "Teardrop, sztuka wejrzenia: kryształowa łza pełna światła obok spokojnej twarzy",
+};
+
+/** The link preview every page shares; the front page adds its own address to it. */
+export const OPEN_GRAPH: {
+  type: "website";
+  locale: string;
+  siteName: string;
+  title: string;
+  description: string;
+  images: (typeof PREVIEW_IMAGE)[];
+} = {
+  type: "website",
+  locale: "pl_PL",
+  siteName: "Teardrop",
+  title: PREVIEW_TITLE,
+  description: DESCRIPTION,
+  images: [PREVIEW_IMAGE],
+};
 
 /** The public-facing expression of the project. */
 export const SIGNATURE =
