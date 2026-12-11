@@ -10,21 +10,24 @@
 
 import useEmblaCarousel from "embla-carousel-react";
 import { useCallback, useEffect, useState, type KeyboardEvent } from "react";
-import { ASK_FOR_TODAYS_CARD } from "./card-links";
+import { ASK_FOR_TODAYS_CARD, ASK_WHAT_IS } from "./card-links";
 
 /**
- * Short, plain words about the present, without gender, that do not assume a wound. One statement
- * opens the list, then what holds a person, joy and waiting, so Teardrop does not open only on what
- * is hard. Second comes the way to the card of the day: not the card itself on this page, only the
- * request, so the person still chooses to meet it. What Teardrop is, the front page answers.
+ * Short, plain words about the present, without gender. The list opens with the front page's own
+ * question, "Czym jest Teardrop?", the gentlest way in for someone who arrives here straight from a
+ * link. Second, by the author's choice, "Co we mnie zamarzło?". Third comes the way to the card of
+ * the day: not the card itself on this page, only the request, so the person still chooses to meet
+ * it. Then one statement, then what holds a person, joy and waiting, so Teardrop does not open only
+ * on what is hard.
  */
 const STARTERS = [
-  "Nie jestem tym, kim mnie widzą. Jestem kimś więcej.",
+  ASK_WHAT_IS,
+  "Co we mnie zamarzło?",
   ASK_FOR_TODAYS_CARD,
+  "Nie jestem tym, kim mnie widzą. Jestem kimś więcej.",
   "Na czym mogę się oprzeć?",
   "Czym się dziś cieszę?",
   "Na co czekam?",
-  "Co we mnie zamarzło?",
   "Co trudno mi przyjąć?",
   "Co mogę już puścić?",
   "Co do mnie wraca?",

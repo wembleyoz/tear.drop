@@ -8,7 +8,7 @@ export const CHAT_PATH = "/rozmowa";
 export const TODAYS_CARD_HASH = "karta-dnia";
 /** From the calendar: a conversation at the card of the day. */
 export const TODAYS_CARD_HREF = `${CHAT_PATH}#${TODAYS_CARD_HASH}`;
-export const ASK_FOR_TODAYS_CARD = "Chcę porozmawiać przy karcie dnia.";
+export const ASK_FOR_TODAYS_CARD = "Porozmawiajmy przy karcie dnia.";
 
 /** A conversation that starts with a drawn card. No page links here any more; addresses shared
  *  earlier still work. */
