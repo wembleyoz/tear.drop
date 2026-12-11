@@ -947,11 +947,7 @@ button.day-tear[aria-expanded="true"] .drop { filter: drop-shadow(0 0 0.4rem #f0
 .land > section { max-width: 34rem; margin-inline: auto; }
 .land .drop { width: 2rem; filter: drop-shadow(0 0 1.1rem #d8bd8438); }
 .land h1 { margin: 1.1rem auto 0; font-family: var(--display); font-weight: 400; font-size: 0.95rem; letter-spacing: 0.42em; text-indent: 0.42em; text-transform: uppercase; color: var(--gold-soft); }
-/* The opening thought, in the hero above the essence. */
-.land-say { margin: 1.6rem auto 0; max-width: 30rem; font-family: var(--display); font-size: 1.22rem; line-height: 1.45; color: var(--parchment); text-wrap: balance; }
-/* Marcellus has one weight, so the bold line is drawn a little heavier with a stroke. */
-.land-say strong { font-weight: 400; -webkit-text-stroke: 0.035em currentColor; }
-.land-essence { margin: 1.4rem auto 0; max-width: 28rem; font-style: italic; font-size: 1.15rem; line-height: 1.5; color: var(--text); text-wrap: balance; }
+.land-essence { margin: 0.8rem auto 0; max-width: 28rem; font-style: italic; font-size: 1.15rem; line-height: 1.5; color: var(--text); text-wrap: balance; }
 .land-witness { margin: 1.4rem auto 0; max-width: 28rem; font-family: var(--display); font-size: clamp(1.3rem, 4.6vw, 1.6rem); line-height: 1.35; color: var(--parchment); text-wrap: balance; }
 .land-actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 1rem 1.4rem; margin-top: 1.8rem; }
 .land-actions .talk { padding: 0.7rem 1.6rem; font-size: 1.15rem; }
@@ -985,6 +981,10 @@ button.day-tear[aria-expanded="true"] .drop { filter: drop-shadow(0 0 0.4rem #f0
 .thread { width: min(12rem, 60%); height: 1px; margin: clamp(3.8rem, 11vh, 6.5rem) auto; background: linear-gradient(90deg, transparent, #d8bd8480, transparent); }
 .land-label { margin: 0 0 1.1rem; font-family: var(--sans); font-size: 0.9rem; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold-soft); }
 .land-section p { margin: 0.8rem auto 0; max-width: 30rem; color: var(--muted); text-wrap: pretty; }
+.land-section .land-say { font-family: var(--display); font-size: 1.22rem; line-height: 1.45; color: var(--parchment); text-wrap: balance; }
+/* Marcellus has one weight, so the bold line is drawn a little heavier with a stroke. */
+.land-section .land-say strong { font-weight: 400; -webkit-text-stroke: 0.035em currentColor; }
+.land-section .land-origin { margin-top: 1.6rem; font-style: italic; color: var(--gold-soft); }
 .land-section .land-roles { margin-top: 2rem; }
 .land-meeting .land-actions { margin-top: 1.4rem; }
 .land-section a { color: var(--gold-soft); }
