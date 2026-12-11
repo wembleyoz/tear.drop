@@ -82,7 +82,7 @@ export default function Chat({ welcome, cardTitles }: { welcome: ReactNode; card
   const returnFocus = useRef(false);
 
   // Arriving from the calendar's "Porozmawiaj przy niej", the deck's "Wróć do tej karty" or the
-  // tears' "Wróć do tej łzy", or the front page's "Czym jest Teardrop?": the request waits in
+  // tears' "Wróć do tej łzy", or an address with a request: the request waits in
   // the box, and the person sends it.
   // Also for a link on this very page, such as the card of the day in the welcome.
   useEffect(() => {

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ABOUT, DESCRIPTION, ESSENCE, SITE_URL } from "@/lib/site";
-import { CHAT_PATH, WHAT_IS_HREF } from "./card-links";
+import { CHAT_PATH } from "./card-links";
 import BeforeYouEnter, { faqJsonLd } from "./before-you-enter";
 import Drop from "./drop";
 import ExampleConversation from "./example-conversation";
@@ -47,7 +47,7 @@ export default function Landing() {
           Pomaga Ci dostrzec siebie.
         </p>
         <div className="land-actions land-choice">
-          <Link href={WHAT_IS_HREF} className="talk whisper">Czym jest Teardrop?</Link>
+          <Link href={CHAT_PATH} className="talk whisper">Wejdź</Link>
         </div>
       </section>
 

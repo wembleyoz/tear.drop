@@ -19,10 +19,9 @@ export const ASK_TO_DRAW = "Niech karta mnie wybierze.";
  *  the hash on the way in, and the box stayed empty. */
 export const REQUEST_PARAM = "z";
 
-/** From the front page's button: a newcomer asks what Teardrop is, and the Witness answers and
- *  invites them into a first conversation. */
+/** The first starter, a newcomer's question: the Witness answers it with the author's words. The
+ *  front page's button carried it for a day; addresses shared then still work. */
 export const WHAT_IS_HASH = "czym-jest-teardrop";
-export const WHAT_IS_HREF = `${CHAT_PATH}?${REQUEST_PARAM}=${WHAT_IS_HASH}#${WHAT_IS_HASH}`;
 export const ASK_WHAT_IS = "Czym jest Teardrop?";
 
 /** The front page's earlier button, about what nearly slipped by today. No page links here any
