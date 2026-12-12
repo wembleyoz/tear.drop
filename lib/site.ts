@@ -29,10 +29,10 @@ export const PREVIEW_TITLE = ESSENCE.replace(/\.$/, "");
  *  to the Open Graph shape. The version in the address makes Facebook fetch a new picture instead of
  *  its cached one; raise it when og.jpg changes. */
 export const PREVIEW_IMAGE = {
-  url: "/og.jpg?v=2",
+  url: "/og.jpg?v=3",
   width: 1200,
   height: 630,
-  alt: "Teardrop, sztuka wejrzenia: kryształowa łza pełna światła obok spokojnej twarzy",
+  alt: "Teardrop: złota kropla na fioletowym tle",
 };
 
 /** The link preview every page shares; the front page adds its own address to it. */

@@ -294,6 +294,16 @@ export default function Chat({ welcome, cardTitles }: { welcome: ReactNode; card
       {items.length === 0 && ready && <TearsOffer />}
       <main aria-live={quiet ? "off" : "polite"}>
         {items.length === 0 && (loading ? <p className="welcome">Wczytuję rozmowę…</p> : welcome)}
+        {/* Under the question they answer, not down by the message box: for someone who came in and
+            does not yet know what to write. */}
+        {items.length === 0 && ready && !loading && (
+          <Starters
+            onPick={(text) => {
+              setInput(text);
+              field.current?.focus();
+            }}
+          />
+        )}
         {items.map((item, i) => (
           <Item
             key={item.kind === "witness" ? item.id : i}
@@ -324,15 +334,6 @@ export default function Chat({ welcome, cardTitles }: { welcome: ReactNode; card
               </button>
             )}
           </div>
-        )}
-
-        {items.length === 0 && ready && !loading && (
-          <Starters
-            onPick={(text) => {
-              setInput(text);
-              field.current?.focus();
-            }}
-          />
         )}
 
         {askingTerms && (

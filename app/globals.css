@@ -267,10 +267,13 @@ main {
 .welcome p { text-wrap: pretty; }
 .welcome .honest { font-size: 0.97rem; margin: 0.7rem 0; }
 .welcome .ask { font-family: var(--display); font-size: 1.35rem; color: var(--parchment); }
+/* The starters answer the question, so they sit close under it. */
+.welcome:has(+ .starters) { margin-bottom: 0; }
+.welcome:has(+ .starters) > :last-child { margin-bottom: 0.5rem; }
 /* An empty chat: the welcome sits low, near the input, on a phone, and in the middle on a wide screen. */
-.chat main:has(> .welcome:only-child) { display: flex; flex-direction: column; justify-content: flex-end; }
+.chat main:has(> .welcome) { display: flex; flex-direction: column; justify-content: flex-end; }
 @media (min-width: 60rem) {
-  .chat main:has(> .welcome:only-child) { justify-content: center; }
+  .chat main:has(> .welcome) { justify-content: center; }
 }
 
 /* The conversation. */
@@ -686,9 +689,9 @@ html::-webkit-scrollbar, .entries::-webkit-scrollbar { width: 6px; }
 html::-webkit-scrollbar-track, .entries::-webkit-scrollbar-track { background: transparent; }
 html::-webkit-scrollbar-thumb, .entries::-webkit-scrollbar-thumb { background: #d8bd8440; border-radius: 3px; }
 
-/* Conversation starters: one quiet row above the input, a carousel moved by hand (swipe, drag,
+/* Conversation starters: one row under the opening question, a carousel moved by hand (swipe, drag,
    arrows), never by itself. */
-.starters { display: flex; align-items: center; gap: 0.3rem; width: 100%; max-width: 42rem; margin: 0 auto; padding: 0.3rem 0.4rem 0.1rem; }
+.starters { display: flex; flex: none; align-items: center; gap: 0.3rem; width: 100%; max-width: 42rem; margin: 0 auto; padding: 0.3rem 0 0.1rem; }
 .starters-viewport { flex: 1; min-width: 0; overflow: hidden; cursor: grab; }
 .starters-viewport:active { cursor: grabbing; }
 .starters-viewport.fade-start { mask-image: linear-gradient(90deg, transparent, #000 1.2rem); }
@@ -701,15 +704,15 @@ html::-webkit-scrollbar-thumb, .entries::-webkit-scrollbar-thumb { background: #
   font: inherit;
   font-size: 0.95rem;
   white-space: nowrap;
-  color: var(--muted);
-  background: #ffffff0a;
-  border: 1px solid var(--glass-edge);
+  color: var(--parchment);
+  background: #ffffff14;
+  border: 1px solid #d8bd8480;
   border-radius: 2rem;
   cursor: pointer;
   user-select: none;
   transition: color 0.3s, border-color 0.3s;
 }
-.starter:hover, .starter:focus-visible { color: var(--gold-soft); border-color: var(--gold-line); outline: none; }
+.starter:hover, .starter:focus-visible { color: var(--gold); border-color: var(--gold-soft); outline: none; }
 .starters-arrow {
   flex: none;
   display: grid;

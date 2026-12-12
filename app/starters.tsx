@@ -13,24 +13,23 @@ import { useCallback, useEffect, useState, type KeyboardEvent } from "react";
 import { ASK_FOR_TODAYS_CARD, ASK_WHAT_IS } from "./card-links";
 
 /**
- * Short, plain words about the present, without gender. The list opens with the front page's own
+ * Short, plain words about the present, without gender, said as statements the person can take as their own. The list opens with the front page's own
  * question, "Czym jest Teardrop?", the gentlest way in for someone who arrives here straight from a
- * link. Second, by the author's choice, "Co we mnie zamarzło?". Third comes the way to the card of
+ * link. Second, by the author's choice, "Coś we mnie zamarzło.". Third comes the way to the card of
  * the day: not the card itself on this page, only the request, so the person still chooses to meet
- * it. Then one statement, then what holds a person, joy and waiting, so Teardrop does not open only
+ * it. Then what holds a person, joy and waiting, so Teardrop does not open only
  * on what is hard.
  */
 const STARTERS = [
   ASK_WHAT_IS,
-  "Co we mnie zamarzło?",
+  "Coś we mnie zamarzło.",
   ASK_FOR_TODAYS_CARD,
-  "Nie jestem tym, kim mnie widzą. Jestem kimś więcej.",
-  "Na czym mogę się oprzeć?",
-  "Czym się dziś cieszę?",
-  "Na co czekam?",
-  "Co trudno mi przyjąć?",
-  "Co mogę już puścić?",
-  "Co do mnie wraca?",
+  "Szukam czegoś, na czym mogę się oprzeć.",
+  "Coś mnie dziś cieszy.",
+  "Na coś czekam.",
+  "Trudno mi się z czymś pogodzić.",
+  "Chcę coś już puścić.",
+  "Coś do mnie wraca.",
 ];
 
 export default function Starters({ onPick }: { onPick: (text: string) => void }) {
