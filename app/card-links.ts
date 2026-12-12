@@ -24,10 +24,11 @@ export const REQUEST_PARAM = "z";
 export const WHAT_IS_HASH = "czym-jest-teardrop";
 export const ASK_WHAT_IS = "Czym jest Teardrop?";
 
-/** The front page's earlier button, about what nearly slipped by today. No page links here any
- *  more; addresses shared earlier still work. */
+/** About what nearly slipped by today: once the front page's button, now a small way in under it.
+ *  The request rides in the query too, for browsers that drop the hash. */
 export const ALMOST_MISSED_HASH = "prawie-umknelo";
 export const ASK_ALMOST_MISSED = "Co mi dziś prawie umknęło?";
+export const ALMOST_MISSED_HREF = `${CHAT_PATH}?${REQUEST_PARAM}=${ALMOST_MISSED_HASH}#${ALMOST_MISSED_HASH}`;
 
 const RETURN_PREFIX = "wroc-do-karty=";
 

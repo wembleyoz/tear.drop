@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ABOUT, DESCRIPTION, ESSENCE, OPEN_GRAPH, SITE_URL } from "@/lib/site";
-import { CHAT_PATH } from "./card-links";
+import { ALMOST_MISSED_HREF, CHAT_PATH } from "./card-links";
 import BeforeYouEnter, { faqJsonLd } from "./before-you-enter";
 import Drop from "./drop";
 import ExampleConversation from "./example-conversation";
@@ -10,8 +10,9 @@ import ExampleConversation from "./example-conversation";
 // an ad should know at once what this is and how to begin, on a phone without scrolling: a plain
 // headline, the essence, one sentence on what happens here, then the way in. No word on price: "free"
 // makes people look for the catch. That question is answered in "Zanim wejdziesz".
-// One way in only, with no card of the day and no draw link: the front page invites into the
-// conversation, the cards wait inside it. The open text
+// One way in, with no card of the day and no draw link: the front page invites into the
+// conversation, the cards wait inside it. Under the button, quieter, one question for someone who does
+// not know what to write: it fills the message box, the person still sends it. The open text
 // explains little and names no Christian examples. What people ask before entering, where it comes from included, is
 // answered plainly but folded, in "Zanim wejdziesz".
 // After the hero: what Teardrop is about ("Rozpoznanie"), a fragment of a real conversation that
@@ -51,6 +52,7 @@ export default function Landing() {
         </p>
         <div className="land-actions land-choice">
           <Link href={CHAT_PATH} className="talk whisper">Wejdź</Link>
+          <Link href={ALMOST_MISSED_HREF} className="more">Co dziś prawie Ci umknęło?</Link>
         </div>
       </section>
 
