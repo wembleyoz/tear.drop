@@ -43,9 +43,11 @@ export default function Landing() {
         <h1>Teardrop</h1>
         <p className="land-essence">{ESSENCE}</p>
         <p className="land-witness">
-          Teardrop nie mówi, kim jesteś.
+          Przestrzeń rozmowy, która pomaga głębiej zrozumieć siebie.
           <br />
-          Pomaga Ci dostrzec siebie.
+          Nie mówi, kim jesteś.
+          <br />
+          Pomaga Ci to dostrzec.
         </p>
         <div className="land-actions land-choice">
           <Link href={CHAT_PATH} className="talk whisper">Wejdź</Link>

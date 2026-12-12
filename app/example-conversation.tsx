@@ -14,8 +14,8 @@ const LINES: Line[] = [
   { who: "witness", text: "Niewidzialny." },
   { who: "person", text: "Nie próbuję udowodnić swojej wartości. Próbuję zasłużyć na to, żeby zostać zauważonym." },
   { who: "witness", text: "Próbujesz zasłużyć na to, żeby zostać zauważonym." },
-  { who: "person", text: "Tak. I chyba po raz pierwszy naprawdę to rozumiem. Piszę to i mam łzy w oczach." },
-  { who: "witness", text: "Łzy są przy tym, co teraz widzisz.\nJeśli chcesz, ujmij to w jednym zdaniu, swoimi słowami.\nMożesz też nic nie dopisywać." },
+  { who: "person", text: "Tak. I chyba po raz pierwszy naprawdę to rozumiem..." },
+  { who: "witness", text: "Jeśli chcesz, ujmij to w jednym zdaniu, swoimi słowami.\nMożesz też nic nie dopisywać." },
 ];
 
 const TEAR = "Moja wartość nie zależy od tego, czy ktoś mnie zauważa.";
