@@ -28,7 +28,6 @@ const STARTERS = [
   "Coś mnie dziś cieszy.",
   "Na coś czekam.",
   "Trudno mi się z czymś pogodzić.",
-  "Chcę coś już puścić.",
   "Coś do mnie wraca.",
 ];
 
