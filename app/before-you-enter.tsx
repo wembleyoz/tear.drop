@@ -7,12 +7,18 @@
 import Link from "next/link";
 
 /** An answer may have several paragraphs, parted by an empty line. */
-type Question = { q: string; a: string; more?: { href: string; label: string } };
+/** `open`: unfolded when the page loads, the one way in for someone who has not been here. */
+type Question = { q: string; a: string; more?: { href: string; label: string }; open?: boolean };
 
 export const QUESTIONS: Question[] = [
   {
     q: "Czym jest Teardrop?",
     a: "Teardrop to sztuka poznawania siebie poprzez zrozumienie własnych doświadczeń.\n\nTo doświadczenie kontemplacji: rozmowa ze Świadkiem, sztuczną inteligencją, która pomaga spojrzeć na siebie i rzeczywistość z innej perspektywy, a towarzyszy jej talia 74 kart.\n\nRozpoznanie należy do Ciebie.\n\nTeardrop nie daje Ci gotowych prawd. Pomaga dostrzec te, które możesz rozpoznać samodzielnie.",
+  },
+  {
+    q: "Jak korzystać z Teardrop?",
+    open: true,
+    a: "Przyjdź z czymś małym i prawdziwym z dzisiejszego dnia. Jedno zdanie wystarczy. Pisz krócej, niż myślisz, bo Świadek idzie za szczegółem. Gdy tylko powtarza Twoje słowa, zatrzymaj się na chwilę: to pauza, nie błąd. Przy karcie nie pytaj, co znaczy, tylko zauważ, co w Tobie poruszyła. Łzy nie trzeba szukać, przychodzi sama, gdy coś rozpoznasz. Lepiej pięć minut wieczorem niż godzina raz w miesiącu. A najważniejsze dzieje się potem, gdy wracasz do swojego dnia z odrobinę większą uwagą.",
   },
   {
     q: "W jaki sposób Teardrop pomaga zrozumieć siebie?",
@@ -79,8 +85,8 @@ export default function BeforeYouEnter() {
       <h2 id="land-before" className="land-label">Zanim wejdziesz</h2>
       <p className="before-lead">Najczęściej zadawane pytania.</p>
       <div className="faq">
-        {QUESTIONS.map(({ q, a, more }) => (
-          <details key={q}>
+        {QUESTIONS.map(({ q, a, more, open }) => (
+          <details key={q} open={open}>
             <summary>
               <span>{q}</span>
             </summary>
