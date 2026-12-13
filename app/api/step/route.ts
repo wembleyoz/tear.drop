@@ -1,7 +1,10 @@
-// POST /api/step { step }: counts one step on the way into a conversation (the consent shown, put
-// off or given, the first message sent, the first answer arrived, an error shown). Only a daily
-// number goes up; nothing about the person or the conversation is kept.
+// POST /api/step { step, source? }: counts one step on the way into a conversation (an empty
+// conversation opened, the front page's question shown, a starter picked, typing begun, the consent
+// shown, put off or given, the first message sent, the first answer arrived, an error shown), under
+// the campaign source the person came in by, if any. Only a daily number goes up; nothing about the
+// person or the conversation is kept.
 
+import { cleanTag } from "@/lib/campaign";
 import { countStep, isBrowserStep } from "@/lib/db/chat-steps";
 import { foreignOrigin, jsonError, sameOrigin } from "@/lib/guard";
 import { logFailure } from "@/lib/log";
@@ -9,10 +12,10 @@ import { logFailure } from "@/lib/log";
 export async function POST(request: Request) {
   if (!sameOrigin(request)) return foreignOrigin();
   const body: unknown = await request.json().catch(() => null);
-  const step = (body as { step?: unknown } | null)?.step;
+  const { step, source } = (body ?? {}) as { step?: unknown; source?: unknown };
   if (!isBrowserStep(step)) return jsonError(400, "Nieznany krok.");
   try {
-    await countStep(step);
+    await countStep(step, cleanTag(source));
   } catch (error) {
     // A count that fails must never get in the way of the conversation.
     logFailure("step count", error);

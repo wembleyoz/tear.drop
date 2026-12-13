@@ -51,7 +51,7 @@ export default function Landing() {
           Pomaga Ci to dostrzec.
         </p>
         <div className="land-actions land-choice">
-          <Link href={CHAT_PATH} className="talk whisper">Wejdź</Link>
+          <Link href={CHAT_PATH} className="talk whisper">Szepnij słowo</Link>
           <Link href={ALMOST_MISSED_HREF} className="more">Co dziś prawie Ci umknęło?</Link>
         </div>
       </section>

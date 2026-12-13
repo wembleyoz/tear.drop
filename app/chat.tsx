@@ -21,7 +21,15 @@ import {
 } from "./chat-storage";
 import TearsOffer from "./tears-offer";
 import Starters from "./starters";
-import { REQUEST_PARAM, RETURN_TEAR_HASH, requestForHash, requestForTear, takeTearToReturn } from "./card-links";
+import {
+  REQUEST_PARAM,
+  RETURN_TEAR_HASH,
+  invitationForHash,
+  requestForHash,
+  requestForTear,
+  takeTearToReturn,
+  type Invitation,
+} from "./card-links";
 import { useConversation } from "./use-conversation";
 import { storedCampaign } from "@/lib/campaign";
 
@@ -54,17 +62,32 @@ async function errorMessage(res: Response): Promise<string> {
 }
 
 /** `cardTitles` (id to the name a person uses, cardNames) lets a link from the deck name the card the person returns to. */
-/** Tells the server that a step on the way into a conversation happened, for a daily count only.
- *  Fire and forget: a lost count never holds up the conversation. */
+/** Tells the server that a step on the way into a conversation happened, for a daily count only,
+ *  under the campaign source this tab came in by, if any. Fire and forget: a lost count never holds
+ *  up the conversation. */
 function reportStep(step: BrowserStep): void {
   void fetch("/api/step", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ step }),
+    body: JSON.stringify({ step, source: storedCampaign()?.source }),
     keepalive: true,
   }).catch(() => {});
 }
 
+/** Counts a step at most once a tab, so reloads, returns and second clicks do not count it again:
+ *  the opening steps are then counted in the same unit, one tab, and can be compared. */
+function reportOnce(step: BrowserStep): void {
+  const key = `teardrop:step:${step}`;
+  try {
+    if (sessionStorage.getItem(key)) return;
+    sessionStorage.setItem(key, "1");
+  } catch {
+    return;
+  }
+  reportStep(step);
+}
+
+/** `welcome` is what stands above the question that greets a new conversation. */
 export default function Chat({ welcome, cardTitles }: { welcome: ReactNode; cardTitles: Record<string, string> }) {
   const { items, saved, ready, loading, quiet, startTurn, reset } = useConversation();
   const [input, setInput] = useState("");
@@ -80,6 +103,8 @@ export default function Chat({ welcome, cardTitles }: { welcome: ReactNode; card
   const keepButton = useRef<HTMLButtonElement>(null);
   const newButton = useRef<HTMLButtonElement>(null);
   const returnFocus = useRef(false);
+  /** The question from the front page, asked of the person in place of "Z czym przychodzisz?". */
+  const [invitation, setInvitation] = useState<Invitation | null>(null);
 
   // Arriving from the calendar's "Porozmawiaj przy niej", the deck's "Wróć do tej karty" or the
   // tears' "Wróć do tej łzy", or an address with a request: the request waits in
@@ -89,19 +114,28 @@ export default function Chat({ welcome, cardTitles }: { welcome: ReactNode; card
     const take = () => {
       const params = new URLSearchParams(location.search);
       const hash = location.hash.slice(1) || params.get(REQUEST_PARAM) || "";
+      const invited = invitationForHash(hash);
       const tear = hash === RETURN_TEAR_HASH ? takeTearToReturn() : undefined;
       const request = tear ? requestForTear(tear, cardTitles) : requestForHash(hash, cardTitles);
-      if (!request) return;
+      if (!request && !invited) return;
       params.delete(REQUEST_PARAM);
       const query = params.toString();
       history.replaceState(null, "", location.pathname + (query ? `?${query}` : ""));
-      setInput(request);
+      if (invited) {
+        setInvitation(invited);
+        reportOnce("invite-shown");
+      } else if (request) setInput(request);
       field.current?.focus();
     };
     take();
     window.addEventListener("hashchange", take);
     return () => window.removeEventListener("hashchange", take);
   }, [cardTitles]);
+
+  // An empty new conversation in front of the person, counted once a tab.
+  useEffect(() => {
+    if (ready && !loading && !items.length) reportOnce("chat-opened");
+  }, [ready, loading, items.length]);
 
   // The page itself scrolls, so the newest message is brought into view by moving the window.
   useEffect(() => {
@@ -166,6 +200,8 @@ export default function Chat({ welcome, cardTitles }: { welcome: ReactNode; card
   async function send(text: string) {
     const turn = startTurn();
     setBusy(true);
+    // Answered: a new conversation after this one starts with the usual question.
+    setInvitation(null);
     setAsking(false);
     turn.add({ kind: "person", text });
     let saved = false;
@@ -293,12 +329,22 @@ export default function Chat({ welcome, cardTitles }: { welcome: ReactNode; card
       <h1 className="sr-only">Teardrop: rozmowa ze Świadkiem przy kartach</h1>
       {items.length === 0 && ready && <TearsOffer />}
       <main aria-live={quiet ? "off" : "polite"}>
-        {items.length === 0 && (loading ? <p className="welcome">Wczytuję rozmowę…</p> : welcome)}
+        {items.length === 0 &&
+          (loading ? (
+            <p className="welcome">Wczytuję rozmowę…</p>
+          ) : (
+            <section className="welcome">
+              {welcome}
+              <p className="ask">{invitation?.question ?? "Z czym przychodzisz?"}</p>
+              {invitation && <p className="hint">{invitation.hint}</p>}
+            </section>
+          ))}
         {/* Under the question they answer, not down by the message box: for someone who came in and
             does not yet know what to write. */}
-        {items.length === 0 && ready && !loading && (
+        {items.length === 0 && ready && !loading && !invitation && (
           <Starters
             onPick={(text) => {
+              reportStep("starter-picked");
               setInput(text);
               field.current?.focus();
             }}
@@ -366,7 +412,11 @@ export default function Chat({ welcome, cardTitles }: { welcome: ReactNode; card
             ref={field}
             rows={1}
             value={input}
-            onChange={(e) => setInput(e.target.value)}
+            onChange={(e) => {
+              // The person's own first keystroke in an empty conversation, not a request or starter put in the box.
+              if (!started && e.target.value.trim()) reportOnce("typing-started");
+              setInput(e.target.value);
+            }}
             onKeyDown={onKeyDown}
             placeholder="Napisz tutaj"
             autoFocus

@@ -17,12 +17,11 @@ export default function ConversationPage() {
     <Chat
       cardTitles={cardNames}
       welcome={
-        <section className="welcome">
+        <>
           <Drop />
           <p className="essence">{ESSENCE}</p>
           <div className="divider" aria-hidden="true" />
-          <p className="ask">Z czym przychodzisz?</p>
-        </section>
+        </>
       }
     />
   );

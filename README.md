@@ -134,7 +134,7 @@ Budżet na pojedynczą sesję jest ustawiony w samym API, więc żadna rozmowa g
 Ta sama karta dla wszystkich do północy czasu polskiego, wyliczana z sekretnego ziarna i daty (`lib/daily.ts`). Nie wymaga żadnej tabeli ani crona, a cały kalendarz jest powtarzalny.
 
 **6. Liczniki kampanii i lejka bez danych osobowych.**
-`conversation_days` trzyma tylko dzień, źródło, kampanię i liczbę. Link z reklamy Meta bez znaczników `utm` liczy się jako „facebook” po samej obecności `fbclid`, którego wartość nie jest nigdzie zapisywana. `chat_steps` to dzienne sumy kroków w drodze do rozmowy: pytanie o zgodę pokazane, odłożone, przyjęte, pierwsza wiadomość, pierwsza odpowiedź Świadka, błąd i odmowa startu. Same liczby, więc widać, na którym kroku ludzie odpadają, bez śledzenia nikogo.
+`conversation_days` trzyma tylko dzień, źródło, kampanię i liczbę. Link z reklamy Meta bez znaczników `utm` liczy się jako „facebook” po samej obecności `fbclid`, którego wartość nie jest nigdzie zapisywana. `chat_steps` to dzienne sumy kroków w drodze do rozmowy: pusta rozmowa otwarta, pytanie ze strony głównej pokazane i pisanie rozpoczęte przez samą osobę (te trzy najwyżej raz na kartę przeglądarki, bez treści i klawiszy), podpowiedź wybrana, pytanie o zgodę pokazane, odłożone, przyjęte, pierwsza wiadomość, pierwsza odpowiedź Świadka, błąd i odmowa startu. Kroki z przeglądarki osoby, która przyszła z kampanii, liczą się pod nazwą ze źródłem (`chat-opened:facebook`), więc drogę z reklamy widać osobno. Same liczby, więc widać, na którym kroku ludzie odpadają, bez śledzenia nikogo.
 
 **7. Świadomie odłożone.**
 Wersja angielska (prompt wymaga osobnego dopracowania tonu) i wielojęzyczna talia.

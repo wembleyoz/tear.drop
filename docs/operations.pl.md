@@ -133,10 +133,13 @@ Suma dzienna, bez podziału na kampanie:
 select day, sum(count) as rozmowy from conversation_days group by day order by day desc;
 ```
 
-Tabela `chat_steps` (migracja `0006`) liczy dziennie kroki w drodze do rozmowy, też bez niczego, co wskazuje na osobę. Przeglądarka zgłasza przez `/api/step`: `consent-shown`, `consent-later`, `consent-given` (pytanie o zgodę pokazane, odłożone, przyjęte), `first-message` (pierwsza wiadomość nowej rozmowy), `first-reply` (przyszła pierwsza odpowiedź Świadka) i `chat-error` (błąd w rozmowie). Serwer dopisuje `refused-bot` i `refused-cap`, gdy odmówi startu. Nowy krok trzeba dopisać w `lib/db/chat-steps.ts`, a strona prywatności musi go wymieniać.
+Tabela `chat_steps` (migracja `0006`) liczy dziennie kroki w drodze do rozmowy, też bez niczego, co wskazuje na osobę. Przeglądarka zgłasza przez `/api/step`: `chat-opened` (pusta rozmowa otwarta), `invite-shown` (pytanie ze strony głównej powitało osobę), `typing-started` (osoba sama zaczęła pisać; te trzy najwyżej raz na kartę), `starter-picked` (wybrana podpowiedź), `consent-shown`, `consent-later`, `consent-given` (pytanie o zgodę pokazane, odłożone, przyjęte), `first-message` (pierwsza wiadomość nowej rozmowy), `first-reply` (przyszła pierwsza odpowiedź Świadka) i `chat-error` (błąd w rozmowie). Serwer dopisuje `refused-bot` i `refused-cap`, gdy odmówi startu. Krok z przeglądarki osoby, która przyszła z kampanii, ma dopisane źródło po dwukropku (`consent-shown:facebook`); żeby zsumować krok bez względu na źródło, grupuj po `split_part(step, ':', 1)`. Nowy krok trzeba dopisać w `lib/db/chat-steps.ts`, a strona prywatności musi go wymieniać.
 
 ```sql
 select day, step, count from chat_steps order by day desc, step;
+
+-- ten sam lejek bez podziału na źródło
+select day, split_part(step, ':', 1) as step, sum(count) from chat_steps group by 1, 2 order by 1 desc, 2;
 ```
 
 ### Trusted domains

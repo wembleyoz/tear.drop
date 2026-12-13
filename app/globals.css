@@ -267,6 +267,7 @@ main {
 .welcome p { text-wrap: pretty; }
 .welcome .honest { font-size: 0.97rem; margin: 0.7rem 0; }
 .welcome .ask { font-family: var(--display); font-size: 1.35rem; color: var(--parchment); }
+.welcome .hint { font-size: 0.97rem; margin: -0.4rem auto 0.7rem; max-width: 22rem; text-wrap: balance; }
 /* The starters answer the question, so they sit close under it. */
 .welcome:has(+ .starters) { margin-bottom: 0; }
 .welcome:has(+ .starters) > :last-child { margin-bottom: 0.5rem; }

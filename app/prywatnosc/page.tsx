@@ -6,7 +6,7 @@ import Link from "next/link";
 import TermsChoice from "./terms-choice";
 
 export const metadata: Metadata = {
-  title: "Prywatność (szkic)",
+  title: "Prywatność",
   robots: { index: false },
 };
 
@@ -16,13 +16,9 @@ export default function PrivacyPage() {
       <h1>Prywatność</h1>
       <div className="divider short" aria-hidden="true" />
       <div className="prose">
-        <p className="draft">
-          To jest szkic do sprawdzenia przez prawnika. Nie jest jeszcze obowiązującą polityką prywatności.
-        </p>
-
         <h3>Kto odpowiada za dane</h3>
         <p>
-          Administrator: Michał Porydzaj. Kontakt w sprawach danych:{" "}
+          Za dane odpowiada twórca Teardrop. Kontakt w sprawach danych:{" "}
           <a href="mailto:tsadespeaks@duck.com">tsadespeaks@duck.com</a>.
         </p>
 
@@ -93,10 +89,12 @@ export default function PrivacyPage() {
           zapytania, który według Vercel znika po 24 godzinach. Strona nie przekazuje tam treści rozmów ani łez.
         </p>
         <p>
-          Strona liczy też, ile rozmów zaczyna się każdego dnia i z której kampanii, jeśli adres ją oznaczał, oraz ile
-          razy pokazała pytanie o zgodę na rozmowę, ile razy ktoś je odłożył albo się zgodził, ile razy padła pierwsza
-          wiadomość nowej rozmowy i przyszła na nią pierwsza odpowiedź Świadka, ile razy w rozmowie pojawił się błąd i
-          ile razy rozmowy nie udało się zacząć. Zapisuje tylko te liczby, bez niczego, co wskazuje na osobę albo
+          Strona liczy też, ile rozmów zaczyna się każdego dnia i z której kampanii, jeśli adres ją oznaczał. Osobno
+          dla każdego źródła kampanii liczy, ile razy otworzyła pustą rozmowę, ile razy ktoś przyszedł z pytaniem ze
+          strony głównej, wybrał podpowiedź albo sam zaczął coś pisać (bez treści i bez naciśnięć klawiszy), ile razy
+          pokazała pytanie o zgodę na rozmowę, ile razy ktoś je odłożył albo się zgodził, ile razy padła pierwsza
+          wiadomość nowej rozmowy i przyszła na nią pierwsza odpowiedź Świadka, ile razy w rozmowie pojawił się błąd.
+          Liczy też, ile razy rozmowy nie udało się zacząć. Zapisuje tylko te liczby, bez niczego, co wskazuje na osobę albo
           rozmowę.
         </p>
         <p>
@@ -162,6 +160,10 @@ export default function PrivacyPage() {
 
         <p>
           <Link href="/rozmowa">Wróć do rozmowy</Link>
+        </p>
+
+        <p className="draft">
+          To jest szkic do sprawdzenia przez prawnika. Nie jest jeszcze obowiązującą polityką prywatności.
         </p>
       </div>
     </main>
