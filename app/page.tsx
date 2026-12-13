@@ -11,8 +11,9 @@ import ExampleConversation from "./example-conversation";
 // headline, the essence, one sentence on what happens here, then the way in. No word on price: "free"
 // makes people look for the catch. That question is answered in "Zanim wejdziesz".
 // One way in, with no card of the day and no draw link: the front page invites into the
-// conversation, the cards wait inside it. Under the button, quieter, one question for someone who does
-// not know what to write: it fills the message box, the person still sends it. The open text
+// conversation, the cards wait inside it. Above the button, quieter, one question for someone who does
+// not know what to write: first the question, then the way in. It opens the conversation with an
+// invitation about the day; the button opens the plain one. The open text
 // explains little and names no Christian examples. What people ask before entering, where it comes from included, is
 // answered plainly but folded, in "Zanim wejdziesz".
 // After the hero: what Teardrop is about ("Rozpoznanie"), a fragment of a real conversation that
@@ -51,8 +52,8 @@ export default function Landing() {
           Pomaga Ci to dostrzec.
         </p>
         <div className="land-actions land-choice">
-          <Link href={CHAT_PATH} className="talk whisper">Szepnij słowo</Link>
           <Link href={ALMOST_MISSED_HREF} className="more">Co dziś prawie Ci umknęło?</Link>
+          <Link href={CHAT_PATH} className="talk whisper">Szepnij słowo</Link>
         </div>
       </section>
 

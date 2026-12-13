@@ -24,7 +24,7 @@ export const REQUEST_PARAM = "z";
 export const WHAT_IS_HASH = "czym-jest-teardrop";
 export const ASK_WHAT_IS = "Czym jest Teardrop?";
 
-/** About what nearly slipped by today: once the front page's button, now a small way in under it.
+/** About what nearly slipped by today: once the front page's button, now a small way in above it.
  *  It no longer puts a question to the Witness in the person's mouth: the question is asked of the
  *  person, above an empty box, and they answer it in their own words. The hash rides in the query
  *  too, for browsers that drop it. */
