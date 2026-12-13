@@ -77,6 +77,7 @@ export default function PrivacyPage() {
             Łzy, które nie są na koncie, i zaznaczone przy nich Światło, dopóki ich nie usuniesz albo nie przeniesiesz
             na konto, oraz to, że zostają tu na Twoje życzenie (localStorage).
           </li>
+          <li>Czy dolna część menu jest rozwinięta (localStorage).</li>
           <li>Po zalogowaniu: pliki cookie niezbędne do utrzymania logowania.</li>
         </ul>
         <p>Nie ma tu reklam.</p>

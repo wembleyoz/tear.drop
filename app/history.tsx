@@ -2,14 +2,14 @@
 
 // What the side menu holds: the saved conversations, the other pages and the account.
 
-import { CalendarDays, Droplet, History as HistoryIcon, Layers, Settings, Shield, Sparkles } from "lucide-react";
+import { CalendarDays, ChevronUp, Droplet, History as HistoryIcon, Layers, Settings, Shield, Sparkles } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Suspense, useState, type ReactNode } from "react";
 import { authClient } from "@/lib/auth/client";
 import type { ConversationSummary } from "@/lib/records";
 import { CHAT_PATH } from "./card-links";
-import { useCurrentConversation, useDataRevision, useHistoryRevision } from "./chat-storage";
+import { keepMenuUnfolded, useCurrentConversation, useDataRevision, useHistoryRevision, useMenuUnfolded } from "./chat-storage";
 import { groupByDay } from "./dates";
 import Drop from "./drop";
 import Install from "./install";
@@ -105,9 +105,10 @@ function Saved() {
   );
 }
 
-/** The menu as the table of contents of a personal book: one's own way first (tears, Light,
- *  conversations), then the deck to contemplate, and the practical pages last. The conversation
- *  itself is the "Nowa rozmowa" button above.
+/** The menu as the table of contents of a personal book: one's own way first (tears,
+ *  conversations, Light), then the card of the day, the one page that changes every day. The rest
+ *  (the deck and the practical pages) waits folded above a quiet arrow. The conversation itself is
+ *  the "Nowa rozmowa" button above.
  *  Groups are parted by thin lines, without headings. */
 export function MenuLinks() {
   const { data: session } = authClient.useSession();
@@ -117,38 +118,86 @@ export function MenuLinks() {
         <Droplet aria-hidden="true" />
         Twoje łzy
       </NavLink>
-      <NavLink href="/swiatlo">
-        <Sparkles aria-hidden="true" />
-        Mapa Światła
-      </NavLink>
       {session && (
         <NavLink href="/rozmowy">
           <HistoryIcon aria-hidden="true" />
           Twoje rozmowy
         </NavLink>
       )}
+      <NavLink href="/swiatlo">
+        <Sparkles aria-hidden="true" />
+        Mapa Światła
+      </NavLink>
       <div className="links-sep" aria-hidden="true" />
       <NavLink href="/karta-dnia">
         <CalendarDays aria-hidden="true" />
         Karta dnia
       </NavLink>
-      <NavLink href="/talia">
-        <Layers aria-hidden="true" />
-        Talia
-      </NavLink>
-      <div className="links-sep" aria-hidden="true" />
-      {session && (
-        <NavLink href="/ustawienia" className="admin">
-          <Settings aria-hidden="true" />
-          Ustawienia
-        </NavLink>
-      )}
-      <NavLink href="/prywatnosc" className="admin">
-        <Shield aria-hidden="true" />
-        Prywatność
-      </NavLink>
-      <Install />
+      {/* The address is known only at request time on some pages, hence the folded fallback. */}
+      <Suspense fallback={<Folded signedIn={Boolean(session)} path={null} />}>
+        <FoldedHere signedIn={Boolean(session)} />
+      </Suspense>
     </nav>
+  );
+}
+
+/** The pages under the arrow. On one of them the fold opens by itself, so the menu shows where one is. */
+const FOLDED_PAGES = ["/talia", "/ustawienia", "/prywatnosc"];
+
+function FoldedHere({ signedIn }: { signedIn: boolean }) {
+  return <Folded signedIn={signedIn} path={usePathname()} />;
+}
+
+/** Folded by default. The person's own choice is kept in this browser (chat-storage.ts); opening by
+ *  itself on one of the folded pages is not a choice and is not kept. */
+function Folded({ signedIn, path }: { signedIn: boolean; path: string | null }) {
+  const inside = path !== null && FOLDED_PAGES.includes(path);
+  const kept = useMenuUnfolded();
+  const [here, setHere] = useState(inside);
+  const [seen, setSeen] = useState(path);
+  if (path !== seen) {
+    setSeen(path);
+    if (inside) setHere(true);
+  }
+  const open = kept || here;
+
+  function toggle() {
+    if (open) setHere(false);
+    keepMenuUnfolded(!open);
+  }
+  return (
+    <>
+      <div id="links-folded" className="links-folded" hidden={!open}>
+        <NavLink href="/talia">
+          <Layers aria-hidden="true" />
+          Talia
+        </NavLink>
+        <div className="links-sep" aria-hidden="true" />
+        {signedIn && (
+          <NavLink href="/ustawienia" className="admin">
+            <Settings aria-hidden="true" />
+            Ustawienia
+          </NavLink>
+        )}
+        <NavLink href="/prywatnosc" className="admin">
+          <Shield aria-hidden="true" />
+          Prywatność
+        </NavLink>
+        <Install />
+      </div>
+      {/* Under the folded links, not above them: the menu sits at the bottom of the rail, so the
+          links unfold upwards and the arrow stays under the finger. It points to where they appear. */}
+      <button
+        type="button"
+        className="links-more"
+        aria-label="Więcej"
+        aria-expanded={open}
+        aria-controls="links-folded"
+        onClick={toggle}
+      >
+        <ChevronUp aria-hidden="true" />
+      </button>
+    </>
   );
 }
 

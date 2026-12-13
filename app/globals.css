@@ -233,6 +233,24 @@ button.icon svg { width: 1.3rem; height: 1.3rem; fill: none; stroke: currentColo
 /* Thin-stroked icons: antique gold for the ways in, a quieter tone for the practical pages. */
 .links svg { flex: none; width: 1rem; height: 1rem; stroke-width: 1.4; color: var(--gold-soft); }
 .links .admin svg { color: #8d8599; }
+/* The quiet arrow that unfolds the rest of the menu: a whole row to tap, only the arrow to see. */
+.links-more {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: var(--s1);
+  line-height: var(--lh-s);
+  color: var(--gold-soft);
+  background: none;
+  border: 0;
+  border-radius: 0.8rem;
+  cursor: pointer;
+}
+.links-more:hover, .links-more:focus-visible { color: var(--gold); background: #ffffff0c; outline: none; }
+.links-more svg { flex: none; width: 1rem; height: var(--lh-s); stroke-width: 1.4; transition: transform 0.4s ease; }
+.links-more[aria-expanded="true"] svg { transform: rotate(180deg); }
+/* No display here: it would override [hidden] and the fold would never close. */
 .links-sep { flex: none; height: 1px; margin: var(--s1); background: linear-gradient(90deg, #d8bd8438, transparent 85%); }
 .install-button {
   display: flex;

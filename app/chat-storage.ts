@@ -1,6 +1,7 @@
 // What this browser keeps. sessionStorage holds the current conversation until the tab closes:
 // its token, and its content only while it is not saved to an account. localStorage holds the tears
-// that are not on an account, and the consent to the conversation given in this browser.
+// that are not on an account, the consent to the conversation given in this browser, and whether
+// the lower part of the menu is unfolded.
 
 import { useSyncExternalStore } from "react";
 import { endedWithTear, type ChatItem } from "@/lib/chat-items";
@@ -231,4 +232,40 @@ export function onNewChatWanted(begin: () => void): () => void {
     clearTimeout(waiting);
     chats.delete(take);
   };
+}
+
+// The lower part of the menu, unfolded by the person's own click. Only that is kept, as "1"; folded
+// is the absence of the key. Other tabs follow through the storage event.
+
+const MENU_KEY = "teardrop-menu-open";
+const menuListeners = new Set<() => void>();
+
+function subscribeMenu(listener: () => void) {
+  menuListeners.add(listener);
+  window.addEventListener("storage", listener);
+  return () => {
+    menuListeners.delete(listener);
+    window.removeEventListener("storage", listener);
+  };
+}
+
+function menuStored(): boolean {
+  try {
+    return localStorage.getItem(MENU_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+
+/** Folded on the server and until the page runs in the browser. */
+export const useMenuUnfolded = () => useSyncExternalStore(subscribeMenu, menuStored, () => false);
+
+export function keepMenuUnfolded(unfolded: boolean): void {
+  try {
+    if (unfolded) localStorage.setItem(MENU_KEY, "1");
+    else localStorage.removeItem(MENU_KEY);
+  } catch {
+    // No storage: the menu still opens and closes, it just will not be remembered.
+  }
+  menuListeners.forEach((listener) => listener());
 }
