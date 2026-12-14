@@ -18,31 +18,11 @@ export const QUESTIONS: Question[] = [
   {
     q: "Jak korzystać z Teardrop?",
     open: true,
-    a: "Przyjdź z czymś małym i prawdziwym z dzisiejszego dnia. Jedno zdanie wystarczy. Pisz krócej, niż myślisz, bo Świadek idzie za szczegółem. Gdy tylko powtarza Twoje słowa, zatrzymaj się na chwilę: to pauza, nie błąd. Przy karcie nie pytaj, co znaczy, tylko zauważ, co w Tobie poruszyła. Łzy nie trzeba szukać, przychodzi sama, gdy coś rozpoznasz. Lepiej pięć minut wieczorem niż godzina raz w miesiącu. A najważniejsze dzieje się potem, gdy wracasz do swojego dnia z odrobinę większą uwagą.",
+    a: "Przyjdź z czymś małym i prawdziwym z dzisiejszego dnia. Jedno zdanie wystarczy. Gdy Świadek tylko powtarza Twoje słowa, zatrzymaj się na chwilę: to pauza, nie błąd. Łzy nie trzeba szukać, przychodzi sama, gdy coś rozpoznasz. A najważniejsze dzieje się potem, gdy wracasz do swojego dnia z odrobinę większą uwagą.",
   },
   {
-    q: "W jaki sposób Teardrop pomaga zrozumieć siebie?",
-    a: "Piszesz, z czym przychodzisz: sytuację, myśl albo uczucie. Świadek nie ocenia i nie doradza. Zadaje pytania, które pomagają Ci zobaczyć, co w tym jest naprawdę Twoje. Jeśli chcesz, karta podsuwa obraz, od którego można zacząć.\n\nGdy coś dostrzeżesz, Świadek może zaprosić Cię, żeby nazwać to jednym zdaniem. To zdanie zostaje jako łza i możesz do niego wrócić.",
-  },
-  {
-    q: "Czy Teardrop jest tarotem?",
-    a: "Nie. Teardrop nie służy do wróżenia ani przewidywania przyszłości. Karty są symbolami, które otwierają przestrzeń do refleksji nad teraźniejszością.",
-  },
-  {
-    q: "Kim jest Świadek i dlaczego jest sztuczną inteligencją?",
-    a: "Świadek jest technologicznym żyroskopem do interpretowania rzeczywistości. Nie wskazuje Ci kierunku, lecz daje dodatkowy punkt odniesienia, dzięki któremu możesz spojrzeć na własne doświadczenia z innej perspektywy.\n\nNie mówi, kim jesteś. Nie rozstrzyga, co jest prawdą. Może się mylić.\n\nPomaga Ci dostrzec siebie. Rozpoznanie należy do Ciebie.",
-  },
-  {
-    q: "Czy Teardrop jest aplikacją religijną?",
-    a: "Teardrop czerpie inspirację z Ewangelii, mistyki chrześcijańskiej i symboliki hebrajskiej, ale nie wymaga przyjęcia żadnego światopoglądu. W talii znajdziesz również fragmenty Ewangelii, które możesz odczytywać duchowo, filozoficznie lub symbolicznie.\n\nNiezależnie od tego, w co wierzysz, jest tu miejsce dla Ciebie.",
-  },
-  {
-    q: "Czy Teardrop to medytacja?",
-    a: "Nie w sensie techniki: nie uczysz się tu oddechu ani skupienia. Teardrop jest bliższy temu, co różne tradycje kontemplacyjne znają jako nagłe rozpoznanie: w mistyce chrześcijańskiej, ale też na przykład w zenie, który nazywa je satori. Takiej chwili nie da się nikomu podać. Można tylko zrobić dla niej miejsce, i tym jest rozmowa ze Świadkiem.",
-  },
-  {
-    q: "Dlaczego nie wybieram karty samodzielnie?",
-    a: "Kartę losuje aplikacja. Jej symbol staje się punktem wyjścia do rozmowy, a nie odpowiedzią na Twoje pytania. To Ty odkrywasz, jakie znaczenie ma dla Ciebie.",
+    q: "Kim jest Świadek?",
+    a: "Świadek jest sztuczną inteligencją stworzoną do uważnej rozmowy.\n\nZatrzymuje się przy słowie, które wypowiadasz mimochodem. Czasem stawia obok siebie dwie Twoje myśli. Czasem zapyta, czasem odpowie jednym zdaniem, a czasem zostawi miejsce na ciszę.\n\nNie mówi, kim jesteś. Może się mylić. Rozpoznanie należy do Ciebie.",
   },
   {
     q: "Czym jest łza?",
@@ -51,6 +31,18 @@ export const QUESTIONS: Question[] = [
   {
     q: "Czym jest Światło i Mapa Światła?",
     a: "Każda karta ma swoje Światło: kilka jakości, które w sobie niesie. Gdy łza powstaje w rozmowie przy karcie, w „Twoich łzach” możesz zaznaczyć pod nią to Światło, które w niej rozpoznajesz. Nikt nie zaznacza go za Ciebie.\n\nNa Mapie Światła zapalają się karty, przy których powstały Twoje łzy, a te, w których rozpoznajesz Światło, świecą jaśniej. Z czasem układają się w konstelacje.\n\nŁza z rozmowy bez karty nie ma Światła. Zostaje tym, czym jest: jednym zdaniem rozpoznania.",
+  },
+  {
+    q: "Czy Teardrop jest tarotem?",
+    a: "Nie. Teardrop nie służy do wróżenia ani przewidywania przyszłości. Karty są symbolami, które otwierają przestrzeń do refleksji nad teraźniejszością.",
+  },
+  {
+    q: "Czy Teardrop jest aplikacją religijną?",
+    a: "Teardrop czerpie inspirację z Ewangelii, mistyki chrześcijańskiej i symboliki hebrajskiej, ale nie wymaga przyjęcia żadnego światopoglądu. W talii znajdziesz również fragmenty Ewangelii, które możesz odczytywać duchowo, filozoficznie lub symbolicznie.\n\nNiezależnie od tego, w co wierzysz, jest tu miejsce dla Ciebie.",
+  },
+  {
+    q: "Czy Teardrop to medytacja?",
+    a: "Nie w sensie techniki: nie uczysz się tu oddechu ani skupienia. Teardrop jest bliższy temu, co różne tradycje kontemplacyjne znają jako nagłe rozpoznanie. Takiej chwili nie da się nikomu podać. Można tylko zrobić dla niej miejsce, i tym jest rozmowa ze Świadkiem.",
   },
   {
     q: "Czy Teardrop zastępuje psychoterapię?",
