@@ -1,24 +1,22 @@
-// A fragment of one real conversation with the Witness, chosen by the author (2026-12-09): it shows
-// what words alone cannot, that the Witness gives the person's own words back and the recognition
-// stays theirs. The person's lines are the author's, verbatim, cut to their heart. Drawn with the
-// chat's own look, but still: no buttons, nothing to press.
+// The fragment the author chose on 2026-12-14. The Witness's lines are verbatim from a test run of
+// Sonnet 5.5 at effort low that day; the person's lines were written for that test. Cut before the
+// Witness's last echo, so the tear closes it. Drawn with the chat's own look, but still: no buttons,
+// nothing to press.
 
 import Drop from "./drop";
 
 type Line = { who: "person" | "witness"; text: string };
 
 const LINES: Line[] = [
-  { who: "person", text: "Od dawna wiem, że nie muszę nikomu udowadniać swojej wartości. Ale zauważam, że nadal to robię." },
-  { who: "witness", text: "Kiedy to zauważasz, co dzieje się tuż przed tym, jak zaczynasz coś udowadniać?" },
-  { who: "person", text: "Chyba pojawia się we mnie lęk, że jeśli nie zrobię czegoś wyjątkowego, stanę się dla innych niewidzialny." },
-  { who: "witness", text: "Niewidzialny." },
-  { who: "person", text: "Nie próbuję udowodnić swojej wartości. Próbuję zasłużyć na to, żeby zostać zauważonym." },
-  { who: "witness", text: "Próbujesz zasłużyć na to, żeby zostać zauważonym." },
-  { who: "person", text: "Tak. I chyba po raz pierwszy naprawdę to rozumiem..." },
-  { who: "witness", text: "Jeśli chcesz, ujmij to w jednym zdaniu, swoimi słowami.\nMożesz też nic nie dopisywać." },
+  { who: "person", text: "Myślałem dziś o tym, czemu ciągle się spieszę." },
+  { who: "witness", text: "Mówisz „ciągle”. Kiedy ostatnio tak się spieszyłeś, dokąd cię to niosło?" },
+  { who: "person", text: "Chyba nie muszę zasłużyć na odpoczynek." },
+  { who: "witness", text: "Chyba nie musisz zasłużyć na odpoczynek." },
+  { who: "person", text: "Tak, to prawda, czuję to." },
+  { who: "witness", text: "Że nie musisz zasłużyć na odpoczynek, a tak długo się spieszyłeś. Jeśli chcesz, ujmij to teraz jednym własnym zdaniem." },
 ];
 
-const TEAR = "Moja wartość nie zależy od tego, czy ktoś mnie zauważa.";
+const TEAR = "Nie muszę na nic zasługiwać, żeby odpocząć.";
 
 export default function ExampleConversation() {
   return (
