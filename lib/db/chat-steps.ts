@@ -22,8 +22,8 @@ export const BROWSER_STEPS = [
   "chat-error",
 ] as const;
 export type BrowserStep = (typeof BROWSER_STEPS)[number];
-/** Steps the server notes when it refuses to start a conversation. */
-export type ServerStep = "refused-bot" | "refused-cap";
+/** Steps the server notes when it refuses to start a conversation, or fails to (see lib/alert.ts). */
+export type ServerStep = "refused-bot" | "refused-cap" | "start-failed";
 export type ChatStep = BrowserStep | ServerStep;
 
 export const isBrowserStep = (value: unknown): value is BrowserStep =>
@@ -35,11 +35,13 @@ export function countedName(step: ChatStep, source = ""): string {
   return source ? `${step}:${source}` : step;
 }
 
-/** Adds one to today's count of a step, the day taken in Polish time. `source` is a clean campaign
- *  tag (see cleanTag) or empty. */
-export async function countStep(step: ChatStep, source = ""): Promise<void> {
-  await db()
+/** Adds one to today's count of a step, the day taken in Polish time, and returns the new count.
+ *  `source` is a clean campaign tag (see cleanTag) or empty. */
+export async function countStep(step: ChatStep, source = ""): Promise<number> {
+  const [row] = await db()
     .insert(chatSteps)
     .values({ day: sql`(now() at time zone 'Europe/Warsaw')::date`, step: countedName(step, source), count: 1 })
-    .onConflictDoUpdate({ target: [chatSteps.day, chatSteps.step], set: { count: sql`${chatSteps.count} + 1` } });
+    .onConflictDoUpdate({ target: [chatSteps.day, chatSteps.step], set: { count: sql`${chatSteps.count} + 1` } })
+    .returning({ count: chatSteps.count });
+  return row?.count ?? 0;
 }

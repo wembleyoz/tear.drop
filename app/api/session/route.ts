@@ -3,6 +3,7 @@
 // `campaign` is the campaign tag they came in by, if any, and only goes into the daily count.
 
 import { checkBotId } from "botid/server";
+import { alertStartFailure } from "@/lib/alert";
 import { readCampaign } from "@/lib/campaign";
 import { optionalUser } from "@/lib/auth/session";
 import { config } from "@/lib/config";
@@ -72,6 +73,7 @@ export async function POST(request: Request) {
   } catch (error) {
     if (error instanceof LimitError) return jsonError(429, error.message);
     console.error("create session failed:", (error as Error).message);
+    after(() => alertStartFailure(error, config.agentId()));
     return jsonError(502, "Nie udało się rozpocząć rozmowy.");
   }
 }
