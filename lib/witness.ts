@@ -36,6 +36,18 @@ export type UiEvent =
 
 export class LimitError extends Error {}
 
+/** What the person sees when a turn ends. A refusal (the model's safety classifier declined the reply) would
+ *  otherwise end the turn with nothing on screen, so it gets a short line and the conversation stays open. */
+export function idleEvent(reason: string | undefined): UiEvent {
+  if (reason === "budget_reached") {
+    return { type: "error", ended: true, message: "Ta rozmowa doszła do swojego końca. Możesz zacząć nową." };
+  }
+  if (reason === "refusal") {
+    return { type: "error", message: "Świadek nie może teraz odpowiedzieć. Spróbuj powiedzieć to inaczej." };
+  }
+  return { type: "done" };
+}
+
 /** The fields this file reads from stream and history events. The SDK's own union has 40+ members;
  *  one loose shape keeps the relay readable. */
 type RawEvent = {
@@ -265,11 +277,7 @@ export async function* runTurn(sessionId: string, text: string): AsyncGenerator<
       case "session.status_idle": {
         const reason = ev.stop_reason?.type;
         if (reason === "requires_action") break; // waiting for a tool result we are sending
-        if (reason === "budget_reached") {
-          yield { type: "error", ended: true, message: "Ta rozmowa doszła do swojego końca. Możesz zacząć nową." };
-        } else {
-          yield { type: "done" };
-        }
+        yield idleEvent(reason);
         return;
       }
       case "session.status_terminated":
