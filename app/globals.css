@@ -1009,6 +1009,7 @@ button.day-tear[aria-expanded="true"] .drop { filter: drop-shadow(0 0 0.4rem #f0
 .land-actions .more { color: var(--muted); }
 .land-actions .more:hover { color: var(--gold-soft); }
 .land-actions.land-choice { flex-direction: column; gap: var(--s3); margin-top: var(--s4); }
+.land-note { margin: var(--s3) auto 0; max-width: 24rem; font-size: 0.95rem; line-height: var(--lh-s); color: var(--muted); text-wrap: balance; }
 /* The way in on the front page: a drop of glass with a faint gold light of its own, breathing slowly. */
 .land-choice .whisper {
   display: inline-flex;

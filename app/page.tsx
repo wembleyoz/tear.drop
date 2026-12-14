@@ -55,6 +55,7 @@ export default function Landing() {
           <Link href={ALMOST_MISSED_HREF} className="more">Co dziś prawie Ci umknęło?</Link>
           <Link href={CHAT_PATH} className="talk whisper">Szepnij słowo</Link>
         </div>
+        <p className="land-note">Napisz do Świadka, sztucznej inteligencji. Bezpłatnie i bez zakładania konta.</p>
       </section>
 
       <div className="thread" aria-hidden="true" />
