@@ -1004,6 +1004,7 @@ button.day-tear[aria-expanded="true"] .drop { filter: drop-shadow(0 0 0.4rem #f0
 @media (min-width: 30rem) {
   .land-witness { line-height: var(--lh-l); }
 }
+.land-witness .land-gold { color: var(--gold); }
 .land-actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: var(--s2) var(--s3); margin-top: var(--s4); }
 .land-actions .talk { padding: var(--s2) var(--s4); font-size: 1.15rem; }
 .land-actions .more { color: var(--muted); }

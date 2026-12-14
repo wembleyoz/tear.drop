@@ -49,13 +49,13 @@ export default function Landing() {
           <br />
           Nie mówi, kim jesteś.
           <br />
-          Pomaga Ci to dostrzec.
+          <span className="land-gold">Pomaga Ci to dostrzec.</span>
         </p>
         <div className="land-actions land-choice">
           <Link href={ALMOST_MISSED_HREF} className="more">Co dziś prawie Ci umknęło?</Link>
           <Link href={CHAT_PATH} className="talk whisper">Szepnij słowo</Link>
         </div>
-        <p className="land-note">Napisz do Świadka, sztucznej inteligencji. Bezpłatnie i bez zakładania konta.</p>
+        <p className="land-note">Napisz do Świadka. Bezpłatnie i bez rejestracji.</p>
       </section>
 
       <div className="thread" aria-hidden="true" />
