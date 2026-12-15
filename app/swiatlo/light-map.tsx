@@ -169,9 +169,9 @@ export default function LightMap({ data }: { data: LightMapData }) {
         <svg className="sky" viewBox="-425 -425 850 850" role="img" aria-label="Koło dwudziestu dwóch liter z kartami talii. Świecą karty, przy których popłynęła łza.">
           <defs>
             <radialGradient id="spark">
-              <stop offset="0%" stopColor="#fff6dc" />
-              <stop offset="45%" stopColor="#f0d794" />
-              <stop offset="100%" stopColor="#d8bd84" stopOpacity="0" />
+              <stop offset="0%" style={{ stopColor: "var(--spark)" }} />
+              <stop offset="45%" style={{ stopColor: "var(--gold)" }} />
+              <stop offset="100%" style={{ stopColor: "var(--gold-soft)" }} stopOpacity="0" />
             </radialGradient>
             <filter id="glow" x="-200%" y="-200%" width="500%" height="500%">
               <feGaussianBlur stdDeviation="9" />

@@ -40,8 +40,9 @@ export default function StringSound() {
       path.current?.setAttribute("d", d);
       if (path.current) path.current.style.strokeWidth = (1 + 0.6 * glow).toFixed(2);
       if (svg.current) {
-        const alpha = Math.round(glow * 200).toString(16).padStart(2, "0");
-        svg.current.style.filter = `drop-shadow(0 0 ${(4 * glow).toFixed(1)}px #f0d794${alpha})`;
+        // The light around the string, in the theme's own gold (globals.css).
+        const alpha = Math.round(glow * 200) / 255;
+        svg.current.style.filter = `drop-shadow(0 0 ${(4 * glow).toFixed(1)}px rgb(var(--glow-rgb) / ${alpha.toFixed(3)}))`;
       }
       if (now - start < DURATION) frame = requestAnimationFrame(step);
       else setDone(true);
@@ -56,8 +57,8 @@ export default function StringSound() {
     <svg ref={svg} className="string" aria-hidden="true">
       <defs>
         <linearGradient id="string-fade" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="100%">
-          <stop offset="0" stopColor="#d8bd84" />
-          <stop offset="1" stopColor="#d8bd84" stopOpacity="0" />
+          <stop offset="0" style={{ stopColor: "var(--gold-soft)" }} />
+          <stop offset="1" style={{ stopColor: "var(--gold-soft)" }} stopOpacity="0" />
         </linearGradient>
       </defs>
       <path ref={path} d="M6.5 0 L6.5 0" stroke="url(#string-fade)" />
