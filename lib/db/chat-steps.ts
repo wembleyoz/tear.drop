@@ -3,6 +3,7 @@
 import { sql } from "drizzle-orm";
 import { db } from "./client";
 import { chatSteps } from "./schema";
+import { countsHere } from "../counting";
 
 /** Steps the browser reports: an empty new conversation opened, the front page's question greeting
  *  someone, the person beginning to type in the empty box themselves (each at most once a tab,
@@ -35,9 +36,11 @@ export function countedName(step: ChatStep, source = ""): string {
   return source ? `${step}:${source}` : step;
 }
 
-/** Adds one to today's count of a step, the day taken in Polish time, and returns the new count.
+/** Adds one to today's count of a step, the day taken in Polish time, and returns the new count
+ *  (0 outside production, where nothing is counted).
  *  `source` is a clean campaign tag (see cleanTag) or empty. */
 export async function countStep(step: ChatStep, source = ""): Promise<number> {
+  if (!countsHere()) return 0;
   const [row] = await db()
     .insert(chatSteps)
     .values({ day: sql`(now() at time zone 'Europe/Warsaw')::date`, step: countedName(step, source), count: 1 })
