@@ -10,6 +10,7 @@
   --text: #ece6da;
   --muted: #b2aabd;
   --rose: #eeb0b0;
+  --coral-rgb: 236 140 112;  /* the person's own words: gold is the light, coral is the person */
 
   /* What the page is drawn with. The parchment theme below changes only these, never the rules. */
   --bright: #fdf5e6;           /* headings and the words that matter most */
@@ -58,51 +59,53 @@
   --s12: 5.4rem;    /* three lines */
 }
 
-/* Parchment: the same page by day, when the phone or computer is set to a light appearance. A page of
-   an illuminated manuscript: warm ivory, umber ink, gold turned to ochre and bronze as it is on paper.
-   No switch on the page: it follows the device (the author's choice, 2026-12-15). The cards stay dark,
-   as printed cards lying on the page. Text colours keep at least 4.5:1 against the parchment. */
+/* Pearl by day, when the phone or computer is set to a light appearance: luminous ivory with a faint
+   iridescence behind the glass, navy for the ink, and gold kept gold. The night of the dark theme
+   becomes the writing, as lapis and gold on an illuminated page. No switch on the page: it follows the
+   device (the author's choice, 2026-12-15; a warm parchment version felt barren). The cards stay dark,
+   as printed cards lying on the page. Text colours keep at least 4.5:1 against the pearl. */
 @media (prefers-color-scheme: light) {
   :root {
     color-scheme: light;
-    --night: #f5eddc;
-    --gold: #8a5f17;
-    --gold-soft: #7d5c22;
-    --gold-line: #7d5c224d;
-    --text: #2f2519;
-    --muted: #6b5d4c;
+    --night: #f4f2ee;
+    --gold: #8a6516;
+    --gold-soft: #7f6020;
+    --gold-line: #b08c4259;
+    --text: #1a2440;
+    --muted: #4f5a73;
     --rose: #a33b3b;
-    --bright: #1e160d;
-    --gold-rgb: 125 92 34;
-    --glow-rgb: 196 146 52;
-    --glint-rgb: 90 70 48;
+    --coral-rgb: 214 104 78;
+    --bright: #0f1730;
+    --gold-rgb: 176 140 66;
+    --glow-rgb: 212 170 80;
+    --glint-rgb: 26 36 64;
     --sheen-rgb: 255 255 255;
-    --shade-rgb: 74 56 34;
-    --night-rgb: 245 237 220;
-    --panel: #fbf6ec;
-    --drawer: #f8f1e4eb;
-    --scrim: #3b2f2259;
-    --field: #ffffffb3;
-    --quiet: #8a7f72;
-    --faq-glow: #c9a5541f;
-    --spark: #f6d98a;
+    --shade-rgb: 20 28 56;
+    --night-rgb: 244 242 238;
+    --panel: #fbfaf7;
+    --drawer: #f7f5f1eb;
+    --scrim: #0f173059;
+    --field: #ffffffc0;
+    --quiet: #7d8396;
+    --faq-glow: #8fa3d61f;
+    --spark: #f2d488;
     --sky:
-      radial-gradient(40rem 30rem at 86% -6%, #e3b85a33, transparent 70%),
-      radial-gradient(38rem 38rem at -4% 22%, #c99bb024, transparent 70%),
-      radial-gradient(46rem 34rem at 76% 108%, #9fb3d826, transparent 70%),
-      radial-gradient(28rem 24rem at 22% 96%, #e0a49429, transparent 70%),
-      linear-gradient(180deg, #f8f2e6, #efe4cf);
-    --glass: linear-gradient(155deg, #ffffffb3, #ffffff70 46%, #ffffff94);
-    --glass-edge: #7d5c2230;
-    --lift: 0 1.2rem 3rem #4a38221c, inset 0 1px 0 #ffffffcc;
+      radial-gradient(40rem 30rem at 86% -6%, #ecd9a873, transparent 70%),
+      radial-gradient(38rem 38rem at -4% 22%, #c9bff07a, transparent 70%),
+      radial-gradient(46rem 34rem at 76% 108%, #adc3ea85, transparent 70%),
+      radial-gradient(28rem 24rem at 22% 96%, #efc6d35c, transparent 70%),
+      linear-gradient(180deg, #f8f7f4, #efede8);
+    --glass: linear-gradient(155deg, #ffffffc7, #ffffff80 46%, #ffffffa6);
+    --glass-edge: #1a24401c;
+    --lift: 0 1.2rem 3rem #141c381a, inset 0 1px 0 #ffffffe6;
   }
-  /* The calendar's washes, lighter on paper: the void a faint umber, not a grey smudge. :root wins over
-     the rules further down, which come later in the file. */
-  :root .day[data-group="roots"] { --tint: #2b4bab12; }
-  :root .day[data-group="flow"] { --tint: #2b7a9412; }
-  :root .day[data-group="void"] { --tint: #4a382212; }
+  /* The calendar's washes, lighter on pearl. :root wins over the rules further down, which come later
+     in the file. */
+  :root .day[data-group="roots"] { --tint: #2b4bab14; }
+  :root .day[data-group="flow"] { --tint: #2b7a9414; }
+  :root .day[data-group="void"] { --tint: #1a244012; }
   :root .day[data-group="light"] { --tint: #c99a3a24; }
-  :root .day[data-group="archetypes"] { --tint: #6d2f9c10; }
+  :root .day[data-group="archetypes"] { --tint: #6d2f9c12; }
 }
 
 * { box-sizing: border-box; }
@@ -398,6 +401,9 @@ main {
   border-radius: 1.4rem 1.4rem 0.35rem 1.4rem;
   box-shadow: inset 0 1px 0 rgb(var(--sheen-rgb) / 0.07);
 }
+/* The person's words, edged in coral beside the Witness's gold line: one meaning only, used nowhere else
+   (the author's choice, 2026-12-15). */
+.msg.person span { border-color: rgb(var(--coral-rgb) / 0.5); box-shadow: 0 0 1.2rem rgb(var(--coral-rgb) / 0.12), inset 0 1px 0 rgb(var(--sheen-rgb) / 0.07); }
 .msg.witness { padding-left: var(--s3); background: linear-gradient(var(--gold-soft), transparent) left / 1px 100% no-repeat; }
 .msg.witness strong { font-weight: 600; color: var(--bright); }
 .msg.witness em { color: var(--gold-soft); }
