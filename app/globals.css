@@ -1,7 +1,7 @@
 /* Teardrop: Paris at the blue hour behind frosted glass. Night, parchment and champagne gold from
    the deck's palette (data/deck.json), with plum, lapis and rose glowing underneath. */
 :root {
-  color-scheme: dark;
+  color-scheme: dark;  /* the parchment theme below sets light */
   --night: #100e18;
   --parchment: #fdf5e6;
   --gold: #f0d794;
@@ -56,6 +56,53 @@
   --s6: 2.7rem;     /* a line and a half */
   --s8: 3.6rem;     /* two lines */
   --s12: 5.4rem;    /* three lines */
+}
+
+/* Parchment: the same page by day, when the phone or computer is set to a light appearance. A page of
+   an illuminated manuscript: warm ivory, umber ink, gold turned to ochre and bronze as it is on paper.
+   No switch on the page: it follows the device (the author's choice, 2026-12-15). The cards stay dark,
+   as printed cards lying on the page. Text colours keep at least 4.5:1 against the parchment. */
+@media (prefers-color-scheme: light) {
+  :root {
+    color-scheme: light;
+    --night: #f5eddc;
+    --gold: #8a5f17;
+    --gold-soft: #7d5c22;
+    --gold-line: #7d5c224d;
+    --text: #2f2519;
+    --muted: #6b5d4c;
+    --rose: #a33b3b;
+    --bright: #1e160d;
+    --gold-rgb: 125 92 34;
+    --glow-rgb: 196 146 52;
+    --glint-rgb: 90 70 48;
+    --sheen-rgb: 255 255 255;
+    --shade-rgb: 74 56 34;
+    --night-rgb: 245 237 220;
+    --panel: #fbf6ec;
+    --drawer: #f8f1e4eb;
+    --scrim: #3b2f2259;
+    --field: #ffffffb3;
+    --quiet: #8a7f72;
+    --faq-glow: #c9a5541f;
+    --spark: #f6d98a;
+    --sky:
+      radial-gradient(40rem 30rem at 86% -6%, #e3b85a33, transparent 70%),
+      radial-gradient(38rem 38rem at -4% 22%, #c99bb024, transparent 70%),
+      radial-gradient(46rem 34rem at 76% 108%, #9fb3d826, transparent 70%),
+      radial-gradient(28rem 24rem at 22% 96%, #e0a49429, transparent 70%),
+      linear-gradient(180deg, #f8f2e6, #efe4cf);
+    --glass: linear-gradient(155deg, #ffffffb3, #ffffff70 46%, #ffffff94);
+    --glass-edge: #7d5c2230;
+    --lift: 0 1.2rem 3rem #4a38221c, inset 0 1px 0 #ffffffcc;
+  }
+  /* The calendar's washes, lighter on paper: the void a faint umber, not a grey smudge. :root wins over
+     the rules further down, which come later in the file. */
+  :root .day[data-group="roots"] { --tint: #2b4bab12; }
+  :root .day[data-group="flow"] { --tint: #2b7a9412; }
+  :root .day[data-group="void"] { --tint: #4a382212; }
+  :root .day[data-group="light"] { --tint: #c99a3a24; }
+  :root .day[data-group="archetypes"] { --tint: #6d2f9c10; }
 }
 
 * { box-sizing: border-box; }

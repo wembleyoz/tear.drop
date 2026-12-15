@@ -29,7 +29,13 @@ export const metadata: Metadata = {
   appleWebApp: { capable: true, title: "Teardrop", statusBarStyle: "black" },
 };
 
-export const viewport: Viewport = { themeColor: "#100e18" };
+// The browser's bar takes the page's colour: night, or parchment when the device is set to light.
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f5eddc" },
+    { media: "(prefers-color-scheme: dark)", color: "#100e18" },
+  ],
+};
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
