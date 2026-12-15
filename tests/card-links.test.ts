@@ -1,14 +1,13 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { ALMOST_MISSED_HASH, invitationForHash, requestForHash } from "../app/card-links";
+import { ALMOST_MISSED_HASH, ALMOST_MISSED_HREF, requestForHash } from "../app/card-links";
 
-test("the question about the day greets the person and leaves the box empty", () => {
-  assert.equal(invitationForHash(ALMOST_MISSED_HASH)?.question, "Co dziś prawie Ci umknęło?");
-  assert.equal(requestForHash(ALMOST_MISSED_HASH, {}), undefined);
+test("the front page's button puts the sentence about the day in the box", () => {
+  assert.equal(requestForHash(ALMOST_MISSED_HASH, {}), "Coś mi prawie dziś umknęło.");
+  assert.equal(ALMOST_MISSED_HREF, "/rozmowa?z=prawie-umknelo#prawie-umknelo");
 });
 
-test("other addresses bring no invitation", () => {
-  assert.equal(invitationForHash(""), undefined);
-  assert.equal(invitationForHash("czym-jest-teardrop"), undefined);
+test("the plain conversation opens with an empty box", () => {
+  assert.equal(requestForHash("", {}), undefined);
   assert.equal(requestForHash("czym-jest-teardrop", {}), "Czym jest Teardrop?");
 });

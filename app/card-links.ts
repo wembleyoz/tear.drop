@@ -24,12 +24,13 @@ export const REQUEST_PARAM = "z";
 export const WHAT_IS_HASH = "czym-jest-teardrop";
 export const ASK_WHAT_IS = "Czym jest Teardrop?";
 
-/** About what nearly slipped by today: once the front page's button, now a small way in above it.
- *  It no longer puts a question to the Witness in the person's mouth: the question is asked of the
- *  person, above an empty box, and they answer it in their own words. The hash rides in the query
- *  too, for browsers that drop it. */
+/** About what nearly slipped by today: the front page's "Szepnij słowo" puts this sentence in the box,
+ *  and the person sends it or writes their own (the author's choice, 2026-12-15). Before that the
+ *  same address showed a question above an empty box; addresses shared then now bring the sentence.
+ *  The hash rides in the query too, for browsers that drop it. */
 export const ALMOST_MISSED_HASH = "prawie-umknelo";
 export const ALMOST_MISSED_HREF = `${CHAT_PATH}?${REQUEST_PARAM}=${ALMOST_MISSED_HASH}#${ALMOST_MISSED_HASH}`;
+export const SAY_ALMOST_MISSED = "Coś mi prawie dziś umknęło.";
 
 const RETURN_PREFIX = "wroc-do-karty=";
 
@@ -72,24 +73,12 @@ export function requestForTear(tear: ReturnTear, cardNames: Record<string, strin
   return name ? `Chcę wrócić do mojej łzy przy karcie ${name}: ${sentence}` : `Chcę wrócić do mojej łzy: ${sentence}`;
 }
 
-/** A question asked of the person, in place of "Z czym przychodzisz?", with a quieter line under it. */
-export type Invitation = { question: string; hint: string };
-
-const ALMOST_MISSED: Invitation = {
-  question: "Co dziś prawie Ci umknęło?",
-  hint: "Możesz opisać drobny moment z dzisiaj. Wystarczy jedno zdanie.",
-};
-
-/** The question that greets someone arriving with this hash (without "#"), if any. */
-export function invitationForHash(hash: string): Invitation | undefined {
-  return hash === ALMOST_MISSED_HASH ? ALMOST_MISSED : undefined;
-}
-
 /** What waits in the message box after arriving with this hash (without "#"), if anything. */
 export function requestForHash(hash: string, cardTitles: Record<string, string>): string | undefined {
   if (hash === TODAYS_CARD_HASH) return ASK_FOR_TODAYS_CARD;
   if (hash === DRAW_HASH) return ASK_TO_DRAW;
   if (hash === WHAT_IS_HASH) return ASK_WHAT_IS;
+  if (hash === ALMOST_MISSED_HASH) return SAY_ALMOST_MISSED;
   if (!hash.startsWith(RETURN_PREFIX)) return undefined;
   const title = cardTitles[decodeURIComponent(hash.slice(RETURN_PREFIX.length))];
   return title ? `Chcę wrócić do karty ${title}.` : undefined;

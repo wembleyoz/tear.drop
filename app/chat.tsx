@@ -24,11 +24,9 @@ import Starters from "./starters";
 import {
   REQUEST_PARAM,
   RETURN_TEAR_HASH,
-  invitationForHash,
   requestForHash,
   requestForTear,
   takeTearToReturn,
-  type Invitation,
 } from "./card-links";
 import { useConversation } from "./use-conversation";
 import { storedCampaign } from "@/lib/campaign";
@@ -103,8 +101,6 @@ export default function Chat({ welcome, cardTitles }: { welcome: ReactNode; card
   const keepButton = useRef<HTMLButtonElement>(null);
   const newButton = useRef<HTMLButtonElement>(null);
   const returnFocus = useRef(false);
-  /** The question from the front page, asked of the person in place of "Z czym przychodzisz?". */
-  const [invitation, setInvitation] = useState<Invitation | null>(null);
 
   // Arriving from the calendar's "Porozmawiaj przy niej", the deck's "Wróć do tej karty" or the
   // tears' "Wróć do tej łzy", or an address with a request: the request waits in
@@ -114,17 +110,13 @@ export default function Chat({ welcome, cardTitles }: { welcome: ReactNode; card
     const take = () => {
       const params = new URLSearchParams(location.search);
       const hash = location.hash.slice(1) || params.get(REQUEST_PARAM) || "";
-      const invited = invitationForHash(hash);
       const tear = hash === RETURN_TEAR_HASH ? takeTearToReturn() : undefined;
       const request = tear ? requestForTear(tear, cardTitles) : requestForHash(hash, cardTitles);
-      if (!request && !invited) return;
+      if (!request) return;
       params.delete(REQUEST_PARAM);
       const query = params.toString();
       history.replaceState(null, "", location.pathname + (query ? `?${query}` : ""));
-      if (invited) {
-        setInvitation(invited);
-        reportOnce("invite-shown");
-      } else if (request) setInput(request);
+      setInput(request);
       field.current?.focus();
     };
     take();
@@ -200,8 +192,6 @@ export default function Chat({ welcome, cardTitles }: { welcome: ReactNode; card
   async function send(text: string) {
     const turn = startTurn();
     setBusy(true);
-    // Answered: a new conversation after this one starts with the usual question.
-    setInvitation(null);
     setAsking(false);
     turn.add({ kind: "person", text });
     let saved = false;
@@ -335,13 +325,12 @@ export default function Chat({ welcome, cardTitles }: { welcome: ReactNode; card
           ) : (
             <section className="welcome">
               {welcome}
-              <p className="ask">{invitation?.question ?? "Z czym przychodzisz?"}</p>
-              {invitation && <p className="hint">{invitation.hint}</p>}
+              <p className="ask">Z czym przychodzisz?</p>
             </section>
           ))}
         {/* Under the question they answer, not down by the message box: for someone who came in and
             does not yet know what to write. */}
-        {items.length === 0 && ready && !loading && !invitation && (
+        {items.length === 0 && ready && !loading && (
           <Starters
             onPick={(text) => {
               reportStep("starter-picked");
