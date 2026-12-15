@@ -18,8 +18,9 @@ export default function manifest(): MetadataRoute.Manifest {
     icons: [
       { src: "/icons/icon-192.png", sizes: "192x192", type: "image/png", purpose: "any" },
       { src: "/icons/icon-512.png", sizes: "512x512", type: "image/png", purpose: "any" },
-      // The drop sits well inside the safe circle, so the same art works under any mask.
-      { src: "/icons/icon-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
+      // The tall drop would touch the edge under a round mask, so the maskable icon has more dark
+      // space around it and keeps the whole drop inside the safe circle.
+      { src: "/icons/icon-maskable-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
     ],
     shortcuts: [{ name: "Karta dnia", url: "/karta-dnia", icons: [{ src: "/icons/icon-192.png", sizes: "192x192" }] }],
   };

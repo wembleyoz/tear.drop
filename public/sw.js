@@ -4,7 +4,8 @@
 // - the deck page (/talia), so the cards can be looked through without a network,
 // - the site's own build files (/_next/static), which never change once published.
 
-const OFFLINE_CACHE = "teardrop-offline-v1";
+// v2 (2026-12-15): the new drop icon, so the offline page stops showing the old one.
+const OFFLINE_CACHE = "teardrop-offline-v2";
 const DECK_CACHE = "teardrop-deck-v1";
 const STATIC_CACHE = "teardrop-static-v1";
 const OFFLINE = "/offline.html";
