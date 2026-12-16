@@ -7,6 +7,7 @@
   --gold: #f0d794;
   --gold-soft: #d8bd84;
   --link: #d8bd84;  /* links in the text: gold by night, lapis navy by day */
+  --starter-fill: rgb(var(--glint-rgb) / 0.08);  /* the conversation starters; by day a lighter wash, like their arrow */
   --gold-line: #d8bd8442;
   --text: #ece6da;
   --muted: #b2aabd;
@@ -72,6 +73,7 @@
     --gold: #8a6516;
     --gold-soft: #7f6020;
     --link: #2b4bab;
+    --starter-fill: rgb(var(--glint-rgb) / 0.04);
     --gold-line: #b08c4259;
     --text: #1a2440;
     --muted: #4f5a73;
@@ -824,7 +826,7 @@ html::-webkit-scrollbar-thumb, .entries::-webkit-scrollbar-thumb { background: r
   line-height: var(--lh-s);
   white-space: nowrap;
   color: var(--bright);
-  background: rgb(var(--glint-rgb) / 0.08);
+  background: var(--starter-fill);
   border: 1px solid rgb(var(--gold-rgb) / 0.5);
   border-radius: 2rem;
   cursor: pointer;
