@@ -1,18 +1,19 @@
 /* Teardrop: Paris at the blue hour behind frosted glass. Night, parchment and champagne gold from
    the deck's palette (data/deck.json), with plum, lapis and rose glowing underneath. */
 :root {
-  color-scheme: dark;  /* the parchment theme below sets light */
+  color-scheme: dark;  /* the pearl theme below sets light */
   --night: #100e18;
   --parchment: #fdf5e6;
   --gold: #f0d794;
   --gold-soft: #d8bd84;
+  --link: #d8bd84;  /* links in the text: gold by night, lapis navy by day */
   --gold-line: #d8bd8442;
   --text: #ece6da;
   --muted: #b2aabd;
   --rose: #eeb0b0;
   --coral-rgb: 236 140 112;  /* the person's own words: gold is the light, coral is the person */
 
-  /* What the page is drawn with. The parchment theme below changes only these, never the rules. */
+  /* What the page is drawn with. The pearl theme below changes only these, never the rules. */
   --bright: #fdf5e6;           /* headings and the words that matter most */
   --gold-rgb: 216 189 132;     /* gold-soft, for its fading lines, tints and glows */
   --glow-rgb: 240 215 148;     /* gold, for light around a lit thing */
@@ -70,6 +71,7 @@
     --night: #f4f2ee;
     --gold: #8a6516;
     --gold-soft: #7f6020;
+    --link: #2b4bab;
     --gold-line: #b08c4259;
     --text: #1a2440;
     --muted: #4f5a73;
@@ -134,7 +136,7 @@ body::before {
 
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-a { color: var(--gold-soft); text-underline-offset: 0.22em; text-decoration-thickness: 1px; }
+a { color: var(--link); text-underline-offset: 0.22em; text-decoration-thickness: 1px; }
 button, input, textarea { font: inherit; }
 /* Browser defaults are 1em, off the rhythm; rules below set their own where they differ. */
 p, ul, ol, blockquote, figure { margin-block: var(--s3); }
@@ -350,7 +352,7 @@ button.icon svg { width: 1.3rem; height: 1.3rem; fill: none; stroke: currentColo
   background: var(--line) top / 100% 1px no-repeat;
 }
 .account .email { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 0.92rem; line-height: var(--lh-s); color: var(--muted); }
-.account .signin { flex: 1; padding: var(--s1); text-align: center; text-decoration: none; border: 1px solid var(--gold-line); border-radius: 2rem; }
+.account .signin { flex: 1; padding: var(--s1); text-align: center; text-decoration: none; color: var(--gold-soft); border: 1px solid var(--gold-line); border-radius: 2rem; }
 .account .problem { width: 100%; margin: 0; }
 
 .bar, .scrim, .brand .close { display: none; }
@@ -1054,7 +1056,7 @@ button.day-tear[aria-expanded="true"] .drop { filter: drop-shadow(0 0 0.4rem rgb
 .light-detail .detail-light ul, .recognized ul { margin: var(--s1) 0 0; padding: 0; list-style: none; }
 .light-detail .detail-light li { font-style: italic; color: var(--gold); line-height: var(--lh); }
 .light-detail .detail-hint { margin: var(--s3) 0 0; font-size: 0.92rem; line-height: var(--lh-s); }
-.light-detail .detail-hint a { color: var(--gold-soft); }
+.light-detail .detail-hint a { color: var(--link); }
 .light-detail .card-light-label { font-size: 0.74rem; line-height: var(--lh-s); font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold-soft); }
 .light-detail .card-tears-actions { margin-top: var(--s3); }
 .recognized { margin-top: var(--s3); }
@@ -1115,7 +1117,7 @@ button.day-tear[aria-expanded="true"] .drop { filter: drop-shadow(0 0 0.4rem rgb
 .land-section .land-origin { margin-top: var(--s4); font-style: italic; color: var(--gold-soft); }
 .land-section .land-roles { margin-top: var(--s4); }
 .land-meeting .land-actions { margin-top: var(--s4); }
-.land-section a { color: var(--gold-soft); }
+.land-section a { color: var(--link); }
 .land-end .land-actions { margin-top: var(--s4); }
 .land-actions.land-stack { flex-direction: column; gap: var(--s2); }
 .land-section .land-note { font-size: 1rem; line-height: var(--lh-s); margin-top: var(--s4); }
@@ -1127,7 +1129,7 @@ button.day-tear[aria-expanded="true"] .drop { filter: drop-shadow(0 0 0.4rem rgb
 .land-footer { display: flex; flex-direction: column; align-items: center; gap: var(--s3); margin-top: var(--s8); }
 /* The deck and the calendar, small at the foot: reachable, not in the way down to the questions. */
 .land-more { margin: 0; font-size: 1rem; color: var(--muted); }
-.land-more a { color: var(--gold-soft); }
+.land-more a { color: var(--link); }
 .land-footer img { display: block; }
 
 /* "Zanim wejdziesz": folded questions on the front page. Thin gold lines part them, + opens, − closes. */
