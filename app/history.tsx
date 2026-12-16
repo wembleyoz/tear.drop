@@ -87,8 +87,8 @@ function Saved() {
             {group.entries.map(({ item, when }) => (
               <li key={item.id}>
                 <NavLink href={`/rozmowy/${item.id}`} conversation={item.id} className="entry">
-                  <span className="name">{item.title ?? item.cardTitle ?? "Rozmowa"}</span>
-                  <span className="when">{when}</span>
+                  {/* The headings already say when; only a conversation without a name is told by its moment. */}
+                  <span className="name">{item.title ?? when}</span>
                   {item.hasTear && (
                     <>
                       <Drop className="mini" />
