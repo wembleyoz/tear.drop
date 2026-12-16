@@ -24,13 +24,14 @@ export const REQUEST_PARAM = "z";
 export const WHAT_IS_HASH = "czym-jest-teardrop";
 export const ASK_WHAT_IS = "Czym jest Teardrop?";
 
-/** About what nearly slipped by today: the front page's "Szepnij słowo" puts this sentence in the box,
- *  and the person sends it or writes their own (the author's choice, 2026-12-15). Before that the
- *  same address showed a question above an empty box; addresses shared then now bring the sentence.
- *  The hash rides in the query too, for browsers that drop it. */
+/** The front page's "Szepnij słowo" puts this sentence in the box, and the person sends it or writes
+ *  their own. The whisper is in the sentence itself, so the Witness hears something quiet and
+ *  intimate coming and only listens (the author's choice, 2026-12-16; from 2026-12-15 it was "Coś mi
+ *  prawie dziś umknęło.", which the address still names, so shared links and the whisper-arrived
+ *  count go on unbroken). The hash rides in the query too, for browsers that drop it. */
 export const ALMOST_MISSED_HASH = "prawie-umknelo";
 export const ALMOST_MISSED_HREF = `${CHAT_PATH}?${REQUEST_PARAM}=${ALMOST_MISSED_HASH}#${ALMOST_MISSED_HASH}`;
-export const SAY_ALMOST_MISSED = "Coś mi prawie dziś umknęło.";
+export const SAY_WHISPER = "Powiem ci coś szeptem.";
 
 const RETURN_PREFIX = "wroc-do-karty=";
 
@@ -78,7 +79,7 @@ export function requestForHash(hash: string, cardTitles: Record<string, string>)
   if (hash === TODAYS_CARD_HASH) return ASK_FOR_TODAYS_CARD;
   if (hash === DRAW_HASH) return ASK_TO_DRAW;
   if (hash === WHAT_IS_HASH) return ASK_WHAT_IS;
-  if (hash === ALMOST_MISSED_HASH) return SAY_ALMOST_MISSED;
+  if (hash === ALMOST_MISSED_HASH) return SAY_WHISPER;
   if (!hash.startsWith(RETURN_PREFIX)) return undefined;
   const title = cardTitles[decodeURIComponent(hash.slice(RETURN_PREFIX.length))];
   return title ? `Chcę wrócić do karty ${title}.` : undefined;

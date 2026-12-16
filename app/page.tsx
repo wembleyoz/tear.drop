@@ -12,8 +12,8 @@ import ExampleConversation from "./example-conversation";
 // headline, the essence, one sentence on what happens here, then the way in. No word on price: "free"
 // makes people look for the catch. That question is answered in "Zanim wejdziesz".
 // One way in, with no card of the day and no draw link: the front page invites into the
-// conversation, the cards wait inside it. The button puts one sentence about the day in the message
-// box ("Coś mi prawie dziś umknęło."), for someone who does not know what to write; they can send it
+// conversation, the cards wait inside it. The button puts one quiet sentence in the message
+// box ("Powiem ci coś szeptem."), for someone who does not know what to write; they can send it
 // or write their own. The open text
 // explains little and names no Christian examples. What people ask before entering, where it comes from included, is
 // answered plainly but folded, in "Zanim wejdziesz".
