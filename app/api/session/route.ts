@@ -6,6 +6,7 @@ import { checkBotId } from "botid/server";
 import { alertStartFailure } from "@/lib/alert";
 import { readCampaign } from "@/lib/campaign";
 import { optionalUser } from "@/lib/auth/session";
+import { uncountedVisitor } from "@/lib/auth/uncounted";
 import { config } from "@/lib/config";
 import { TERMS_VERSION } from "@/lib/consent";
 import { jsonError, sameOrigin } from "@/lib/guard";
@@ -63,10 +64,15 @@ export async function POST(request: Request) {
     // Counted before the session is made, so a burst of parallel requests mostly sees itself.
     if (visitor) await noteStart(visitor).catch((e) => console.error("visitor count failed:", (e as Error).message));
     const sessionId = await createSession();
-    // Counted after the answer, and never at the cost of the conversation itself.
+    // Counted after the answer, and never at the cost of the conversation itself. The author's own
+    // listed account is not counted.
     const campaign = readCampaign((body as { campaign?: unknown }).campaign);
     if (process.env.DATABASE_URL) {
-      after(() => countConversation(campaign).catch((e) => console.error("conversation count failed:", (e as Error).message)));
+      const uncounted = uncountedVisitor();
+      after(async () => {
+        if (await uncounted) return;
+        await countConversation(campaign).catch((e) => console.error("conversation count failed:", (e as Error).message));
+      });
     }
     await saveNewConversation(sessionId);
     return Response.json({ token: tokenFor(sessionId) });

@@ -51,6 +51,10 @@ export const config = {
    *  tests the Witness often from one network. The shared caps still hold for them. */
   uncappedUsers: () =>
     (process.env.TEARDROP_UNCAPPED_USERS ?? "").split(",").map((id) => id.trim()).filter(Boolean),
+  /** Accounts (user ids, comma-separated) whose visits the daily counts leave out: the author's own,
+   *  so that testing the site does not swell the funnel. */
+  uncountedUsers: () =>
+    (process.env.TEARDROP_UNCOUNTED_USERS ?? "").split(",").map((id) => id.trim()).filter(Boolean),
   /** Messages a person can send in one conversation. */
   maxTurns: () => number("TEARDROP_MAX_TURNS", 40),
   /** Longest message accepted, in characters. */

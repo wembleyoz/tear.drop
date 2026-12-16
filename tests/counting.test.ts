@@ -26,3 +26,14 @@ test("a local copy counts nothing and never reaches the database", async () => {
     await countConversation({ source: "", campaign: "" });
   });
 });
+
+test("without a list of the author's accounts, every visit counts and sign-in is never asked", async () => {
+  const { uncountedVisitor } = await import("../lib/auth/uncounted");
+  const before = process.env.TEARDROP_UNCOUNTED_USERS;
+  delete process.env.TEARDROP_UNCOUNTED_USERS;
+  try {
+    assert.equal(await uncountedVisitor(), false);
+  } finally {
+    if (before !== undefined) process.env.TEARDROP_UNCOUNTED_USERS = before;
+  }
+});
