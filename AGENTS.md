@@ -15,3 +15,14 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+## Teardrop: zasady dla asystentów AI
+
+To repozytorium jest publiczne, a push na `main` od razu wdraża www.teardrop.in. Jest submodułem prywatnego repozytorium projektu. Jeśli masz do niego dostęp, przeczytaj najpierw `../AGENTS.md` i `../HANDOFF.md`: tam są pełne zasady i stan projektu.
+
+- Push tylko po wyraźnej zgodzie autora; jedna zgoda obejmuje jeden push.
+- Nic prywatnego w tym repo: żadnych sekretów, adresów e-mail, identyfikatorów użytkowników ani treści rozmów.
+- `.env.local` wskazuje na produkcyjną bazę: lokalnie nie otwieraj zapisanych rozmów i łez z prawdziwym kontem i nie wysyłaj wiadomości do Świadka.
+- Nowy CSS używa tokenów z `:root` w `app/globals.css`; motyw dzienny zmienia tylko tokeny.
+- Teksty strony po polsku; nazwy w kodzie po angielsku; nigdy długiej pauzy (em dash) w tekstach, komentarzach i commitach.
+- Testy przed pushem: `npx tsc --noEmit`, `npm run lint`, `npm test`.

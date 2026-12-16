@@ -15,8 +15,8 @@ To repozytorium zawiera aplikację webową: Next.js na Vercelu, Postgres na Neon
 | | |
 |---|---|
 | Stos | TypeScript (strict), Next.js 16 (App Router), React 19, Drizzle ORM, Postgres (Neon), Neon Auth, Vercel (region `fra1`) |
-| AI | Claude Managed Agents (Haiku), własne narzędzia agenta wykonywane po stronie serwera, streaming zdarzeń |
-| Jakość | 15 plików testów (`node:test`), typy, lint, testy promptu na nagranych scenariuszach w repozytorium agenta |
+| AI | Claude Managed Agents (Haiku 5.5), własne narzędzia agenta wykonywane po stronie serwera, streaming zdarzeń |
+| Jakość | 19 plików testów (`node:test`), typy, lint, testy promptu na nagranych scenariuszach w repozytorium agenta |
 | Koszty | twardy budżet na rozmowę ustawiony w API i wspólne limity: najgorszy przypadek to ok. 20 USD na dobę |
 | Dane | treść szyfrowana AES-256-GCM, rozmowy bez konta usuwane po 7 dniach, logi bez treści |
 
@@ -160,6 +160,8 @@ Zgoda na rozmowę i zgoda na zapis są osobne i wersjonowane: zmiana treści zgo
 - **Strumieniowanie odpowiedzi** i stan „Świadek pisze”, żeby rozmowa nie wyglądała na zawieszoną.
 - **Dostępność:** `aria-live` dla nowych wiadomości, zarządzanie fokusem w oknach potwierdzeń, natywne `<details>` w FAQ (działa bez JavaScript i z klawiatury), formy bez rodzaju gramatycznego, dopóki człowiek sam nie powie, jak o sobie mówi.
 - **Ograniczony ruch i przezroczystość:** animacje wyłączane przy `prefers-reduced-motion`, nieprzezroczyste powierzchnie bez `backdrop-filter`.
+- **Pamiętnik:** zapisane rozmowy ułożone według miesięcy, z łzą widoczną przy dniu, w którym powstała.
+- **Dwa motywy:** nocny i dzienny (perła i granat) według ustawienia urządzenia, zbudowane wyłącznie na tokenach kolorów.
 - **PWA:** instalacja na telefonie i strona offline z service workera.
 - **Pierwszy ekran:** na telefonie 375×812 przycisk rozmowy jest widoczny bez przewijania, co ma znaczenie dla ruchu z reklam.
 
@@ -223,6 +225,7 @@ Zmienne środowiskowe, baza, logowanie, wdrożenie i usuwanie danych opisuje [po
 | Miejsce | Co tam jest |
 |---|---|
 | `app/` | strony (App Router), interfejs rozmowy, API |
+| `app/rozmowy/` | Pamiętnik: zapisane rozmowy według miesięcy |
 | `app/api/session`, `app/api/turn` | start rozmowy i tura ze strumieniem zdarzeń |
 | `lib/witness.ts` | sesje agenta, obsługa zdarzeń i narzędzi |
 | `lib/tear-guard.ts` | serwerowa ochrona zapisu łzy |
