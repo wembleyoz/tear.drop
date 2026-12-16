@@ -127,11 +127,13 @@ export const sessionStarts = pgTable(
   (t) => [index("session_starts_visitor_idx").on(t.visitor, t.startedAt)],
 );
 
-/** How often each step on the way into a conversation happened each day (Polish time): the
- *  consent to the conversation shown, put off ("Nie teraz") or given, the first message of a new
- *  conversation sent, the Witness's first answer to it arrived, an error shown in a conversation,
- *  and a start refused by the bot check or the per-address cap. Only counts, nothing that points at
- *  a person. Shows where people stop before the Witness answers them. */
+/** How often each step on the way into a conversation happened each day (Polish time), the full
+ *  list in BROWSER_STEPS (lib/db/chat-steps.ts): among them the front page opened and its questions
+ *  reached, the consent to the conversation shown, put off ("Nie teraz") or given, the first
+ *  message of a new conversation sent, the Witness's first answer to it arrived, the
+ *  conversation's first tear, an error shown in a conversation, and a start refused by the bot
+ *  check or the per-address cap. Only counts, nothing that points at a person. Shows where people
+ *  stop before the Witness answers them. */
 export const chatSteps = pgTable(
   "chat_steps",
   {

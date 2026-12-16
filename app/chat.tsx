@@ -6,7 +6,7 @@
 import Link from "next/link";
 import { useEffect, useEffectEvent, useLayoutEffect, useRef, useState, type FormEvent, type KeyboardEvent, type ReactNode } from "react";
 import { endedWithTear } from "@/lib/chat-items";
-import type { BrowserStep } from "@/lib/db/chat-steps";
+import { reportOnce, reportStep } from "@/lib/steps";
 import type { UiEvent } from "@/lib/witness";
 import { Item } from "./chat-parts";
 import { TERMS_VERSION } from "@/lib/consent";
@@ -22,6 +22,7 @@ import {
 import TearsOffer from "./tears-offer";
 import Starters from "./starters";
 import {
+  ALMOST_MISSED_HASH,
   REQUEST_PARAM,
   RETURN_TEAR_HASH,
   requestForHash,
@@ -60,31 +61,6 @@ async function errorMessage(res: Response): Promise<string> {
 }
 
 /** `cardTitles` (id to the name a person uses, cardNames) lets a link from the deck name the card the person returns to. */
-/** Tells the server that a step on the way into a conversation happened, for a daily count only,
- *  under the campaign source this tab came in by, if any. Fire and forget: a lost count never holds
- *  up the conversation. */
-function reportStep(step: BrowserStep): void {
-  void fetch("/api/step", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ step, source: storedCampaign()?.source }),
-    keepalive: true,
-  }).catch(() => {});
-}
-
-/** Counts a step at most once a tab, so reloads, returns and second clicks do not count it again:
- *  the opening steps are then counted in the same unit, one tab, and can be compared. */
-function reportOnce(step: BrowserStep): void {
-  const key = `teardrop:step:${step}`;
-  try {
-    if (sessionStorage.getItem(key)) return;
-    sessionStorage.setItem(key, "1");
-  } catch {
-    return;
-  }
-  reportStep(step);
-}
-
 /** `welcome` is what stands above the question that greets a new conversation. */
 export default function Chat({ welcome, cardTitles }: { welcome: ReactNode; cardTitles: Record<string, string> }) {
   const { items, saved, ready, loading, quiet, startTurn, reset } = useConversation();
@@ -113,6 +89,9 @@ export default function Chat({ welcome, cardTitles }: { welcome: ReactNode; card
       const tear = hash === RETURN_TEAR_HASH ? takeTearToReturn() : undefined;
       const request = tear ? requestForTear(tear, cardTitles) : requestForHash(hash, cardTitles);
       if (!request) return;
+      // The front page's "Szepnij słowo", counted once a tab; returns from the deck, the calendar
+      // and the tears come the same way and are not counted here.
+      if (hash === ALMOST_MISSED_HASH) reportOnce("whisper-arrived");
       params.delete(REQUEST_PARAM);
       const query = params.toString();
       history.replaceState(null, "", location.pathname + (query ? `?${query}` : ""));
@@ -200,6 +179,8 @@ export default function Chat({ welcome, cardTitles }: { welcome: ReactNode; card
     let answered = false;
     // The string belongs to the reply that answers the trembling: the one already written in this
     // turn, or else the next one to come.
+    // The first tear of a conversation is counted once, beside its first message.
+    let tearCounted = items.some((item) => item.kind === "tear");
     let lastReply: string | null = null;
     let trembleWaits = false;
     try {
@@ -254,6 +235,10 @@ export default function Chat({ welcome, cardTitles }: { welcome: ReactNode; card
           // A tear that did not reach an account stays in this browser.
           if (!saved) keepTear(tear);
           turn.add({ kind: "tear", tear });
+          if (!tearCounted) {
+            tearCounted = true;
+            reportStep("first-tear");
+          }
         } else if (ev.type === "error") {
           turn.add({ kind: "error", text: ev.message });
           reportStep("chat-error");

@@ -1,6 +1,7 @@
-// POST /api/step { step, source? }: counts one step on the way into a conversation (an empty
-// conversation opened, the front page's question shown, a starter picked, typing begun, the consent
-// shown, put off or given, the first message sent, the first answer arrived, an error shown), under
+// POST /api/step { step, source? }: counts one step on the way into a conversation (the front page
+// opened, its questions reached, an empty conversation opened, an arrival by "Szepnij słowo", a
+// starter picked, typing begun, the consent shown, put off or given, the first message sent, the
+// first answer arrived, the first tear, an error shown), under
 // the campaign source the person came in by, if any. Only a daily number goes up; nothing about the
 // person or the conversation is kept.
 

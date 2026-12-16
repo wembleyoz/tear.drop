@@ -5,13 +5,19 @@ import { db } from "./client";
 import { chatSteps } from "./schema";
 import { countsHere } from "../counting";
 
-/** Steps the browser reports: an empty new conversation opened, the front page's question greeting
- *  someone, the person beginning to type in the empty box themselves (each at most once a tab,
+/** Steps the browser reports: the front page opened, its questions ("Zanim wejdziesz") reached on
+ *  the screen; an empty new conversation opened, someone arriving by the front page's "Szepnij
+ *  słowo", the person beginning to type in the empty box themselves (each at most once a tab,
  *  nothing of what they type), a starter picked; the consent to the conversation shown, put
  *  off, given; the first message of a new conversation sent, the Witness's first answer to it
- *  arrived; an error shown in the conversation. */
+ *  arrived, the conversation's first tear; an error shown in the conversation.
+ *  "invite-shown" (the front page's question greeting someone above the empty box) is no longer
+ *  reported since 2026-12-15, when "Szepnij słowo" began to fill the box; it stays for its old rows. */
 export const BROWSER_STEPS = [
+  "landing-shown",
+  "faq-reached",
   "chat-opened",
+  "whisper-arrived",
   "invite-shown",
   "starter-picked",
   "typing-started",
@@ -20,6 +26,7 @@ export const BROWSER_STEPS = [
   "consent-given",
   "first-message",
   "first-reply",
+  "first-tear",
   "chat-error",
 ] as const;
 export type BrowserStep = (typeof BROWSER_STEPS)[number];

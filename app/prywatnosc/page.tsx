@@ -91,10 +91,12 @@ export default function PrivacyPage() {
         </p>
         <p>
           Strona liczy też, ile rozmów zaczyna się każdego dnia i z której kampanii, jeśli adres ją oznaczał. Osobno
-          dla każdego źródła kampanii liczy, ile razy otworzyła pustą rozmowę, ile razy ktoś przyszedł z pytaniem ze
-          strony głównej, wybrał podpowiedź albo sam zaczął coś pisać (bez treści i bez naciśnięć klawiszy), ile razy
+          dla każdego źródła kampanii liczy, ile razy ktoś otworzył stronę główną i doszedł na niej do pytań w części
+          „Zanim wejdziesz”, ile razy strona otworzyła pustą rozmowę, ile razy ktoś przyszedł do niej z przycisku
+          „Szepnij słowo”, wybrał podpowiedź albo sam zaczął coś pisać (bez treści i bez naciśnięć klawiszy), ile razy
           pokazała pytanie o zgodę na rozmowę, ile razy ktoś je odłożył albo się zgodził, ile razy padła pierwsza
-          wiadomość nowej rozmowy i przyszła na nią pierwsza odpowiedź Świadka, ile razy w rozmowie pojawił się błąd.
+          wiadomość nowej rozmowy, przyszła na nią pierwsza odpowiedź Świadka i pojawiła się w niej pierwsza łza (bez
+          jej treści), ile razy w rozmowie pojawił się błąd.
           Liczy też, ile razy rozmowy nie udało się zacząć. Zapisuje tylko te liczby, bez niczego, co wskazuje na osobę albo
           rozmowę.
         </p>

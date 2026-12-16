@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ABOUT, DESCRIPTION, ESSENCE, OPEN_GRAPH, SITE_URL } from "@/lib/site";
 import { ALMOST_MISSED_HREF, CHAT_PATH } from "./card-links";
 import BeforeYouEnter, { faqJsonLd } from "./before-you-enter";
+import LandingSteps from "./landing-steps";
 import Drop from "./drop";
 import ExampleConversation from "./example-conversation";
 
@@ -93,6 +94,7 @@ export default function Landing() {
       <div className="thread" aria-hidden="true" />
 
       <BeforeYouEnter />
+      <LandingSteps />
 
       <div className="thread" aria-hidden="true" />
 
