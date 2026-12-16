@@ -885,7 +885,8 @@ html::-webkit-scrollbar-thumb, .entries::-webkit-scrollbar-thumb { background: r
 .diary { max-width: 34rem; margin: 0 auto; text-align: left; }
 .diary .section { text-align: center; }
 .diary ol { list-style: none; margin: 0; padding: 0; }
-.diary-entry + .diary-entry { margin-top: var(--s1); }
+/* Between the days, the front page's thread: a fine gold line fading at both ends. */
+.diary-entry + .diary-entry::before { content: ""; display: block; width: min(12rem, 60%); height: 1px; margin: var(--s2) auto; background: linear-gradient(90deg, transparent, rgb(var(--gold-rgb) / 0.5), transparent); }
 .diary-row {
   display: grid;
   grid-template-columns: 6.2rem 1fr;
