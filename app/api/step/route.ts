@@ -18,11 +18,17 @@ export async function POST(request: Request) {
   const { step, source } = (body ?? {}) as { step?: unknown; source?: unknown };
   if (!isBrowserStep(step)) return jsonError(400, "Nieznany krok.");
   if (await uncountedVisitor()) return new Response(null, { status: 204, headers: { [UNCOUNTED_HEADER]: "1" } });
+  let counted = 0;
   try {
-    await countStep(step, cleanTag(source));
+    counted = await countStep(step, cleanTag(source));
   } catch (error) {
     // A count that fails must never get in the way of the conversation.
     logFailure("step count", error);
   }
-  return new Response(null, { status: 204 });
+  // Temporary (2026-12-16): whether the step was counted and which Vercel environment answered,
+  // to confirm the counting fix on production. No counts or data are shown. Remove after.
+  return new Response(null, {
+    status: 204,
+    headers: { "X-Teardrop-Counted": counted > 0 ? "1" : "0", "X-Teardrop-Env": process.env.VERCEL_ENV || "none" },
+  });
 }
