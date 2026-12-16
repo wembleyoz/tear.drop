@@ -18,8 +18,8 @@ export const DESCRIPTION =
   "Doświadczenie kontemplacji, przestrzeń rozmowy, która pomaga głębiej zrozumieć siebie. " +
   "Pomaga zobaczyć to, co już jest.";
 
-/** The signature of the project. */
-export const TITLE = "Teardrop · Sztuka wejrzenia";
+/** The landing page's title in search results and the browser tab: what Teardrop is, the conversation before the card. */
+export const TITLE = "Teardrop · Rozmowa kontemplacyjna przy karcie";
 
 /** The bold line under a shared link's picture. The picture already says "Teardrop, sztuka
  *  wejrzenia", so the line carries the essence, without its full stop. */
