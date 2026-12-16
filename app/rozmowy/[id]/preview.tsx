@@ -1,9 +1,11 @@
 "use client";
 
-// A saved conversation, to read, with its name to change, the way back into it and the way to delete it.
+// A saved conversation, to read, with its name to change, the way back into it, a file to take it
+// away and the way to delete it.
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { conversationExport, exportFileName } from "@/lib/conversation-export";
 import type { ConversationDetail } from "@/lib/records";
 import { markDataChanged } from "../../chat-storage";
 import { Item } from "../../chat-parts";
@@ -42,6 +44,19 @@ function Transcript({ id }: { id: string }) {
     return true;
   }
 
+  // The file is made here from what is already on screen; nothing is sent anywhere.
+  function download() {
+    if (!data) return;
+    const blob = new Blob([JSON.stringify(conversationExport(data), null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = exportFileName(data);
+    link.click();
+    // Some browsers read the address only after the click returns.
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
   if (missing) return <p className="lead" role="status">Nie ma takiej rozmowy.</p>;
   if (problem) {
     return (
@@ -63,6 +78,9 @@ function Transcript({ id }: { id: string }) {
       </div>
       {data.ended ? <p className="lead">Ta rozmowa doszła do swojego końca. Można ją tylko czytać.</p> : <Continue id={id} />}
       <div className="form">
+        <button type="button" className="quiet small" onClick={download}>
+          Pobierz rozmowę (JSON)
+        </button>
         {failed && <p className="problem" role="alert">{failed}</p>}
         <ConfirmDelete
           label="Usuń rozmowę"
