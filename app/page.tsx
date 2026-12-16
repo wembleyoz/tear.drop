@@ -55,7 +55,7 @@ export default function Landing() {
         <div className="land-actions land-choice">
           <Link href={ALMOST_MISSED_HREF} className="talk whisper">Szepnij słowo</Link>
         </div>
-        <p className="land-note">Napisz do Świadka. Bezpłatnie i bez rejestracji.</p>
+        <p className="land-note">Rozmowa jest bezpłatna i nie wymaga rejestracji.</p>
       </section>
 
       <div className="thread" aria-hidden="true" />
