@@ -9,7 +9,7 @@
 // moved with the arrows or the keyboard's arrow keys. It never moves by itself.
 
 import useEmblaCarousel from "embla-carousel-react";
-import { useCallback, useEffect, useState, type KeyboardEvent } from "react";
+import { useCallback, useSyncExternalStore, type KeyboardEvent } from "react";
 import { ASK_FOR_TODAYS_CARD, ASK_WHAT_IS } from "./card-links";
 
 /**
@@ -33,22 +33,20 @@ const STARTERS = [
 
 export default function Starters({ onPick }: { onPick: (text: string) => void }) {
   const [viewport, embla] = useEmblaCarousel({ align: "start", dragFree: true, containScroll: "trimSnaps" });
-  const [canPrev, setCanPrev] = useState(false);
-  const [canNext, setCanNext] = useState(false);
-
-  const update = useCallback(() => {
-    setCanPrev(embla?.canScrollPrev() ?? false);
-    setCanNext(embla?.canScrollNext() ?? false);
-  }, [embla]);
-
-  useEffect(() => {
-    if (!embla) return;
-    update();
-    embla.on("select", update).on("reInit", update).on("scroll", update);
-    return () => {
-      embla.off("select", update).off("reInit", update).off("scroll", update);
-    };
-  }, [embla, update]);
+  // Whether the arrows can move is read from Embla itself, and read again whenever it moves or
+  // rebuilds. Before Embla starts, and on the server, neither arrow can move.
+  const subscribe = useCallback(
+    (changed: () => void) => {
+      if (!embla) return () => {};
+      embla.on("select", changed).on("reInit", changed).on("scroll", changed);
+      return () => {
+        embla.off("select", changed).off("reInit", changed).off("scroll", changed);
+      };
+    },
+    [embla],
+  );
+  const canPrev = useSyncExternalStore(subscribe, () => embla?.canScrollPrev() ?? false, () => false);
+  const canNext = useSyncExternalStore(subscribe, () => embla?.canScrollNext() ?? false, () => false);
 
   const onKeyDown = (e: KeyboardEvent) => {
     if (e.key === "ArrowLeft") embla?.scrollPrev();
