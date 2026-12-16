@@ -7,6 +7,7 @@
   --gold: #f0d794;
   --gold-soft: #d8bd84;
   --link: #d8bd84;  /* links in the text: gold by night, lapis navy by day */
+  --gold-display: #f0d794;  /* gold in a large line ("Pomaga Ci to dostrzec."); by day lighter on wide screens */
   --starter-fill: rgb(var(--glint-rgb) / 0.08);  /* the conversation starters; by day a lighter wash, like their arrow */
   --gold-line: #d8bd8442;
   --text: #ece6da;
@@ -65,18 +66,22 @@
    iridescence behind the glass, navy for the ink, and gold kept gold. The night of the dark theme
    becomes the writing, as lapis and gold on an illuminated page. No switch on the page: it follows the
    device (the author's choice, 2026-12-15; a warm parchment version felt barren). The cards stay dark,
-   as printed cards lying on the page. Text colours keep at least 4.5:1 against the pearl. */
+   as printed cards lying on the page. Text colours keep at least 4.5:1 against the pearl.
+   Each role keeps its own place, as at night: softer navy for the text so emphasis stands out, warm
+   gold, neutral grey for quiet notes (2026-12-16, when the author found the writing blending into one).
+   Only --gold-display goes lighter, from 33rem up, where its line is large enough for 3:1. */
 @media (prefers-color-scheme: light) {
   :root {
     color-scheme: light;
     --night: #f4f2ee;
-    --gold: #8a6516;
-    --gold-soft: #7f6020;
+    --gold-display: #8c6206;
+    --gold: #8c6206;
+    --gold-soft: #8c6206;
     --link: #2b4bab;
     --starter-fill: rgb(var(--glint-rgb) / 0.04);
     --gold-line: #b08c4259;
-    --text: #1a2440;
-    --muted: #4f5a73;
+    --text: #2c3858;
+    --muted: #666b7c;
     --rose: #a33b3b;
     --coral-rgb: 214 104 78;
     --bright: #0f1730;
@@ -110,6 +115,9 @@
   :root .day[data-group="void"] { --tint: #1a244012; }
   :root .day[data-group="light"] { --tint: #c99a3a24; }
   :root .day[data-group="archetypes"] { --tint: #6d2f9c12; }
+}
+@media (prefers-color-scheme: light) and (min-width: 33rem) {
+  :root { --gold-display: #a37514; }
 }
 
 * { box-sizing: border-box; }
@@ -1079,7 +1087,7 @@ button.day-tear[aria-expanded="true"] .drop { filter: drop-shadow(0 0 0.4rem rgb
 @media (min-width: 30rem) {
   .land-witness { line-height: var(--lh-l); }
 }
-.land-witness .land-gold { color: var(--gold); }
+.land-witness .land-gold { color: var(--gold-display); }
 .land-actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: var(--s2) var(--s3); margin-top: var(--s4); }
 .land-actions .talk { padding: var(--s2) var(--s4); font-size: 1.15rem; }
 .land-actions .more { color: var(--muted); }
