@@ -69,19 +69,23 @@
    as printed cards lying on the page. Text colours keep at least 4.5:1 against the pearl.
    Each role keeps its own place, as at night: softer navy for the text so emphasis stands out, warm
    gold, neutral grey for quiet notes (2026-12-16, when the author found the writing blending into one).
+   Later the same day the author still found the day "faded": navy, grey and links were one cool hue
+   family, and both golds were the same colour. So, as at night, three families: navy ink, lavender for
+   quiet notes, and two golds apart, a softer honey for the Gospel and labels, a richer amber for what is
+   lit or chosen (the cautious version; the author left the glass white).
    Only --gold-display goes lighter, from 33rem up, where its line is large enough for 3:1. */
 @media (prefers-color-scheme: light) {
   :root {
     color-scheme: light;
     --night: #f4f2ee;
     --gold-display: #8c6206;
-    --gold: #8c6206;
-    --gold-soft: #8c6206;
+    --gold: #9a6300;
+    --gold-soft: #8c5e1a;
     --link: #2b4bab;
     --starter-fill: rgb(var(--glint-rgb) / 0.04);
     --gold-line: #b08c4259;
     --text: #2c3858;
-    --muted: #666b7c;
+    --muted: #675685;
     --rose: #a33b3b;
     --coral-rgb: 214 104 78;
     --bright: #0f1730;
@@ -95,7 +99,7 @@
     --drawer: #f7f5f1eb;
     --scrim: #0f173059;
     --field: #ffffffc0;
-    --quiet: #7d8396;
+    --quiet: #7a6c92;
     --faq-glow: #8fa3d61f;
     --spark: #f2d488;
     --sky:
