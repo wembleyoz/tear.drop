@@ -39,6 +39,25 @@ export function groupByDay<T extends { at: string }>(list: T[], now = new Date()
   return groups;
 }
 
+const dayNumber = new Intl.DateTimeFormat("pl-PL", { day: "numeric" });
+const localWeekday = new Intl.DateTimeFormat("pl-PL", { weekday: "long" });
+
+/** Puts a list, newest first, under its months ("grudzień 2026"), in the reader's own time zone. Each
+ *  entry gets its day of the month, its weekday and its hour. */
+export function groupByMonth<T extends { at: string }>(list: T[]) {
+  const groups: { label: string; entries: { item: T; day: string; weekday: string; time: string }[] }[] = [];
+  for (const item of list) {
+    const at = new Date(item.at);
+    if (Number.isNaN(at.getTime())) continue;
+    const label = month.format(at);
+    const entry = { item, day: dayNumber.format(at), weekday: localWeekday.format(at), time: time.format(at) };
+    const last = groups.at(-1);
+    if (last?.label === label) last.entries.push(entry);
+    else groups.push({ label, entries: [entry] });
+  }
+  return groups;
+}
+
 const calendarDay = new Intl.DateTimeFormat("pl-PL", { day: "numeric", month: "long", timeZone: "UTC" });
 const weekday = new Intl.DateTimeFormat("pl-PL", { weekday: "long", timeZone: "UTC" });
 

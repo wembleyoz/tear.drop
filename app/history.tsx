@@ -121,7 +121,7 @@ export function MenuLinks() {
       {session && (
         <NavLink href="/rozmowy">
           <HistoryIcon aria-hidden="true" />
-          Twoje rozmowy
+          Pamiętnik
         </NavLink>
       )}
       <NavLink href="/swiatlo">

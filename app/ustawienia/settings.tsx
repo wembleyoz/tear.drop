@@ -170,7 +170,7 @@ function YourData() {
     <section className="form" aria-labelledby="data-title">
       <h3 id="data-title">Twoje dane</h3>
       <Link href="/lzy">Twoje łzy</Link>
-      <Link href="/rozmowy">Rozmowy</Link>
+      <Link href="/rozmowy">Pamiętnik</Link>
       <p id="download-about" className="lead">
         Wszystko, co jest zapisane na koncie, w jednym pliku JSON. Treść jest w nim jawna.
       </p>

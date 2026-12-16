@@ -41,6 +41,12 @@
   --glass-edge: #ffffff1c;
   --glass-blur: blur(22px) saturate(150%);
   --lift: 0 1.2rem 3rem #00000052, inset 0 1px 0 #ffffff14;
+  /* The "Nowa rozmowa" button in the menu: a gold wash by night. */
+  --begin-face: linear-gradient(180deg, rgb(var(--gold-rgb) / 0.16), rgb(var(--gold-rgb) / 0.04));
+  --begin-shadow: inset 0 1px 0 rgb(var(--sheen-rgb) / 0.09);
+  /* "Szepnij słowo" and "Nowa rozmowa" under the pointer: by night the gold edge turns white pearl. */
+  --hover-edge: rgb(255 253 248 / 0.75);
+  --hover-pearl: 0 0 0.9rem rgb(255 253 248 / 0.12);
   --line: linear-gradient(90deg, transparent, var(--gold-line) 25% 75%, transparent);
 
   --display: var(--font-marcellus), "Marcellus", Georgia, serif;
@@ -109,6 +115,13 @@
     --glass: linear-gradient(155deg, #ffffffc7, #ffffff80 46%, #ffffffa6);
     --glass-edge: #1a24401c;
     --lift: 0 1.2rem 3rem #141c381a, inset 0 1px 0 #ffffffe6;
+    /* By day the gold wash read as parchment on the white drawer (2026-12-16): a gleaming pearl instead,
+       white glass with a breath of gold at the top, as "Szepnij słowo" on the front page. */
+    --begin-face: radial-gradient(120% 140% at 50% 0%, rgb(var(--gold-rgb) / 0.08), transparent 70%), linear-gradient(180deg, #ffffff, #f6f5f2);
+    --begin-shadow: 0 0.35rem 1.1rem #141c3814, 0 0 1.4rem rgb(var(--gold-rgb) / 0.1), inset 0 1px 0 #ffffff;
+    /* White pearl vanishes on pearl, so by day the edge only deepens to gold, as before. */
+    --hover-edge: var(--gold-soft);
+    --hover-pearl: 0 0 0 transparent;
   }
   /* The calendar's washes, lighter on pearl. :root wins over the rules further down, which come later
      in the file. */
@@ -241,14 +254,14 @@ button.icon svg { width: 1.3rem; height: 1.3rem; fill: none; stroke: currentColo
   padding: var(--s1) var(--s3);
   letter-spacing: 0.04em;
   color: var(--bright);
-  background: linear-gradient(180deg, rgb(var(--gold-rgb) / 0.16), rgb(var(--gold-rgb) / 0.04));
+  background: var(--begin-face);
   border: 1px solid var(--gold-line);
   border-radius: 2rem;
-  box-shadow: inset 0 1px 0 rgb(var(--sheen-rgb) / 0.09);
+  box-shadow: var(--begin-shadow);
   cursor: pointer;
-  transition: border-color 0.3s, background-color 0.3s;
+  transition: border-color 0.3s, background-color 0.3s, box-shadow 0.5s;
 }
-.begin:hover { border-color: var(--gold-soft); }
+.begin:hover, .begin:focus-visible { border-color: var(--hover-edge); box-shadow: var(--begin-shadow), var(--hover-pearl); }
 .begin span { color: var(--gold-soft); margin-right: var(--s1); }
 
 /* On a very low screen the whole menu scrolls instead of squeezing the history away. */
@@ -868,6 +881,40 @@ html::-webkit-scrollbar-thumb, .entries::-webkit-scrollbar-thumb { background: r
   .starters { animation: arrive 1.6s ease-out; }
 }
 
+/* Pamiętnik (/rozmowy): the saved conversations under their months, one row each; a conversation that
+   ended in a tear shows its sentence beside a small drop. Nothing marks a conversation without one. */
+.diary { max-width: 34rem; margin: 0 auto; text-align: left; }
+.diary .section { text-align: center; }
+.diary ol { list-style: none; margin: 0; padding: 0; }
+.diary-entry + .diary-entry { margin-top: var(--s1); }
+.diary-row {
+  display: grid;
+  grid-template-columns: 6.2rem 1fr;
+  gap: var(--s2);
+  width: 100%;
+  padding: var(--s2);
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  background: none;
+  border: 0;
+  border-radius: 1.1rem;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+.diary-row:hover, .diary-row:focus-visible, .diary-row[aria-expanded="true"] { background: rgb(var(--gold-rgb) / 0.06); outline: none; }
+.diary-row .when { display: flex; flex-direction: column; font-size: 0.88rem; line-height: var(--lh-s); color: var(--muted); }
+.diary-row .when span:first-child { color: var(--bright); }
+.diary-what { display: flex; flex-direction: column; min-width: 0; }
+.diary-title { font-family: var(--display); font-size: 1.08rem; line-height: var(--lh-s); color: var(--bright); overflow-wrap: anywhere; text-wrap: pretty; }
+.diary-tear { display: flex; gap: 0.45rem; align-items: baseline; margin-top: 0.3rem; font-style: italic; font-size: 0.98rem; line-height: var(--lh-s); color: var(--gold-soft); overflow-wrap: anywhere; text-wrap: pretty; }
+.diary-tear .drop { width: 0.7rem; flex: none; transform: translateY(0.1rem); }
+.diary-open { display: flex; flex-direction: column; align-items: center; padding: 0 var(--s1) var(--s2); text-align: center; }
+.diary-open[hidden] { display: none; }
+.diary-open .tear { width: 100%; margin: var(--s1) auto var(--s2); animation: none; }
+.diary-open .more { margin-top: var(--s1); }
+.diary-open .meta { margin: var(--s1) 0; font-size: 0.92rem; line-height: var(--lh-s); color: var(--muted); }
+
 /* Karta dnia: one row per day, newest first, a drop where a tear was kept. */
 .days { max-width: 34rem; margin: 0 auto; text-align: left; }
 .days .section { text-align: center; }
@@ -1110,8 +1157,8 @@ button.day-tear[aria-expanded="true"] .drop { filter: drop-shadow(0 0 0.4rem rgb
   transition: border-color 0.3s, box-shadow 0.5s;
 }
 .land-choice .whisper:hover, .land-choice .whisper:focus-visible {
-  border-color: var(--gold-soft);
-  box-shadow: 0 0 1.8rem rgb(var(--gold-rgb) / 0.24), 0 0 4.6rem rgb(var(--gold-rgb) / 0.1), inset 0 1px 0 rgb(var(--sheen-rgb) / 0.15);
+  border-color: var(--hover-edge);
+  box-shadow: 0 0 1.8rem rgb(var(--gold-rgb) / 0.24), 0 0 4.6rem rgb(var(--gold-rgb) / 0.1), var(--hover-pearl), inset 0 1px 0 rgb(var(--sheen-rgb) / 0.15);
 }
 @media (prefers-reduced-motion: no-preference) {
   .land-choice .whisper:not(:hover):not(:focus-visible) { animation: whisper-glow 6s ease-in-out infinite; }

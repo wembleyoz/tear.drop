@@ -1,12 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { ConversationSummary } from "@/lib/records";
 import { markDataChanged } from "../chat-storage";
-import ConfirmDelete from "../confirm-delete";
-import { sayDayAndTime } from "../dates";
 import { requestDeletion, useAccountRecord } from "../use-account-record";
+import Diary from "./diary";
 import SignedIn from "./signed-in";
 
 export default function Conversations() {
@@ -19,7 +18,7 @@ export default function Conversations() {
 
 function List() {
   const { data, problem, change, retry } = useAccountRecord<{ conversations: ConversationSummary[] }>(
-    "/api/conversations",
+    "/api/conversations?tears=1",
   );
   const [done, setDone] = useState("");
   const [failed, setFailed] = useState("");
@@ -71,38 +70,8 @@ function List() {
           Nie ma jeszcze zapisanych rozmów. Trafiają tu, gdy <Link href="/ustawienia">zapis jest włączony</Link>.
         </p>
       ) : (
-        <ul className="records">
-          {data.conversations.map((c) => (
-            <li key={c.id}>
-              <Row conversation={c} onRemove={() => remove(c.id)} />
-            </li>
-          ))}
-        </ul>
+        <Diary conversations={data.conversations} onRemove={remove} />
       )}
     </>
-  );
-}
-
-function Row({ conversation, onRemove }: { conversation: ConversationSummary; onRemove: () => Promise<boolean> }) {
-  const id = useId();
-  const kept = conversation.hasTear ? " Łzy z niej zostaną na stronie „Twoje łzy”." : "";
-  return (
-    <article className="record">
-      <Link id={id} href={`/rozmowy/${conversation.id}`}>{conversation.title ?? sayDayAndTime(conversation.at)}</Link>
-      <div className="meta">
-        {conversation.title && `${sayDayAndTime(conversation.at)} · `}
-        {conversation.cardTitle ? `Karta: ${conversation.cardTitle}` : "Bez karty"}
-        {" · "}
-        {conversation.hasTear ? "ze łzą" : "bez łzy"}
-      </div>
-      <ConfirmDelete
-        label="Usuń"
-        about={id}
-        question={`Usunąć tę rozmowę razem z jej zapisem po stronie Anthropic?${kept} Tego nie da się cofnąć.`}
-        keep="Zostaw"
-        confirm="Usuń rozmowę"
-        onConfirm={onRemove}
-      />
-    </article>
   );
 }

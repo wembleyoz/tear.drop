@@ -228,7 +228,7 @@ export async function readConversationById(userId: string, conversationId: strin
 
 /** This user's conversations that hold anything, the newest first. A conversation's card is the one
  *  its latest tear came from, or without a tear the last one drawn or opened. */
-export async function listConversations(userId: string): Promise<ConversationSummary[]> {
+export async function listConversations(userId: string, { withTears = false } = {}): Promise<ConversationSummary[]> {
   const rows = await db()
     .select({ conversation: conversations, item: conversationItems })
     .from(conversations)
@@ -236,7 +236,7 @@ export async function listConversations(userId: string): Promise<ConversationSum
     .where(eq(conversations.userId, userId))
     .orderBy(desc(conversations.createdAt), conversations.id, asc(conversationItems.position));
   const savedTears = await db()
-    .select({ conversationId: tears.conversationId, cardId: tears.cardId })
+    .select({ id: tears.id, conversationId: tears.conversationId, cardId: tears.cardId, sentence: tears.sentence })
     .from(tears)
     .where(eq(tears.userId, userId))
     .orderBy(asc(tears.createdAt));
@@ -260,6 +260,12 @@ export async function listConversations(userId: string): Promise<ConversationSum
       title: openTitle(userId, id, title),
       cardTitle: card?.title ?? null,
       hasTear: Boolean(tear),
+      // Only the diary shows the sentence, so only it pays for opening the latest tear.
+      ...(withTears && {
+        tear: tear
+          ? tearForUi(unseal(tear.sentence, tearContext(userId, tear.id)), tear.cardId ? getCard(tear.cardId) : undefined)
+          : null,
+      }),
     };
   });
 }

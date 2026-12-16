@@ -19,6 +19,8 @@ export type ConversationSummary = {
   title: string | null;
   cardTitle: string | null;
   hasTear: boolean;
+  /** The latest tear saved from it, only when the diary asks for it (see listConversations). */
+  tear?: UiTear | null;
 };
 
 export type ConversationDetail = { id: string; at: string; title: string | null; ended: boolean; items: ChatItem[] };
