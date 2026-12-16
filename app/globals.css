@@ -47,6 +47,9 @@
   /* "Szepnij słowo" and "Nowa rozmowa" under the pointer: by night the gold edge turns white pearl. */
   --hover-edge: rgb(255 253 248 / 0.75);
   --hover-pearl: 0 0 0.9rem rgb(255 253 248 / 0.12);
+  /* A pearl face under the pointer, for "Porozmawiaj" under "Spotkanie": by night a white sheen. */
+  --hover-face: linear-gradient(180deg, rgb(255 253 248 / 0.11), rgb(255 253 248 / 0.03));
+  --hover-face-shadow: var(--hover-pearl), inset 0 1px 0 rgb(var(--sheen-rgb) / 0.12);
   --line: linear-gradient(90deg, transparent, var(--gold-line) 25% 75%, transparent);
 
   --display: var(--font-marcellus), "Marcellus", Georgia, serif;
@@ -122,6 +125,8 @@
     /* White pearl vanishes on pearl, so by day the edge only deepens to gold, as before. */
     --hover-edge: var(--gold-soft);
     --hover-pearl: 0 0 0 transparent;
+    --hover-face: var(--begin-face);
+    --hover-face-shadow: var(--begin-shadow);
   }
   /* The calendar's washes, lighter on pearl. :root wins over the rules further down, which come later
      in the file. */
@@ -984,6 +989,13 @@ button.day-tear[aria-expanded="true"] .drop { filter: drop-shadow(0 0 0.4rem rgb
 .day-highlight-actions .talk:hover, .day-highlight-actions .talk:focus-visible,
 .card-tears-actions .talk:hover, .card-tears-actions .talk:focus-visible,
 .land-actions .talk:hover, .land-actions .talk:focus-visible { border-color: var(--gold-soft); outline: none; }
+/* Under "Spotkanie" the button turns to pearl under the pointer. */
+.land-meeting .land-actions .talk { transition: border-color 0.3s, background 0.3s, box-shadow 0.5s; }
+.land-meeting .land-actions .talk:hover, .land-meeting .land-actions .talk:focus-visible {
+  border-color: var(--hover-edge);
+  background: var(--hover-face);
+  box-shadow: var(--hover-face-shadow);
+}
 .day-highlight-actions .day-tear .drop { width: 1.1rem; }
 /* Sharing the card of the day: quieter than the way into the conversation, under it. */
 
