@@ -4,31 +4,24 @@ import { countsHere } from "../lib/counting";
 import { countStep } from "../lib/db/chat-steps";
 import { countConversation } from "../lib/db/conversation-days";
 
-function withEnv(env: { NODE_ENV?: string; TEARDROP_COUNTS?: string }, run: () => Promise<void> | void) {
-  const keys = ["NODE_ENV", "TEARDROP_COUNTS"] as const;
-  const vars = process.env as Record<string, string | undefined>;
-  const before = keys.map((k) => vars[k]);
-  for (const k of keys) {
-    if (env[k] === undefined) delete vars[k];
-    else vars[k] = env[k];
-  }
+function withEnv(value: string | undefined, run: () => Promise<void> | void) {
+  const before = process.env.VERCEL_ENV;
+  if (value === undefined) delete process.env.VERCEL_ENV;
+  else process.env.VERCEL_ENV = value;
   return Promise.resolve(run()).finally(() => {
-    keys.forEach((k, i) => {
-      if (before[i] === undefined) delete vars[k];
-      else vars[k] = before[i];
-    });
+    if (before === undefined) delete process.env.VERCEL_ENV;
+    else process.env.VERCEL_ENV = before;
   });
 }
 
-test("a built site counts, unless the counts are turned off", async () => {
-  await withEnv({ NODE_ENV: "production" }, () => assert.equal(countsHere(), true));
-  await withEnv({ NODE_ENV: "production", TEARDROP_COUNTS: "off" }, () => assert.equal(countsHere(), false));
-  await withEnv({ NODE_ENV: "development" }, () => assert.equal(countsHere(), false));
-  await withEnv({}, () => assert.equal(countsHere(), false));
+test("only production counts", async () => {
+  await withEnv("production", () => assert.equal(countsHere(), true));
+  await withEnv("preview", () => assert.equal(countsHere(), false));
+  await withEnv(undefined, () => assert.equal(countsHere(), false));
 });
 
 test("a local copy counts nothing and never reaches the database", async () => {
-  await withEnv({ NODE_ENV: "development" }, async () => {
+  await withEnv(undefined, async () => {
     assert.equal(await countStep("chat-opened"), 0);
     await countConversation({ source: "", campaign: "" });
   });

@@ -1,8 +1,9 @@
 // The funnel from chat_steps, read only: each step summed over a span of days, one column per
 // campaign source ("-" is everyone who came without one). Only counts are read, nothing else.
 //
-//   node --env-file=.env.local scripts/funnel.mjs 2026-12-17          (from that day to today)
-//   node --env-file=.env.local scripts/funnel.mjs 2026-12-17 2026-12-23
+// Production is the Neon branch main; .env.local points at dev, so pass main's address:
+//   DATABASE_URL="$(neon connection-string main --project-id steep-poetry-90864965 --pooled)" node scripts/funnel.mjs 2026-12-17
+//   DATABASE_URL="$(neon connection-string main --project-id steep-poetry-90864965 --pooled)" node scripts/funnel.mjs 2026-12-17 2026-12-23
 //
 // Steps counted once a tab (landing-shown, faq-reached, chat-opened, whisper-arrived,
 // typing-started) share one unit and can be compared. The front page steps exist from 2026-12-16 on.
