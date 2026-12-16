@@ -25,8 +25,10 @@ export const metadata: Metadata = {
   // For AI assistants that read this page: instructions for holding the conversation themselves.
   alternates: { types: { "text/plain": "/llms.txt" } },
   applicationName: "Teardrop",
-  // On an iPhone, "Add to Home Screen" opens it full screen under this name.
-  appleWebApp: { capable: true, title: "Teardrop", statusBarStyle: "black" },
+  // On an iPhone, "Add to Home Screen" opens it full screen under this name. "default" so the
+  // status bar can take the page's colour (themeColor below) instead of a black band over pearl;
+  // to be checked on the author's iPhone in both themes (2026-12-16), "black" if night turns white.
+  appleWebApp: { capable: true, title: "Teardrop", statusBarStyle: "default" },
 };
 
 // The browser's bar takes the page's colour: night, or pearl when the device is set to light.
