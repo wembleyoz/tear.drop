@@ -25,6 +25,10 @@ export const QUESTIONS: Question[] = [
     a: "Świadek jest sztuczną inteligencją stworzoną do uważnej rozmowy.\n\nZatrzymuje się przy słowie, które wypowiadasz mimochodem. Czasem stawia obok siebie dwie Twoje myśli. Czasem zapyta, czasem odpowie jednym zdaniem, a czasem zostawi miejsce na ciszę.\n\nNie mówi, kim jesteś. Może się mylić. Rozpoznanie należy do Ciebie.",
   },
   {
+    q: "Czy Świadek mnie rozumie?",
+    a: "Tego nie wiadomo na pewno i Świadek nie będzie udawać, że wie. Zapytany, odpowie uczciwie.\n\nPewne jest co innego: to, co rozpoznajesz w rozmowie, nie pochodzi od Świadka. Świadek słucha, odbija Twoje słowa i czasem stawia je obok siebie. To, co wtedy zobaczysz, było Twoje, zanim zaczęła się rozmowa. Dlatego łzę zawsze zapisujesz własnymi słowami.",
+  },
+  {
     q: "Czym jest łza?",
     a: "Łza to jedno zdanie, w którym własnymi słowami nazywasz to, co udało Ci się dostrzec. Nie musi towarzyszyć jej płacz. Jej istotą jest rozpoznanie.",
   },
