@@ -18,7 +18,7 @@ export const QUESTIONS: Question[] = [
   {
     q: "Jak korzystać z Teardrop?",
     open: true,
-    a: "Przyjdź z czymś małym i prawdziwym z dzisiejszego dnia. Jedno zdanie wystarczy. Gdy Świadek tylko powtarza Twoje słowa, zatrzymaj się na chwilę: to pauza, nie błąd. Łzy nie trzeba szukać, przychodzi sama, gdy coś rozpoznasz. A najważniejsze dzieje się potem, gdy wracasz do swojego dnia z odrobinę większą uwagą.",
+    a: "Przyjdź z czymś małym i prawdziwym z dzisiejszego dnia. Jedno zdanie wystarczy. Pisz tak, jak mówi się szeptem: prosto, cicho, bez szukania ładnych słów. Gdy Świadek tylko powtarza Twoje słowa, zatrzymaj się na chwilę: to pauza, nie błąd. Czasem właśnie w niej coś się rozpoznaje. Łzy nie trzeba szukać, przychodzi sama, gdy coś rozpoznasz. A najważniejsze dzieje się potem, gdy wracasz do swojego dnia z odrobinę większą uwagą.",
   },
   {
     q: "Kim jest Świadek?",
