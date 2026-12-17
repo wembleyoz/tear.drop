@@ -206,13 +206,6 @@ export function tearForUi(sentence: string, card?: Card): UiTear {
   };
 }
 
-/** One line per card: id, title, group and motto (or the letter's essence). */
-export function cardIndex(): string {
-  return cards
-    .map((c) => `- ${c.id}: ${c.title} (${groups.get(c.group)!.name}) - ${c.motto ?? c.essence}`)
-    .join("\n");
-}
-
 // Search -------------------------------------------------------------------------------------
 //
 // 74 cards and one manifest fit in memory, so retrieval is BM25 over short documents. Polish
