@@ -8,6 +8,6 @@ import { text } from "@/lib/text";
 export async function GET(_request: Request, ctx: RouteContext<"/card/[id]/image">) {
   const { id } = await ctx.params;
   const card = getCard(id);
-  if (!card) return text("Nie ma takiej karty. Spis kart: /cards", 404);
+  if (!card) return text("Nie ma takiej karty.", 404);
   return cardImage(cardForUi(card), "public, max-age=3600, s-maxage=86400");
 }
