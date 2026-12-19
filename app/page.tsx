@@ -46,13 +46,13 @@ export default function Landing() {
         <h1>Teardrop</h1>
         <p className="land-essence">{ESSENCE}</p>
         <p className="land-witness">
-          Napisz o jednej chwili ze swojego dnia.
+          Napisz o jednej chwili.
           <br />
           Odpowie Świadek Oto (AI).
           <br />
-          Nie mówi, kim jesteś.
+          Nie powie, kim jesteś.
           <br />
-          <span className="land-gold">Pomaga Ci to dostrzec.</span>
+          <span className="land-gold">Pomoże Ci to dostrzec.</span>
         </p>
         <div className="land-actions land-choice">
           <Link href={ALMOST_MISSED_HREF} className="talk whisper">Szepnij słowo</Link>
