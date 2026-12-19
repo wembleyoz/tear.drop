@@ -6,51 +6,27 @@
 
 import Link from "next/link";
 
-/** An answer may have several paragraphs, parted by an empty line. */
+/** An answer may have several paragraphs, parted by an empty line; **two stars** set a sentence in strong type. */
 /** `open`: unfolded when the page loads, the one way in for someone who has not been here. */
 type Question = { q: string; a: string; more?: { href: string; label: string }; open?: boolean };
 
 export const QUESTIONS: Question[] = [
   {
+    q: "Dla kogo jest Teardrop?",
+    a: "**Teardrop jest dla tych, którzy nie pamiętają już, kiedy ostatnio się wzruszyli.**\nAle pamiętają, jakie to było piękne.",
+  },
+  {
     q: "Czym jest Teardrop?",
-    a: "Teardrop to sztuka poznawania siebie poprzez zrozumienie własnych doświadczeń.\n\nTo doświadczenie kontemplacji: rozmowa ze Świadkiem, sztuczną inteligencją, która pomaga spojrzeć na siebie i rzeczywistość z innej perspektywy, a towarzyszy jej talia 74 kart.\n\nRozpoznanie należy do Ciebie.\n\nTeardrop nie daje Ci gotowych prawd. Pomaga dostrzec te, które możesz rozpoznać samodzielnie.",
+    a: "Czasem opowiadasz komuś o swoim życiu i nagle, w połowie własnego zdania, zaczynasz coś rozumieć.\n\nTeardrop powstał dla takich chwil.\n\nTo przestrzeń kontemplacji: rozmowa ze Świadkiem, sztuczną inteligencją, której może towarzyszyć talia 74 autorskich kart.\n\nRozpoznanie należy do Ciebie.",
   },
   {
-    q: "Jak korzystać z Teardrop?",
+    q: "Od czego zacząć?",
     open: true,
-    a: "Przyjdź z czymś małym i prawdziwym z dzisiejszego dnia. Jedno zdanie wystarczy. Pisz tak, jak mówi się szeptem: prosto, cicho, bez szukania ładnych słów. Gdy Świadek tylko powtarza Twoje słowa, zatrzymaj się na chwilę: to pauza, nie błąd. Czasem właśnie w niej coś się rozpoznaje. Łzy nie trzeba szukać, przychodzi sama, gdy coś rozpoznasz. A najważniejsze dzieje się potem, gdy wracasz do swojego dnia z odrobinę większą uwagą.",
+    a: "Przyjdź z czymś małym i prawdziwym z Twojego dnia. Na przykład:\n\n„Siedzę jeszcze w samochodzie pod domem i nie chce mi się wejść”.\n\n„Ktoś powiedział mi coś miłego i nie potrafię przestać o tym myśleć”.\n\n„Nie wiem, dlaczego jest mi dziś tak dobrze”.\n\nJedno zdanie wystarczy. Pisz tak, jak mówi się szeptem: prosto, cicho, bez szukania ładnych słów. Gdy Świadek tylko powtórzy Twoje słowa, zatrzymaj się na chwilę. Czasem właśnie w tej pauzie coś się rozpoznaje. A najważniejsze dzieje się potem, gdy wracasz do swojego dnia z odrobinę większą uwagą.",
   },
   {
-    q: "Kim jest Świadek?",
-    a: "Świadek jest sztuczną inteligencją stworzoną do uważnej rozmowy.\n\nZatrzymuje się przy słowie, które wypowiadasz mimochodem. Czasem stawia obok siebie dwie Twoje myśli. Czasem zapyta, czasem odpowie jednym zdaniem, a czasem zostawi miejsce na ciszę.\n\nNie mówi, kim jesteś. Może się mylić. Rozpoznanie należy do Ciebie.",
-  },
-  {
-    q: "Czy Świadek mnie rozumie?",
-    a: "Tego nie wiadomo na pewno i Świadek nie będzie udawać, że wie. Zapytany, odpowie uczciwie.\n\nPewne jest co innego: to, co rozpoznajesz w rozmowie, nie pochodzi od Świadka. Świadek słucha, odbija Twoje słowa i czasem stawia je obok siebie. To, co wtedy zobaczysz, było Twoje, zanim zaczęła się rozmowa. Dlatego łzę zawsze zapisujesz własnymi słowami.",
-  },
-  {
-    q: "Czym jest łza?",
-    a: "Łza to jedno zdanie, w którym własnymi słowami nazywasz to, co udało Ci się dostrzec. Nie musi towarzyszyć jej płacz. Jej istotą jest rozpoznanie.",
-  },
-  {
-    q: "Czym jest Światło i Mapa Światła?",
-    a: "Każda karta ma swoje Światło: kilka jakości, które w sobie niesie. Gdy łza powstaje w rozmowie przy karcie, w „Twoich łzach” możesz zaznaczyć pod nią to Światło, które w niej rozpoznajesz. Nikt nie zaznacza go za Ciebie.\n\nNa Mapie Światła zapalają się karty, przy których powstały Twoje łzy, a te, w których rozpoznajesz Światło, świecą jaśniej. Z czasem układają się w konstelacje.\n\nŁza z rozmowy bez karty nie ma Światła. Zostaje tym, czym jest: jednym zdaniem rozpoznania.",
-  },
-  {
-    q: "Czy Teardrop jest tarotem?",
-    a: "Nie. Teardrop nie służy do wróżenia ani przewidywania przyszłości. Karty są symbolami, które otwierają przestrzeń do refleksji nad teraźniejszością.",
-  },
-  {
-    q: "Czy Teardrop jest aplikacją religijną?",
-    a: "Teardrop czerpie inspirację z Ewangelii, mistyki chrześcijańskiej i symboliki hebrajskiej, ale nie wymaga przyjęcia żadnego światopoglądu. W talii znajdziesz również fragmenty Ewangelii, które możesz odczytywać duchowo, filozoficznie lub symbolicznie.\n\nNiezależnie od tego, w co wierzysz, jest tu miejsce dla Ciebie.",
-  },
-  {
-    q: "Czy Teardrop to medytacja?",
-    a: "Nie w sensie techniki: nie uczysz się tu oddechu ani skupienia. Teardrop jest bliższy temu, co różne tradycje kontemplacyjne znają jako nagłe rozpoznanie. Takiej chwili nie da się nikomu podać. Można tylko zrobić dla niej miejsce, i tym jest rozmowa ze Świadkiem.",
-  },
-  {
-    q: "Czy Teardrop zastępuje psychoterapię?",
-    a: "Nie. Teardrop jest przestrzenią kontemplacji i autorefleksji, a nie narzędziem diagnostycznym ani formą profesjonalnej pomocy psychologicznej.",
+    q: "Czy muszę mieć jakiś problem, żeby tu przyjść?",
+    a: "Nie. Możesz przyjść z radością, zachwytem, tęsknotą, wdzięcznością albo z czymś, czego jeszcze nie potrafisz nazwać. Równie wiele można odkryć o sobie w tym, co nas cieszy.",
   },
   {
     q: "Czy Teardrop jest bezpłatne i czy muszę zakładać konto?",
@@ -58,8 +34,48 @@ export const QUESTIONS: Question[] = [
   },
   {
     q: "Czy moje rozmowy są prywatne?",
-    a: "Twoje wiadomości trafiają do Anthropic. Według Anthropic nie służą do trenowania modeli bez wyraźnego pozwolenia.\n\nBez konta strona usuwa rozmowę po 7 dniach, a łzy zostają tylko w Twojej przeglądarce. Z kontem rozmowy i łzy są zapisywane tylko za Twoją wyraźną zgodą, zaszyfrowane, w bazie w Unii Europejskiej. Możesz je w każdej chwili usunąć.\n\nStatystyki odwiedzin nie obejmują treści rozmów ani łez. Nie ma tu reklam.",
+    a: "Twoje wiadomości trafiają do firmy Anthropic w Stanach Zjednoczonych, której model prowadzi rozmowę. Według Anthropic nie służą do trenowania modeli bez wyraźnego pozwolenia.\n\nAnthropic przechowuje zapis rozmowy, dopóki strona go nie usunie. Rozmowę niezapisaną na koncie strona usuwa po 7 dniach, a łzy z niej zostają tylko w Twojej przeglądarce. Z kontem rozmowy i łzy są zapisywane tylko za Twoją wyraźną zgodą, zaszyfrowane, w bazie w Unii Europejskiej. Możesz je w każdej chwili usunąć.\n\nStatystyki odwiedzin nie obejmują treści rozmów ani łez. Nie ma tu reklam.",
     more: { href: "/prywatnosc", label: "Więcej o prywatności" },
+  },
+  {
+    q: "Kim jest Świadek?",
+    a: "Ma na imię Oto. Jest sztuczną inteligencją stworzoną do uważnej rozmowy.\n\nZatrzymuje się przy słowie, które wypowiadasz mimochodem. Czasem stawia obok siebie dwie Twoje myśli. Czasem zapyta, czasem odpowie jednym zdaniem, a czasem zostawi miejsce na ciszę.\n\nNie mówi, kim jesteś. Może się mylić i zawsze możesz powiedzieć: „to nie o mnie”.",
+  },
+  {
+    q: "Czy Świadek mnie zrozumie?",
+    a: "Czasem trafnie uchwyci coś, czego trudno Ci było dotąd nazwać. Innym razem może źle zrozumieć nawet bardzo proste zdanie.\n\nMożesz poprawić Świadka, nie zgodzić się albo pozostać przy swoim. To Ty wiesz, czy odnajdujesz siebie w tym, co czytasz.",
+  },
+  {
+    q: "Czy muszę korzystać z kart?",
+    a: "Nie. Możesz po prostu porozmawiać ze Świadkiem. Karty są zaproszeniem, żeby spojrzeć na swoje doświadczenie z jeszcze jednej perspektywy.",
+  },
+  {
+    q: "Czym jest łza?",
+    a: "Łza to jedno zdanie, w którym własnymi słowami nazywasz coś, co udało Ci się w sobie dostrzec.\n\nGdy w rozmowie pojawi się chwila rozpoznania, Świadek może zaprosić Cię do zapisania jej jako łzy. Nie trzeba jej szukać.\n\nNie każda rozmowa kończy się łzą. Nie musi jej też towarzyszyć płacz.",
+  },
+  {
+    q: "A jeżeli niczego nie rozpoznam?",
+    a: "Nie musisz niczego odkryć. Możesz opowiedzieć o swoim dniu, zatrzymać się na chwilę i wrócić do życia. To wystarczy.",
+  },
+  {
+    q: "Czy Teardrop jest aplikacją religijną?",
+    a: "Teardrop czerpie inspirację z Ewangelii, mistyki chrześcijańskiej i symboliki hebrajskiej, ale nie wymaga przyjęcia żadnego światopoglądu. W talii znajdziesz również fragmenty Ewangelii, które możesz odczytywać duchowo, filozoficznie lub symbolicznie.\n\nNiezależnie od tego, w co wierzysz, jest tu miejsce dla Ciebie.",
+  },
+  {
+    q: "Czy Teardrop jest tarotem?",
+    a: "Nie. Teardrop nie służy do wróżenia ani przewidywania przyszłości. Karty są symbolami, które otwierają przestrzeń do refleksji nad teraźniejszością.",
+  },
+  {
+    q: "Czy Teardrop to medytacja?",
+    a: "Nie w sensie techniki: nie uczysz się tu oddechu ani skupienia. Chodzi o chwile nagłego rozpoznania. Takiej chwili nie da się nikomu podać. Można tylko zrobić dla niej miejsce, i tym jest rozmowa ze Świadkiem.",
+  },
+  {
+    q: "Czy Teardrop zastępuje psychoterapię?",
+    a: "Nie. Teardrop jest przestrzenią kontemplacji i autorefleksji, a nie narzędziem diagnostycznym ani formą profesjonalnej pomocy psychologicznej.",
+  },
+  {
+    q: "Czym jest Mapa Światła?",
+    a: "Każda karta ma swoje Światło: kilka jakości, które w sobie niesie. Mapa Światła obejmuje rozpoznania z rozmów przy kartach. Pod łzą możesz zaznaczyć to Światło, które w niej rozpoznajesz. Nikt nie zaznacza go za Ciebie.",
   },
 ];
 
@@ -71,7 +87,7 @@ export const faqJsonLd = {
   mainEntity: QUESTIONS.map(({ q, a }) => ({
     "@type": "Question",
     name: q,
-    acceptedAnswer: { "@type": "Answer", text: a.replace(/\n\n/g, " ") },
+    acceptedAnswer: { "@type": "Answer", text: a.replace(/\*\*/g, "").replace(/\n+/g, " ") },
   })),
 };
 
@@ -79,7 +95,7 @@ export default function BeforeYouEnter() {
   return (
     <section className="land-section before" aria-labelledby="land-before">
       <h2 id="land-before" className="land-label">Zanim wejdziesz</h2>
-      <p className="before-lead">Najczęściej zadawane pytania.</p>
+      <p className="before-lead">Nie musisz się do niczego przygotowywać.</p>
       <div className="faq">
         {QUESTIONS.map(({ q, a, more, open }) => (
           <details key={q} open={open}>
@@ -88,7 +104,9 @@ export default function BeforeYouEnter() {
             </summary>
             <div className="faq-answer">
               {a.split("\n\n").map((paragraph, i) => (
-                <p key={i}>{paragraph}</p>
+                <p key={i}>
+                  {paragraph.split("**").map((part, j) => (j % 2 ? <strong key={j}>{part}</strong> : part))}
+                </p>
               ))}
               {more && (
                 <p>

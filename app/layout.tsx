@@ -26,18 +26,12 @@ export const metadata: Metadata = {
   alternates: { types: { "text/plain": "/llms.txt" } },
   applicationName: "Teardrop",
   // On an iPhone, "Add to Home Screen" opens it full screen under this name. "default" so the
-  // status bar can take the page's colour (themeColor below) instead of a black band over pearl;
-  // to be checked on the author's iPhone in both themes (2026-12-16), "black" if night turns white.
+  // status bar takes the page's colour (themeColor below), checked on the author's iPhone.
   appleWebApp: { capable: true, title: "Teardrop", statusBarStyle: "default" },
 };
 
-// The browser's bar takes the page's colour: night, or pearl when the device is set to light.
-export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f3f5f9" },
-    { media: "(prefers-color-scheme: dark)", color: "#100e18" },
-  ],
-};
+// The browser's bar takes the page's colour.
+export const viewport: Viewport = { themeColor: "#100e18" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (

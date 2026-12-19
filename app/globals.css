@@ -1,20 +1,20 @@
 /* Teardrop: Paris at the blue hour behind frosted glass. Night, parchment and champagne gold from
    the deck's palette (data/deck.json), with plum, lapis and rose glowing underneath. */
 :root {
-  color-scheme: dark;  /* the pearl theme below sets light */
+  color-scheme: dark;  /* night only, whatever the device is set to (2026-12-19) */
   --night: #100e18;
   --parchment: #fdf5e6;
   --gold: #f0d794;
   --gold-soft: #d8bd84;
-  --link: #d8bd84;  /* links in the text: gold by night, lapis navy by day */
-  --gold-display: #f0d794;  /* gold in a large line ("Pomaga Ci to dostrzec."); by day lighter on wide screens */
-  --starter-fill: rgb(var(--glint-rgb) / 0.08);  /* the conversation starters; by day a lighter wash, like their arrow */
+  --link: #d8bd84;  /* links in the text */
+  --gold-display: #f0d794;  /* gold in a large line ("Pomaga Ci to dostrzec.") */
+  --starter-fill: rgb(var(--glint-rgb) / 0.08);  /* the conversation starters */
   --gold-line: #d8bd8442;
   --text: #ece6da;
   --muted: #b2aabd;
   --rose: #eeb0b0;
 
-  /* What the page is drawn with. The pearl theme below changes only these, never the rules. */
+  /* What the page is drawn with. The rules use these, never colours of their own. */
   --bright: #fdf5e6;           /* headings and the words that matter most */
   --gold-rgb: 216 189 132;     /* gold-soft, for its fading lines, tints and glows */
   --glow-rgb: 240 215 148;     /* gold, for light around a lit thing */
@@ -28,8 +28,6 @@
   --field: #00000033;          /* inside an input */
   --quiet: #8d8599;            /* the practical pages' icons */
   --faq-glow: #2a1c4433;       /* an opened question on the front page */
-  --ring-near: rgb(var(--gold-rgb) / 0.086);  /* the two rings at the top of the page */
-  --ring-far: rgb(var(--gold-rgb) / 0.06);
   --spark: #fff6dc;            /* the heart of a lit star on the Light map */
   /* The light behind the glass. */
   --sky:
@@ -42,9 +40,6 @@
   --glass: linear-gradient(155deg, #ffffff12, #ffffff06 46%, #ffffff0b);
   --glass-edge: #ffffff1c;
   --glass-blur: blur(22px) saturate(150%);
-  --rail-glass: var(--glass);   /* the side menu; by day clearer than the rest of the glass */
-  --rail-edge: var(--glass-edge);
-  --rail-lift: var(--lift);
   --lift: 0 1.2rem 3rem #00000052, inset 0 1px 0 #ffffff14;
   /* The "Nowa rozmowa" button in the menu: a gold wash by night. */
   --begin-face: linear-gradient(180deg, rgb(var(--gold-rgb) / 0.16), rgb(var(--gold-rgb) / 0.04));
@@ -73,87 +68,6 @@
   --s6: 2.7rem;     /* a line and a half */
   --s8: 3.6rem;     /* two lines */
   --s12: 5.4rem;    /* three lines */
-}
-
-/* Pearl by day, when the phone or computer is set to a light appearance: luminous ivory with a faint
-   iridescence behind the glass, navy for the ink, and gold kept gold. The night of the dark theme
-   becomes the writing, as lapis and gold on an illuminated page. No switch on the page: it follows the
-   device (the author's choice, 2026-12-15; a warm parchment version felt barren). The cards stay dark,
-   as printed cards lying on the page. Text colours keep at least 4.5:1 against the pearl.
-   Each role keeps its own place, as at night: softer navy for the text so emphasis stands out, warm
-   gold, neutral grey for quiet notes (2026-12-16, when the author found the writing blending into one).
-   Later the same day the author still found the day "faded": navy, grey and links were one cool hue
-   family, and both golds were the same colour. So, as at night, three families: navy ink, lavender for
-   quiet notes, and two golds apart, a softer honey for the Gospel and labels, a richer amber for what is
-   lit or chosen (the cautious version; the author left the glass white).
-   Only --gold-display goes lighter, from 33rem up, where its line is large enough for 3:1.
-   The pearl turned cool, ivory with a breath of blue, when the author found the day too creamy
-   (2026-12-19). The glow in the top corner and the two rings mirror the night: light on dark there,
-   dark on light here. */
-@media (prefers-color-scheme: light) {
-  :root {
-    color-scheme: light;
-    --night: #f3f5f9;
-    --gold-display: #8c6206;
-    --gold: #9a6300;
-    --gold-soft: #8c5e1a;
-    --link: #2b4bab;
-    --starter-fill: rgb(var(--glint-rgb) / 0.04);
-    --gold-line: #b08c4259;
-    --text: #2c3858;
-    --muted: #675685;
-    --rose: #a33b3b;
-    --bright: #0f1730;
-    --gold-rgb: 176 140 66;
-    --glow-rgb: 212 170 80;
-    --glint-rgb: 26 36 64;
-    --sheen-rgb: 255 255 255;
-    --shade-rgb: 20 28 56;
-    --night-rgb: 243 245 249;
-    --panel: #fcfdfe;
-    --drawer: #f3f5fbdb;
-    --scrim: #0f173047;
-    --field: #ffffffc0;
-    --quiet: #7a6c92;
-    --faq-glow: #8fa3d61f;
-    --ring-near: rgb(var(--glint-rgb) / 0.11);
-    --ring-far: rgb(var(--glint-rgb) / 0.08);
-    --spark: #f2d488;
-    --sky:
-      radial-gradient(40rem 30rem at 86% -6%, #2f43703d, transparent 70%),
-      radial-gradient(38rem 38rem at -4% 22%, #c3c4f26b, transparent 70%),
-      radial-gradient(46rem 34rem at 76% 108%, #a9c4ea85, transparent 70%),
-      radial-gradient(28rem 24rem at 22% 96%, #e3cbe04d, transparent 70%),
-      linear-gradient(180deg, #f9fafc, #edf0f5);
-    --glass: linear-gradient(155deg, #ffffffc7, #ffffff80 46%, #ffffffa6);
-    --glass-edge: #1a24401c;
-    /* Glass, not paint: a sheen at two corners and nearly clear between, so what is behind shows through. */
-    --rail-glass: linear-gradient(155deg, #ffffffa6, #e4eaf81f 40%, #d3dcf22e 72%, #ffffff66);
-    --rail-edge: #ffffffe0;
-    --rail-lift: 0 1.2rem 3rem #141c3824, inset 0 1px 0 #ffffff, inset 1px 0 0 #ffffffb3, inset -1px 0 0 #1a244014;
-    --lift: 0 1.2rem 3rem #141c381a, inset 0 1px 0 #ffffffe6;
-    /* By day the gold wash read as parchment on the white drawer (2026-12-16): a gleaming pearl instead,
-       white glass with a breath of gold at the top, as "Szepnij słowo" on the front page. */
-    --begin-face: radial-gradient(120% 140% at 50% 0%, rgb(var(--gold-rgb) / 0.06), transparent 70%), linear-gradient(180deg, #ffffff, #f3f6fa);
-    --begin-shadow: 0 0.35rem 1.1rem #141c3814, 0 0 1.4rem rgb(var(--gold-rgb) / 0.1), inset 0 1px 0 #ffffff;
-    /* White pearl vanishes on pearl, so by day the edge only deepens to gold, as before. */
-    --hover-edge: var(--gold-soft);
-    --hover-pearl: 0 0 0 transparent;
-    --hover-face: var(--begin-face);
-    --hover-face-shadow: var(--begin-shadow);
-  }
-  /* On the clear glass of the menu both golds go a step deeper, to stay readable. */
-  :root .rail { --gold: #895800; --gold-soft: #845617; }
-  /* The calendar's washes, lighter on pearl. :root wins over the rules further down, which come later
-     in the file. */
-  :root .day[data-group="roots"] { --tint: #2b4bab14; }
-  :root .day[data-group="flow"] { --tint: #2b7a9414; }
-  :root .day[data-group="void"] { --tint: #1a244012; }
-  :root .day[data-group="light"] { --tint: #c99a3a24; }
-  :root .day[data-group="archetypes"] { --tint: #6d2f9c12; }
-}
-@media (prefers-color-scheme: light) and (min-width: 33rem) {
-  :root { --gold-display: #a37514; }
 }
 
 * { box-sizing: border-box; }
@@ -239,9 +153,6 @@ h1, h2, h3 { margin-block: var(--s4) var(--s2); }
   margin: var(--s2) 0 var(--s2) var(--s2);
   padding: var(--s3) var(--s2) var(--s2);
   border-radius: 1.5rem;
-  background: var(--rail-glass);
-  border-color: var(--rail-edge);
-  box-shadow: var(--rail-lift);
 }
 /* The menu stays beside the page while it scrolls. */
 .rail { position: sticky; top: var(--s2); align-self: flex-start; height: calc(100dvh - var(--s4)); overflow-y: auto; }
@@ -442,8 +353,8 @@ main {
   /* Two faint rings like the rose of a window, at the top of the page, scrolling away with it.
      Measured from the top in rem, not in %, because the area here is as tall as the whole page. */
   background:
-    radial-gradient(circle at 88% -1.8rem, transparent 15rem, var(--ring-near) 15.05rem, transparent 15.15rem),
-    radial-gradient(circle at 88% -1.8rem, transparent 21rem, var(--ring-far) 21.05rem, transparent 21.15rem);
+    radial-gradient(circle at 88% -1.8rem, transparent 15rem, rgb(var(--gold-rgb) / 0.086) 15.05rem, transparent 15.15rem),
+    radial-gradient(circle at 88% -1.8rem, transparent 21rem, rgb(var(--gold-rgb) / 0.06) 21.05rem, transparent 21.15rem);
 }
 
 /* The welcome. */
@@ -828,7 +739,7 @@ button.primary:disabled, button.quiet:disabled { opacity: 0.4; box-shadow: none;
     height: auto;
     align-self: auto;
     margin: 0;
-    background: var(--rail-glass), var(--drawer);
+    background: var(--glass), var(--drawer);
     visibility: hidden;
     transform: translateX(calc(-100% - 1rem));
     transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0s linear 0.4s;
@@ -1274,7 +1185,7 @@ button.day-tear[aria-expanded="true"] .drop { filter: drop-shadow(0 0 0.4rem rgb
   transition: block-size 0.5s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.5s ease, content-visibility 0.5s allow-discrete;
 }
 .faq details[open]::details-content { block-size: auto; opacity: 1; }
-.land-section .faq-answer p { max-width: none; margin: 0; padding: 0 var(--s6) var(--s3) var(--s1); line-height: var(--lh); }
+.land-section .faq-answer p { max-width: none; margin: 0; padding: 0 var(--s6) var(--s3) var(--s1); line-height: var(--lh); white-space: pre-line; }
 .land-section .faq-answer p:not(:last-child) { padding-bottom: var(--s2); }
 @media (prefers-reduced-motion: reduce) {
   .faq details::details-content { transition: none; }

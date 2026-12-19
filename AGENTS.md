@@ -23,6 +23,6 @@ To repozytorium jest publiczne, a push na `main` od razu wdraża www.teardrop.in
 - Push tylko po wyraźnej zgodzie autora; jedna zgoda obejmuje jeden push.
 - Nic prywatnego w tym repo: żadnych sekretów, adresów e-mail, identyfikatorów użytkowników ani treści rozmów.
 - `.env.local` wskazuje na gałąź `dev` bazy, nie na produkcję (patrz `docs/operations.pl.md`). Lokalna strona rozmawia jednak z prawdziwym agentem Świadka, więc nie wysyłaj lokalnie wiadomości.
-- Nowy CSS używa tokenów z `:root` w `app/globals.css`; motyw dzienny zmienia tylko tokeny.
+- Nowy CSS używa tokenów z `:root` w `app/globals.css`; jest tylko motyw nocny (od 19.12.2026), bez wariantu dla jasnego wyglądu urządzenia.
 - Teksty strony po polsku; nazwy w kodzie po angielsku; nigdy długiej pauzy (em dash) w tekstach, komentarzach i commitach.
 - Testy przed pushem: `npx tsc --noEmit`, `npm run lint`, `npm test`.

@@ -161,7 +161,7 @@ Zgoda na rozmowę i zgoda na zapis są osobne i wersjonowane: zmiana treści zgo
 - **Dostępność:** `aria-live` dla nowych wiadomości, zarządzanie fokusem w oknach potwierdzeń, natywne `<details>` w FAQ (działa bez JavaScript i z klawiatury), formy bez rodzaju gramatycznego, dopóki człowiek sam nie powie, jak o sobie mówi.
 - **Ograniczony ruch i przezroczystość:** animacje wyłączane przy `prefers-reduced-motion`, nieprzezroczyste powierzchnie bez `backdrop-filter`.
 - **Pamiętnik:** zapisane rozmowy ułożone według miesięcy, z łzą widoczną przy dniu, w którym powstała.
-- **Dwa motywy:** nocny i dzienny (perła i granat) według ustawienia urządzenia, zbudowane wyłącznie na tokenach kolorów.
+- **Jeden motyw, nocny**, niezależnie od ustawienia urządzenia, zbudowany na tokenach kolorów.
 - **PWA:** instalacja na telefonie i strona offline z service workera.
 - **Pierwszy ekran:** na telefonie 375×812 przycisk rozmowy jest widoczny bez przewijania, co ma znaczenie dla ruchu z reklam.
 
