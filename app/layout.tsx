@@ -34,7 +34,7 @@ export const metadata: Metadata = {
 // The browser's bar takes the page's colour: night, or pearl when the device is set to light.
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f4f2ee" },
+    { media: "(prefers-color-scheme: light)", color: "#eff2f6" },
     { media: "(prefers-color-scheme: dark)", color: "#100e18" },
   ],
 };
