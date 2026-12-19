@@ -369,10 +369,11 @@ main {
 /* The starters answer the question, so they sit close under it. */
 .welcome:has(+ .starters) { margin-bottom: 0; }
 .welcome:has(+ .starters) > :last-child { margin-bottom: var(--s1); }
-/* An empty chat: the welcome sits low, near the input, on a phone, and in the middle on a wide screen. */
-.chat main:has(> .welcome) { display: flex; flex-direction: column; justify-content: flex-end; }
-@media (min-width: 60rem) {
-  .chat main:has(> .welcome) { justify-content: center; }
+/* An empty chat: the welcome and its starters sit in the middle of the room above the input. */
+.chat main:has(> .welcome) { display: flex; flex-direction: column; justify-content: center; }
+/* On a short screen the welcome gives up its thread, so the last starter is not left under the input. */
+@media (max-height: 40rem) {
+  .welcome .divider { display: none; }
 }
 
 /* The conversation. */
@@ -792,22 +793,20 @@ html::-webkit-scrollbar, .entries::-webkit-scrollbar { width: 6px; }
 html::-webkit-scrollbar-track, .entries::-webkit-scrollbar-track { background: transparent; }
 html::-webkit-scrollbar-thumb, .entries::-webkit-scrollbar-thumb { background: rgb(var(--gold-rgb) / 0.25); border-radius: 3px; }
 
-/* Conversation starters: one row under the opening question, a carousel moved by hand (swipe, drag,
-   arrows), never by itself. */
-.starters { display: flex; flex: none; align-items: center; gap: var(--s1); width: 100%; max-width: 42rem; margin: 0 auto; padding: var(--s1) 0 0; }
-.starters-viewport { flex: 1; min-width: 0; overflow: hidden; cursor: grab; }
-.starters-viewport:active { cursor: grabbing; }
-.starters-viewport.fade-start { mask-image: linear-gradient(90deg, transparent, #000 1.2rem); }
-.starters-viewport.fade-end { mask-image: linear-gradient(90deg, #000 calc(100% - 1.2rem), transparent); }
-.starters-viewport.fade-start.fade-end { mask-image: linear-gradient(90deg, transparent, #000 1.2rem calc(100% - 1.2rem), transparent); }
-.starters ul { display: flex; gap: var(--s1); margin: 0; padding: 0; list-style: none; touch-action: pan-y pinch-zoom; }
-.starters li { flex: none; }
+/* Conversation starters: under the opening question, all of them at once, two in a row and the last,
+   the card of the day, alone in the middle. */
+.starters { flex: none; width: 100%; max-width: 30rem; margin: 0 auto; padding: var(--s1) 0 0; }
+.starters ul { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s1); margin: 0; padding: 0; list-style: none; }
+.starters li { display: flex; justify-content: center; }
+.starters li:last-child { grid-column: 1 / -1; }
+.starters li:not(:last-child) .starter { width: 100%; }
+.starters li:last-child .starter { padding-inline: var(--s3); }
 .starter {
-  padding: var(--s1) var(--s3);
+  padding: var(--s1);
   font: inherit;
   font-size: 0.95rem;
   line-height: var(--lh-s);
-  white-space: nowrap;
+  text-wrap: balance;
   color: var(--bright);
   background: var(--starter-fill);
   border: 1px solid rgb(var(--gold-rgb) / 0.5);
@@ -817,29 +816,6 @@ html::-webkit-scrollbar-thumb, .entries::-webkit-scrollbar-thumb { background: r
   transition: color 0.3s, border-color 0.3s;
 }
 .starter:hover, .starter:focus-visible { color: var(--gold); border-color: var(--gold-soft); outline: none; }
-.starters-arrow {
-  flex: none;
-  display: grid;
-  place-items: center;
-  width: 2rem;
-  height: 2rem;
-  padding: 0 0 0.15rem;
-  font: inherit;
-  font-size: 1.35rem;
-  line-height: 1;
-  color: var(--gold-soft);
-  background: rgb(var(--glint-rgb) / 0.04);
-  border: 1px solid var(--gold-line);
-  border-radius: 50%;
-  cursor: pointer;
-  transition: opacity 0.3s, border-color 0.3s;
-}
-.starters-arrow:hover:not(:disabled), .starters-arrow:focus-visible { border-color: var(--gold-soft); outline: none; }
-.starters-arrow:disabled { opacity: 0; cursor: default; }
-/* On a touch screen the finger is enough: no arrows. */
-@media (hover: none) and (pointer: coarse) {
-  .starters-arrow { display: none; }
-}
 @media (prefers-reduced-motion: no-preference) {
   .starters { animation: arrive 1.6s ease-out; }
 }

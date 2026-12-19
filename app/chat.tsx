@@ -108,6 +108,12 @@ export default function Chat({ welcome, cardTitles }: { welcome: ReactNode; card
     if (ready && !loading && !items.length) reportOnce("chat-opened");
   }, [ready, loading, items.length]);
 
+  // The box takes the focus on arrival only with a mouse or a trackpad: on a touch screen the keyboard
+  // would cover the welcome before it has been seen.
+  useEffect(() => {
+    if (window.matchMedia("(pointer: fine)").matches) field.current?.focus();
+  }, []);
+
   // The page itself scrolls, so the newest message is brought into view by moving the window.
   useEffect(() => {
     if (!items.length && !busy) return;
@@ -311,6 +317,7 @@ export default function Chat({ welcome, cardTitles }: { welcome: ReactNode; card
             <section className="welcome">
               {welcome}
               <p className="ask">Z czym przychodzisz?</p>
+              <p className="hint">Jedno zdanie wystarczy.</p>
             </section>
           ))}
         {/* Under the question they answer, not down by the message box: for someone who came in and
@@ -392,8 +399,7 @@ export default function Chat({ welcome, cardTitles }: { welcome: ReactNode; card
               setInput(e.target.value);
             }}
             onKeyDown={onKeyDown}
-            placeholder="Napisz tutaj"
-            autoFocus
+            placeholder="Napisz po swojemu…"
           />
           <button type="submit" aria-label="Wyślij" disabled={busy || !ready || !input.trim()}>
             <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 16V4.5M5 9.25L10 4.25l5 5" /></svg>
