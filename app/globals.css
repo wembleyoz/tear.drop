@@ -93,7 +93,7 @@
 @media (prefers-color-scheme: light) {
   :root {
     color-scheme: light;
-    --night: #eff2f6;
+    --night: #f3f5f9;
     --gold-display: #8c6206;
     --gold: #9a6300;
     --gold-soft: #8c5e1a;
@@ -109,10 +109,10 @@
     --glint-rgb: 26 36 64;
     --sheen-rgb: 255 255 255;
     --shade-rgb: 20 28 56;
-    --night-rgb: 239 242 246;
-    --panel: #fafbfd;
-    --drawer: #eef1f8db;
-    --scrim: #0f173059;
+    --night-rgb: 243 245 249;
+    --panel: #fcfdfe;
+    --drawer: #f3f5fbdb;
+    --scrim: #0f173047;
     --field: #ffffffc0;
     --quiet: #7a6c92;
     --faq-glow: #8fa3d61f;
@@ -120,11 +120,11 @@
     --ring-far: rgb(var(--glint-rgb) / 0.08);
     --spark: #f2d488;
     --sky:
-      radial-gradient(40rem 30rem at 86% -6%, #2f437047, transparent 70%),
+      radial-gradient(40rem 30rem at 86% -6%, #2f43703d, transparent 70%),
       radial-gradient(38rem 38rem at -4% 22%, #c3c4f26b, transparent 70%),
       radial-gradient(46rem 34rem at 76% 108%, #a9c4ea85, transparent 70%),
       radial-gradient(28rem 24rem at 22% 96%, #e3cbe04d, transparent 70%),
-      linear-gradient(180deg, #f5f7fa, #e8ecf2);
+      linear-gradient(180deg, #f9fafc, #edf0f5);
     --glass: linear-gradient(155deg, #ffffffc7, #ffffff80 46%, #ffffffa6);
     --glass-edge: #1a24401c;
     /* Glass, not paint: a sheen at two corners and nearly clear between, so what is behind shows through. */
