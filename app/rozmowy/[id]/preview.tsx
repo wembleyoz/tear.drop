@@ -12,7 +12,6 @@ import { Item } from "../../chat-parts";
 import ConfirmDelete from "../../confirm-delete";
 import { sayDayAndTime } from "../../dates";
 import { requestDeletion, useAccountRecord } from "../../use-account-record";
-import { useTabTitle } from "../../use-tab-title";
 import SignedIn from "../signed-in";
 import Continue from "./continue";
 import Title from "./title";
@@ -31,7 +30,6 @@ function Transcript({ id }: { id: string }) {
   );
   const router = useRouter();
   const [failed, setFailed] = useState("");
-  useTabTitle(data?.title);
 
   async function remove() {
     setFailed("");

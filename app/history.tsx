@@ -15,6 +15,7 @@ import { groupByDay } from "./dates";
 import Drop from "./drop";
 import Install from "./install";
 import { requestDeletion, useAccountRecord } from "./use-account-record";
+import { useTabTitle } from "./use-tab-title";
 
 type NavProps = {
   href: string;
@@ -80,6 +81,11 @@ function Saved() {
   const router = useRouter();
   const path = usePathname();
   const inChat = useCurrentConversation();
+  // The tab's title names the conversation on screen, in the chat or open to read. It is set here
+  // because this list knows the names, the chat does not, and it reads them again after a rename.
+  const shown = path === CHAT_PATH ? inChat : /^\/rozmowy\/([^/]+)$/.exec(path)?.[1];
+  useTabTitle(data?.conversations.find((c) => c.id === shown)?.title);
+
   async function remove(id: string) {
     setDone("");
     setFailed("");
