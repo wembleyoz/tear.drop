@@ -3,11 +3,13 @@
 // A deletion that asks first. The safe answer gets the focus when the question opens, and the
 // button it came from gets it back.
 
-import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 
 type Props = {
   /** The button that opens the question. */
   label: string;
+  /** Drawn in place of the words; the label then only names the button. */
+  icon?: ReactNode;
   /** Id of the element that says what the button is about, for screen readers. */
   about?: string;
   question: string;
@@ -17,7 +19,7 @@ type Props = {
   onConfirm: () => Promise<boolean>;
 };
 
-export default function ConfirmDelete({ label, about, question, keep, confirm, onConfirm }: Props) {
+export default function ConfirmDelete({ label, icon, about, question, keep, confirm, onConfirm }: Props) {
   const [asking, setAsking] = useState(false);
   const [busy, setBusy] = useState(false);
   const opener = useRef<HTMLButtonElement>(null);
@@ -40,6 +42,13 @@ export default function ConfirmDelete({ label, about, question, keep, confirm, o
     setAsking(false);
   }
 
+  // Escape answers only the question: the menu it may be standing in stays open.
+  function escape(e: KeyboardEvent) {
+    if (e.key !== "Escape") return;
+    e.stopPropagation();
+    stay();
+  }
+
   async function go() {
     setBusy(true);
     try {
@@ -51,13 +60,20 @@ export default function ConfirmDelete({ label, about, question, keep, confirm, o
 
   if (!asking) {
     return (
-      <button ref={opener} type="button" className="quiet small" aria-describedby={about} onClick={() => setAsking(true)}>
-        {label}
+      <button
+        ref={opener}
+        type="button"
+        className={icon ? "entry-delete" : "quiet small"}
+        aria-label={icon ? label : undefined}
+        aria-describedby={about}
+        onClick={() => setAsking(true)}
+      >
+        {icon ?? label}
       </button>
     );
   }
   return (
-    <div className="confirm" role="group" aria-labelledby={id} onKeyDown={(e) => e.key === "Escape" && stay()}>
+    <div className="confirm" role="group" aria-labelledby={id} onKeyDown={escape}>
       <p id={id}>{question}</p>
       <div className="choices">
         <button ref={keeper} type="button" className="primary" onClick={stay} disabled={busy}>{keep}</button>

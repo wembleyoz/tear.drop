@@ -2,18 +2,19 @@
 
 // What the side menu holds: the saved conversations, the other pages and the account.
 
-import { CalendarDays, ChevronUp, Droplet, History as HistoryIcon, Layers, Settings, Shield, Sparkles } from "lucide-react";
+import { CalendarDays, ChevronUp, Droplet, History as HistoryIcon, Layers, Settings, Shield, Sparkles, Trash2 } from "lucide-react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { Suspense, useState, type ReactNode } from "react";
+import { usePathname, useRouter } from "next/navigation";
+import { Suspense, useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { authClient } from "@/lib/auth/client";
 import type { ConversationSummary } from "@/lib/records";
 import { CHAT_PATH } from "./card-links";
-import { keepMenuUnfolded, useCurrentConversation, useDataRevision, useHistoryRevision, useMenuUnfolded } from "./chat-storage";
+import { keepMenuUnfolded, markDataChanged, touchHistory, useCurrentConversation, useDataRevision, useHistoryRevision, useMenuUnfolded } from "./chat-storage";
+import ConfirmDelete from "./confirm-delete";
 import { groupByDay } from "./dates";
 import Drop from "./drop";
 import Install from "./install";
-import { useAccountRecord } from "./use-account-record";
+import { requestDeletion, useAccountRecord } from "./use-account-record";
 
 type NavProps = {
   href: string;
@@ -58,10 +59,45 @@ export function History() {
 
 function Saved() {
   const version = `${useDataRevision()} ${useHistoryRevision()}`;
-  const { data, problem, retry } = useAccountRecord<{ conversations: ConversationSummary[] }>(
+  const { data, problem, change, retry } = useAccountRecord<{ conversations: ConversationSummary[] }>(
     "/api/conversations",
     version,
   );
+  const [done, setDone] = useState("");
+  const [failed, setFailed] = useState("");
+  const line = useRef<HTMLParagraphElement>(null);
+
+  // The deleted row took its buttons with it, so the focus moves to the line that says so. Once:
+  // the menu stays on screen, and later changes of the list must not pull the focus out of the chat.
+  const justRemoved = useRef(false);
+  const count = data?.conversations.length;
+  useEffect(() => {
+    if (done && justRemoved.current) line.current?.focus();
+    justRemoved.current = false;
+  }, [done, count]);
+
+  // Which rows are removed from here, and what else has to hear about it (the chat, the pages).
+  const router = useRouter();
+  const path = usePathname();
+  const inChat = useCurrentConversation();
+  async function remove(id: string) {
+    setDone("");
+    setFailed("");
+    const error = await requestDeletion(`/api/conversations/${id}`);
+    if (error) {
+      setFailed(error);
+      return false;
+    }
+    justRemoved.current = true;
+    change((before) => before && { conversations: before.conversations.filter((c) => c.id !== id) });
+    // Another conversation on screen stays as it is: it must not be read again in the middle of a reply.
+    if (path === CHAT_PATH && inChat !== id) touchHistory();
+    else markDataChanged();
+    if (path === `/rozmowy/${id}`) router.push("/rozmowy");
+    setDone("Rozmowa usunięta.");
+    return true;
+  }
+
   if (problem) {
     return (
       <>
@@ -71,37 +107,55 @@ function Saved() {
     );
   }
   if (!data) return <p className="note">Chwila…</p>;
-  if (!data.conversations.length) {
-    return (
-      <p className="note">
-        Nie ma jeszcze zapisanych rozmów. Trafiają tu, gdy <Link href="/ustawienia">zapis jest włączony</Link>.
-      </p>
-    );
-  }
   return (
-    <div className="entries">
-      {groupByDay(data.conversations).map((group) => (
-        <section key={group.label}>
-          <h3>{group.label}</h3>
-          <ul>
-            {group.entries.map(({ item, when }) => (
-              <li key={item.id}>
-                <NavLink href={`/rozmowy/${item.id}`} conversation={item.id} className="entry">
-                  {/* The headings already say when; only a conversation without a name is told by its moment. */}
-                  <span className="name">{item.title ?? when}</span>
-                  {item.hasTear && (
-                    <>
-                      <Drop className="mini" />
-                      <span className="sr-only">, ze łzą</span>
-                    </>
-                  )}
-                </NavLink>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ))}
-    </div>
+    <>
+      <p ref={line} tabIndex={-1} className="sr-only" role="status">{done}</p>
+      {failed && <p className="note" role="alert">{failed}</p>}
+      {data.conversations.length === 0 ? (
+        <p className="note">
+          Nie ma jeszcze zapisanych rozmów. Trafiają tu, gdy <Link href="/ustawienia">zapis jest włączony</Link>.
+        </p>
+      ) : (
+        <div className="entries">
+          {groupByDay(data.conversations).map((group) => (
+            <section key={group.label}>
+              <h3>{group.label}</h3>
+              <ul>
+                {group.entries.map(({ item, when }) => (
+                  <Entry key={item.id} item={item} when={when} onRemove={() => remove(item.id)} />
+                ))}
+              </ul>
+            </section>
+          ))}
+        </div>
+      )}
+    </>
+  );
+}
+
+/** One row of the history: a drop before the name of a conversation that came to a tear, and a bin
+ *  that shows on hover (always on a touch screen) and asks before it deletes. */
+function Entry({ item, when, onRemove }: { item: ConversationSummary; when: string; onRemove: () => Promise<boolean> }) {
+  const name = useId();
+  const kept = item.hasTear ? " Łzy z niej zostaną na stronie „Twoje łzy”." : "";
+  return (
+    <li>
+      <NavLink href={`/rozmowy/${item.id}`} conversation={item.id} className="entry">
+        {item.hasTear && <Drop className="mini" />}
+        {/* The headings already say when; only a conversation without a name is told by its moment. */}
+        <span className="name" id={name}>{item.title ?? when}</span>
+        {item.hasTear && <span className="sr-only">, ze łzą</span>}
+      </NavLink>
+      <ConfirmDelete
+        label="Usuń rozmowę"
+        icon={<Trash2 aria-hidden="true" />}
+        about={name}
+        question={`Usunąć tę rozmowę razem z jej zapisem po stronie Anthropic?${kept} Tego nie da się cofnąć.`}
+        keep="Zostaw"
+        confirm="Usuń rozmowę"
+        onConfirm={onRemove}
+      />
+    </li>
   );
 }
 

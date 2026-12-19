@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { ConversationSummary } from "@/lib/records";
-import { markDataChanged } from "../chat-storage";
+import { markDataChanged, useDataRevision } from "../chat-storage";
 import { requestDeletion, useAccountRecord } from "../use-account-record";
 import Diary from "./diary";
 import SignedIn from "./signed-in";
@@ -19,6 +19,8 @@ export default function Conversations() {
 function List() {
   const { data, problem, change, retry } = useAccountRecord<{ conversations: ConversationSummary[] }>(
     "/api/conversations?tears=1",
+    // The side menu deletes too, while this page is on screen.
+    String(useDataRevision()),
   );
   const [done, setDone] = useState("");
   const [failed, setFailed] = useState("");

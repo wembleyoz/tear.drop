@@ -306,9 +306,10 @@ button.icon svg { width: 1.3rem; height: 1.3rem; fill: none; stroke: currentColo
 }
 .entries h3::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, var(--gold-line), transparent); }
 .entries ul { list-style: none; margin: 0; padding: 0; }
+.entries li { position: relative; }
 .entry {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 0.6rem;
+  grid-template-columns: 0.6rem minmax(0, 1fr);
   align-items: baseline;
   gap: var(--s1);
   padding: var(--s1);
@@ -318,10 +319,38 @@ button.icon svg { width: 1.3rem; height: 1.3rem; fill: none; stroke: currentColo
   text-decoration: none;
   color: var(--text);
 }
-.entry:hover { background: rgb(var(--glint-rgb) / 0.047); }
+.entries li:hover > .entry { background: rgb(var(--glint-rgb) / 0.047); }
 .entry[aria-current="page"] { background: rgb(var(--gold-rgb) / 0.098); border-color: var(--gold-line); }
-.entry .name { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-family: var(--display); font-size: 0.98rem; }
+.entry .name { grid-column: 2; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-family: var(--display); font-size: 0.98rem; }
 .drop.mini { width: 0.55rem; align-self: center; }
+/* The bin lies over the end of the row and comes forward on hover; the name makes room for it. */
+.entry-delete {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.2rem;
+  padding: 0;
+  color: var(--muted);
+  background: none;
+  border: 0;
+  border-radius: 0.9rem;
+  cursor: pointer;
+  opacity: 0;
+}
+.entry-delete svg { width: 0.95rem; height: 0.95rem; stroke-width: 1.4; }
+.entry-delete:hover { color: var(--gold-soft); }
+.entries li:hover > .entry-delete, .entries li:has(:focus-visible) > .entry-delete { opacity: 1; }
+.entries li:hover > .entry, .entries li:has(:focus-visible) > .entry { padding-right: 2.2rem; }
+@media (hover: none) and (pointer: coarse) {
+  .entry-delete { opacity: 1; }
+  .entries .entry { padding-right: 2.2rem; }
+}
+.entries .confirm { padding: var(--s2) var(--s1); font-size: 0.95rem; line-height: var(--lh-s); }
+.entries .confirm button { padding: var(--s1) var(--s2); font-size: 0.92rem; line-height: var(--lh-s); scroll-margin-bottom: 2rem; }
 .entries :focus-visible { outline-offset: -2px; }
 
 .links { display: flex; flex-direction: column; }
