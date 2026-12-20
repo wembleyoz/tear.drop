@@ -1166,3 +1166,27 @@ button.day-tear[aria-expanded="true"] .drop { filter: drop-shadow(0 0 0.4rem rgb
 @media (prefers-reduced-motion: reduce) {
   .faq details::details-content { transition: none; }
 }
+
+/* The front page unfolds as one scrolls: below the first screen each piece comes out of the dark and
+   into focus, and the gold threads draw themselves from the middle. Tied to the scroll itself (a view
+   timeline), so there is no script and nothing stays hidden where the browser cannot do it. The hero
+   stays still, and the line with the crisis numbers is never faded. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .land > section:not(.land-hero) > *:not(.faq, .land-dialog, .land-note),
+    .land .land-dialog > .msg,
+    .land .land-dialog > .tear,
+    .land .faq > details {
+      animation: unfold linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 22%;
+    }
+    .land > .thread {
+      animation: draw linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 35%;
+    }
+    @keyframes unfold { from { opacity: 0; filter: blur(5px); transform: translateY(1.5rem); } to { opacity: 1; filter: none; transform: none; } }
+    @keyframes draw { from { opacity: 0; transform: scaleX(0); } to { opacity: 1; transform: none; } }
+  }
+}
