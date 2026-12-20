@@ -7,7 +7,7 @@
   --gold: #f0d794;
   --gold-soft: #d8bd84;
   --link: #d8bd84;  /* links in the text */
-  --gold-display: #f0d794;  /* gold in a large line ("Pomoże Ci to dostrzec.") */
+  --gold-display: #f0d794;  /* gold in a large line ("Pomaga Ci to dostrzec.") */
   --starter-fill: rgb(var(--glint-rgb) / 0.08);  /* the conversation starters */
   --gold-line: #d8bd8442;
   --text: #ece6da;

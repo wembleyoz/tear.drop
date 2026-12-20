@@ -9,7 +9,7 @@ import ExampleConversation from "./example-conversation";
 
 // The front page, a quiet room rather than a portal: few words and much space. Someone arriving from
 // an ad should know at once what this is and how to begin, on a phone without scrolling: a plain
-// headline, the essence, what one does here and who answers, then the way in. No word on price: "free"
+// headline, the essence, one sentence on what happens here, then the way in. No word on price: "free"
 // makes people look for the catch. That question is answered in "Zanim wejdziesz".
 // One way in, with no card of the day and no draw link: the front page invites into the
 // conversation, the cards wait inside it. The button puts one quiet sentence in the message
@@ -46,13 +46,11 @@ export default function Landing() {
         <h1>Teardrop</h1>
         <p className="land-essence">{ESSENCE}</p>
         <p className="land-witness">
-          Napisz o jednej chwili.
+          Przestrzeń rozmowy, która pomaga głębiej zrozumieć siebie.
           <br />
-          Odpowie Świadek Oto (AI).
+          Nie mówi, kim jesteś.
           <br />
-          Nie powie, kim jesteś.
-          <br />
-          <span className="land-gold">Pomoże Ci to dostrzec.</span>
+          <span className="land-gold">Pomaga Ci to dostrzec.</span>
         </p>
         <div className="land-actions land-choice">
           <Link href={ALMOST_MISSED_HREF} className="talk whisper">Szepnij słowo</Link>
