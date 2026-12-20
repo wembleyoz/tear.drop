@@ -10,6 +10,7 @@ import { reportOnce, reportStep } from "@/lib/steps";
 import type { UiEvent } from "@/lib/witness";
 import { Item } from "./chat-parts";
 import { TERMS_VERSION } from "@/lib/consent";
+import { MAX_MESSAGE_CHARS } from "@/lib/limits";
 import {
   acceptTerms,
   keepTear,
@@ -178,8 +179,11 @@ export default function Chat({ welcome, cardTitles }: { welcome: ReactNode; card
     const turn = startTurn();
     setBusy(true);
     setAsking(false);
-    turn.add({ kind: "person", text });
+    const own = { kind: "person", text } as const;
+    turn.add(own);
     let saved = false;
+    // Whether the server took the message. Until then its words can go back into the box.
+    let taken = false;
     // The first message of a new conversation, and whether the Witness's first answer came.
     let opening = false;
     let answered = false;
@@ -210,6 +214,7 @@ export default function Chat({ welcome, cardTitles }: { welcome: ReactNode; card
       });
       if (res.status === 401 && turn.current()) sessionStorage.removeItem(TOKEN_KEY);
       if (!res.ok) throw new Error(await errorMessage(res));
+      taken = true;
       saved = res.headers.get("X-Teardrop-Saved") === "1";
       turn.setSaved(saved);
       const conversationId = res.headers.get("X-Teardrop-Conversation");
@@ -254,6 +259,12 @@ export default function Chat({ welcome, cardTitles }: { welcome: ReactNode; card
     } catch (error) {
       turn.add({ kind: "error", text: (error as Error).message || "Coś poszło nie tak." });
       reportStep("chat-error");
+      // Nothing was delivered, so nothing is lost: the words return to the box, unless the person
+      // has started writing something else there meanwhile.
+      if (!taken && turn.current() && !field.current?.value.trim()) {
+        setInput(text);
+        turn.takeBack(own);
+      }
     } finally {
       if (saved) touchHistory();
       setBusy(false);
@@ -261,9 +272,13 @@ export default function Chat({ welcome, cardTitles }: { welcome: ReactNode; card
     }
   }
 
+  // Said while the person still has the text in front of them, before anything is sent.
+  const tooLong = input.trim().length > MAX_MESSAGE_CHARS;
+
   function submit(e: FormEvent) {
     e.preventDefault();
     const text = input.trim();
+    if (tooLong) return field.current?.focus();
     if (!text || busy || !ready) return;
     // The message waits in the box until the person has answered.
     if (!termsAccepted()) {
@@ -279,7 +294,7 @@ export default function Chat({ welcome, cardTitles }: { welcome: ReactNode; card
     acceptTerms();
     setAskingTerms(false);
     const text = input.trim();
-    if (!text || busy || !ready) return field.current?.focus();
+    if (!text || tooLong || busy || !ready) return field.current?.focus();
     setInput("");
     void send(text);
   }
@@ -386,6 +401,11 @@ export default function Chat({ welcome, cardTitles }: { welcome: ReactNode; card
           </div>
         )}
 
+        {tooLong && (
+          <p className="too-long" role="status">
+            Wiadomość jest za długa: {input.trim().length} znaków, a mieści się {MAX_MESSAGE_CHARS}.
+          </p>
+        )}
         <form className={`composer${paused ? " resting" : ""}`} onSubmit={submit} autoComplete="off">
           <label htmlFor="input" className="sr-only">Twoja wiadomość</label>
           <textarea
@@ -401,7 +421,7 @@ export default function Chat({ welcome, cardTitles }: { welcome: ReactNode; card
             onKeyDown={onKeyDown}
             placeholder="Napisz po swojemu…"
           />
-          <button type="submit" aria-label="Wyślij" disabled={busy || !ready || !input.trim()}>
+          <button type="submit" aria-label="Wyślij" disabled={busy || !ready || !input.trim() || tooLong}>
             <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 16V4.5M5 9.25L10 4.25l5 5" /></svg>
           </button>
         </form>

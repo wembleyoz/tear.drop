@@ -1,6 +1,8 @@
 // Server-side settings, read from environment variables (.env.local locally, Vercel project
 // settings in production). Nothing here is ever sent to the browser.
 
+import { MAX_MESSAGE_CHARS } from "./limits";
+
 function required(name: string): string {
   const value = process.env[name];
   if (!value) throw new Error(`Missing environment variable ${name}`);
@@ -58,5 +60,5 @@ export const config = {
   /** Messages a person can send in one conversation. */
   maxTurns: () => number("TEARDROP_MAX_TURNS", 40),
   /** Longest message accepted, in characters. */
-  maxMessageChars: () => number("TEARDROP_MAX_MESSAGE_CHARS", 2000),
+  maxMessageChars: () => number("TEARDROP_MAX_MESSAGE_CHARS", MAX_MESSAGE_CHARS),
 };

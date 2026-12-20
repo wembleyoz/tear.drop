@@ -568,6 +568,7 @@ main {
 /* One quiet line under the input: who the Witness is, and where to call in a crisis. */
 .nowrap { white-space: nowrap; }
 .ai-note { margin: 0 auto max(var(--s2), env(safe-area-inset-bottom)); padding: 0 var(--s3); font-size: 0.9rem; line-height: var(--lh-s); text-align: center; color: var(--muted); }
+.too-long { margin: 0 auto var(--s1); padding: 0 var(--s3); font-size: 0.9rem; line-height: var(--lh-s); text-align: center; color: var(--gold); }
 .composer textarea {
   flex: 1;
   min-width: 0;

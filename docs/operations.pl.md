@@ -29,7 +29,7 @@ Ustawienia są w `.env.local` (nie trafia do gita). Zmienne opisuje tabela niże
 | `TEARDROP_SESSIONS_PER_VISITOR_HOUR` | `5` | nowe rozmowy z jednego adresu IP w ostatniej godzinie |
 | `TEARDROP_SESSIONS_PER_VISITOR_DAY` | `12` | nowe rozmowy z jednego adresu IP w ostatnich 24 godzinach |
 | `TEARDROP_MAX_TURNS` | `40` | wiadomości w jednej rozmowie |
-| `TEARDROP_MAX_MESSAGE_CHARS` | `2000` | najdłuższa wiadomość |
+| `TEARDROP_MAX_MESSAGE_CHARS` | `4000` | najdłuższa wiadomość |
 | `DATABASE_URL` | wymagana dla kont | Postgres na Neon przez pooler (host z `-pooler`); tego połączenia używa aplikacja |
 | `DATABASE_URL_UNPOOLED` | wymagana dla migracji | bezpośrednie połączenie z tą samą gałęzią; używa go tylko `drizzle-kit` |
 | `NEON_AUTH_BASE_URL` | wymagana dla kont | adres Neon Auth tej samej gałęzi (każda gałąź ma własny) |

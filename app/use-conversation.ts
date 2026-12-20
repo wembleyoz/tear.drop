@@ -160,6 +160,8 @@ export function useConversation() {
     return {
       current,
       add: (item: ChatItem) => change((list) => [...list, item]),
+      /** Removes a message that never reached the Witness, once its words are back in the box. */
+      takeBack: (item: ChatItem) => change((list) => list.filter((other) => other !== item)),
       writeWitness: (id: string, text: string, final: boolean) =>
         change((list) => {
           const at = list.findIndex((i) => i.kind === "witness" && i.id === id);
