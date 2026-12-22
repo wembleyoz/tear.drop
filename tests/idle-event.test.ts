@@ -13,6 +13,11 @@ test("a spent budget ends the conversation", () => {
   assert.equal(ev.type === "error" && ev.ended, true);
 });
 
+test("a session that gave up trying says so, and the conversation stays open", () => {
+  const ev = idleEvent("retries_exhausted");
+  assert.ok(ev.type === "error" && !ev.ended && ev.message.includes("Coś przerwało rozmowę"));
+});
+
 test("a refused reply shows a line instead of nothing and keeps the conversation open", () => {
   const ev = idleEvent("refusal");
   assert.equal(ev.type, "error");

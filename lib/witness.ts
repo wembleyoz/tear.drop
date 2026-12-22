@@ -45,6 +45,10 @@ export function idleEvent(reason: string | undefined): UiEvent {
   if (reason === "refusal") {
     return { type: "error", message: "Świadek nie może teraz odpowiedzieć. Spróbuj powiedzieć to inaczej." };
   }
+  // The session tried again on its own until it ran out of tries.
+  if (reason === "retries_exhausted") {
+    return { type: "error", message: "Coś przerwało rozmowę. Spróbuj napisać jeszcze raz." };
+  }
   return { type: "done" };
 }
 
@@ -59,7 +63,7 @@ type RawEvent = {
   event_id?: string;
   delta?: { content?: { text?: string } };
   evaluated_permission?: string;
-  error?: { message?: string };
+  error?: { type?: string; retry_status?: { type?: string } };
   stop_reason?: { type?: string };
 };
 
@@ -272,7 +276,9 @@ export async function* runTurn(sessionId: string, text: string): AsyncGenerator<
         }
         break;
       case "session.error":
-        yield { type: "error", message: ev.error?.message ?? "Błąd sesji." };
+        // The API may still be trying again by itself. When it gives up, the session goes idle or ends,
+        // and the person is told then (idleEvent, session.status_terminated).
+        console.error(`session error: ${ev.error?.type ?? "unknown"} (${ev.error?.retry_status?.type ?? "unknown"})`);
         break;
       case "session.status_idle": {
         const reason = ev.stop_reason?.type;

@@ -1,14 +1,16 @@
 // What this browser keeps. sessionStorage holds the current conversation until the tab closes:
 // its token, and its content only while it is not saved to an account. localStorage holds the tears
 // that are not on an account, the consent to the conversation given in this browser, and whether
-// the lower part of the menu is unfolded.
+// the lower part of the menu is unfolded. Where the browser refuses to keep things, all but the
+// tears is held in memory until the page is loaded again (lib/browser-store.ts).
 
 import { useSyncExternalStore } from "react";
+import { forget, readStored, store } from "@/lib/browser-store";
 import { endedWithTear, type ChatItem } from "@/lib/chat-items";
 import { TERMS_VERSION } from "@/lib/consent";
 import type { UiTear } from "@/lib/deck";
 
-export const TOKEN_KEY = "teardrop-session";
+const TOKEN_KEY = "teardrop-session";
 const TERMS_KEY = "teardrop-conversation-terms";
 const CHAT_KEY = "teardrop-chat";
 const TEARS_KEY = "teardrop-tears";
@@ -23,33 +25,34 @@ export type Snapshot = {
   items: ChatItem[];
 };
 
-function readJson(storage: () => Storage, key: string): unknown {
+function readJson(kind: "session" | "local", key: string): unknown {
   try {
-    return JSON.parse(storage().getItem(key) ?? "null");
+    return JSON.parse(readStored(kind, key) ?? "null");
   } catch {
     return null;
   }
 }
 
+/** The key of the conversation in this tab, by which the server knows it. */
+export const readToken = () => readStored("session", TOKEN_KEY);
+export const keepToken = (token: string) => store("session", TOKEN_KEY, token);
+export const forgetToken = () => forget("session", TOKEN_KEY);
+
 export function readSnapshot(): Snapshot | null {
-  const found = readJson(() => sessionStorage, CHAT_KEY) as Partial<Snapshot> | null;
+  const found = readJson("session", CHAT_KEY) as Partial<Snapshot> | null;
   return found && Array.isArray(found.items)
     ? { owner: found.owner ?? null, saved: Boolean(found.saved), items: found.items }
     : null;
 }
 
 export function writeSnapshot(snapshot: Snapshot): void {
-  try {
-    sessionStorage.setItem(CHAT_KEY, JSON.stringify(snapshot.saved ? { ...snapshot, items: [] } : snapshot));
-  } catch {
-    // No room or no storage: the conversation goes on, it just will not survive a reload.
-  }
+  store("session", CHAT_KEY, JSON.stringify(snapshot.saved ? { ...snapshot, items: [] } : snapshot));
 }
 
 /** Puts a saved conversation in this tab, in place of the one there. The chat reads it from the
  *  account when the page is loaded again. */
 export function continueSaved(token: string, owner: string, conversationId: string): void {
-  sessionStorage.setItem(TOKEN_KEY, token);
+  keepToken(token);
   writeSnapshot({ owner, saved: true, items: [] });
   setCurrentConversation(conversationId);
 }
@@ -65,12 +68,12 @@ export function wouldLoseCurrent(owner: string): boolean {
 // The consent to the conversation, given in this browser: which wording, and when.
 
 export function termsAccepted(): boolean {
-  const found = readJson(() => localStorage, TERMS_KEY) as { version?: unknown } | null;
+  const found = readJson("local", TERMS_KEY) as { version?: unknown } | null;
   return found?.version === TERMS_VERSION;
 }
 
 export function acceptTerms(): void {
-  localStorage.setItem(TERMS_KEY, JSON.stringify({ version: TERMS_VERSION, at: new Date().toISOString() }));
+  store("local", TERMS_KEY, JSON.stringify({ version: TERMS_VERSION, at: new Date().toISOString() }));
   markDataChanged();
 }
 
@@ -79,13 +82,13 @@ export const useTermsAccepted = () => useSyncExternalStore<boolean | null>(subsc
 
 /** Withdraws it in this browser. The next message asks again. */
 export function withdrawTerms(): void {
-  localStorage.removeItem(TERMS_KEY);
+  forget("local", TERMS_KEY);
   markDataChanged();
 }
 
 export function forgetConversation(): void {
-  sessionStorage.removeItem(TOKEN_KEY);
-  sessionStorage.removeItem(CHAT_KEY);
+  forgetToken();
+  forget("session", CHAT_KEY);
   setCurrentConversation(null);
 }
 
@@ -93,7 +96,7 @@ export function forgetConversation(): void {
 export type KeptTear = UiTear & { at: string; recognized?: string[] };
 
 const allTears = (): unknown[] => {
-  const found = readJson(() => localStorage, TEARS_KEY);
+  const found = readJson("local", TEARS_KEY);
   return Array.isArray(found) ? found : [];
 };
 
@@ -112,8 +115,15 @@ export function parseTears(raw: string | null): KeptTear[] {
   }
 }
 
-export function keepTear(tear: UiTear): void {
-  localStorage.setItem(TEARS_KEY, JSON.stringify([...allTears(), { ...tear, at: new Date().toISOString() }]));
+/** Whether the browser kept it. A tear is not held in memory instead: it would seem kept, and then
+ *  be gone. */
+export function keepTear(tear: UiTear): boolean {
+  try {
+    localStorage.setItem(TEARS_KEY, JSON.stringify([...allTears(), { ...tear, at: new Date().toISOString() }]));
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 const sameTear = (a: KeptTear, b: KeptTear) => a.at === b.at && a.sentence === b.sentence;
@@ -134,8 +144,8 @@ export function removeTears(gone: KeptTear[]): void {
 }
 
 /** The person chose to leave the tears in this browser, so the offer is not repeated. */
-export const offerDeclined = (userId: string) => localStorage.getItem(DECLINED_KEY) === userId;
-export const declineOffer = (userId: string) => localStorage.setItem(DECLINED_KEY, userId);
+export const offerDeclined = (userId: string) => readStored("local", DECLINED_KEY) === userId;
+export const declineOffer = (userId: string) => store("local", DECLINED_KEY, userId);
 
 // Deletions made on other pages. The chat, which may be waiting out of sight with an older copy,
 // reads again when this number has grown.
@@ -189,23 +199,13 @@ export const useHistoryRevision = () => useSyncExternalStore(subscribe, () => hi
 // screen. Kept in sessionStorage with the rest of the tab's conversation, so a reload keeps it.
 
 export function setCurrentConversation(id: string | null): void {
-  try {
-    if (sessionStorage.getItem(CURRENT_KEY) === id) return;
-    if (id) sessionStorage.setItem(CURRENT_KEY, id);
-    else sessionStorage.removeItem(CURRENT_KEY);
-  } catch {
-    // No storage: the menu just does not mark it.
-  }
+  if (readStored("session", CURRENT_KEY) === id) return;
+  if (id) store("session", CURRENT_KEY, id);
+  else forget("session", CURRENT_KEY);
   listeners.forEach((listener) => listener());
 }
 
-function currentConversation(): string | null {
-  try {
-    return sessionStorage.getItem(CURRENT_KEY);
-  } catch {
-    return null;
-  }
-}
+const currentConversation = () => readStored("session", CURRENT_KEY);
 
 export const useCurrentConversation = () => useSyncExternalStore(subscribe, currentConversation, () => null);
 

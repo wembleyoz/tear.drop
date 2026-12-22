@@ -1,8 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import { Frank_Ruhl_Libre, Marcellus, Ysabeau } from "next/font/google";
+import { CAMPAIGN_SCRIPT } from "@/lib/campaign";
 import { DESCRIPTION, OPEN_GRAPH, PREVIEW_IMAGE, PREVIEW_TITLE, SITE_URL, TITLE } from "@/lib/site";
 import "./globals.css";
 import ForgetGoogle from "./forget-google";
+import InlineScript from "./inline-script";
 import ServiceWorker from "./service-worker";
 import Shell from "./shell";
 import VisitCounter from "./visit-counter";
@@ -37,6 +39,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="pl" className={`${display.variable} ${text.variable} ${hebrew.variable}`}>
       <body>
+        <InlineScript code={CAMPAIGN_SCRIPT} />
         <Shell>{children}</Shell>
         <ServiceWorker />
         <VisitCounter />

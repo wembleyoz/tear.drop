@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { campaignIn, cleanTag, readCampaign } from "../lib/campaign";
+import { runInNewContext } from "node:vm";
+import { CAMPAIGN_KEY, CAMPAIGN_SCRIPT, campaignIn, cleanTag, readCampaign } from "../lib/campaign";
 
 test("reads the campaign of an ad link", () => {
   assert.deepEqual(campaignIn("?utm_source=facebook&utm_medium=paid&utm_campaign=Grudzien-2026"), {
@@ -34,4 +35,34 @@ test("what the browser sends back is checked again", () => {
   assert.deepEqual(readCampaign({ source: "Google", campaign: "<b>" }), { source: "google", campaign: "" });
   assert.deepEqual(readCampaign({ campaign: "solo" }), { source: "", campaign: "" });
   assert.deepEqual(readCampaign(undefined), { source: "", campaign: "" });
+});
+
+test("the script in the page keeps the same campaign as campaignIn()", () => {
+  const addresses = [
+    "",
+    "?utm_campaign=x",
+    "?utm_source=fb-prawda&utm_campaign=prawda&fbclid=IwAR0abc123",
+    "?utm_source=%20FB-Tata%20&utm_campaign=Zima.2026_a",
+    "?fbclid=IwAR0abc123",
+    "?utm_source=jan.kowalski%40example.com&fbclid=IwAR0abc123",
+    "?utm_source=jan.kowalski%40example.com",
+    "?utm_source=google&utm_campaign=ala+ma+kota",
+    `?utm_source=${"x".repeat(80)}`,
+  ];
+  for (const search of addresses) {
+    const kept = new Map<string, string>();
+    const sessionStorage = { setItem: (key: string, value: string) => kept.set(key, value) };
+    runInNewContext(CAMPAIGN_SCRIPT, { location: { search }, sessionStorage, URLSearchParams });
+    const found = campaignIn(search);
+    assert.deepEqual([...kept], found ? [[CAMPAIGN_KEY, JSON.stringify(found)]] : [], search);
+  }
+});
+
+test("a browser that keeps nothing does not stop the script", () => {
+  const sessionStorage = {
+    setItem() {
+      throw new Error("denied");
+    },
+  };
+  assert.doesNotThrow(() => runInNewContext(CAMPAIGN_SCRIPT, { location: { search: "?fbclid=a" }, sessionStorage, URLSearchParams }));
 });

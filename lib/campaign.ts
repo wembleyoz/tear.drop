@@ -3,6 +3,8 @@
 // personal data into the counts. A Meta ad link without utm tags still carries fbclid: it counts as
 // "facebook", and its value is never read.
 
+import { readStored, store } from "./browser-store";
+
 export type Campaign = { source: string; campaign: string };
 
 export const CAMPAIGN_KEY = "teardrop:campaign";
@@ -32,13 +34,24 @@ export function readCampaign(value: unknown): Campaign {
 /** In the browser: keeps the campaign of the address this tab came in by, until the tab closes. */
 export function rememberCampaign(search: string): void {
   const found = campaignIn(search);
-  if (found) sessionStorage.setItem(CAMPAIGN_KEY, JSON.stringify(found));
+  if (found) store("session", CAMPAIGN_KEY, JSON.stringify(found));
 }
+
+/** The same, as a script the browser runs while it reads the page: on a slow network a person can
+ *  tap through to the conversation before rememberCampaign() has had a chance to run. It repeats
+ *  cleanTag() and campaignIn() in plain JavaScript, and tests/campaign.test.ts holds them together. */
+export const CAMPAIGN_SCRIPT = `try{(function(){
+var q=new URLSearchParams(location.search);
+function tag(v){v=(v||"").trim().toLowerCase().slice(0,60);return /^[a-z0-9._-]+$/.test(v)?v:""}
+var s=tag(q.get("utm_source"));
+var c=s?{source:s,campaign:tag(q.get("utm_campaign"))}:q.has("fbclid")?{source:"facebook",campaign:""}:null;
+if(c)sessionStorage.setItem("${CAMPAIGN_KEY}",JSON.stringify(c))
+})()}catch(e){}`;
 
 /** In the browser: the campaign this tab came in by, or undefined. */
 export function storedCampaign(): Campaign | undefined {
   try {
-    const raw = sessionStorage.getItem(CAMPAIGN_KEY);
+    const raw = readStored("session", CAMPAIGN_KEY);
     return raw ? readCampaign(JSON.parse(raw)) : undefined;
   } catch {
     return undefined;

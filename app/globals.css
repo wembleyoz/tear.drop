@@ -401,6 +401,7 @@ main {
 .msg.witness > .string path { fill: none; stroke-width: 1; stroke-linecap: round; }
 .msg.witness.pending::after { content: " ·"; color: var(--gold-soft); animation: breathe 1.6s ease-in-out infinite; }
 .msg.error { color: var(--rose); font-size: 1.02rem; }
+.msg.slow { padding-left: var(--s3); color: var(--muted); font-size: 0.97rem; }
 
 /* A card in the author's template (card-plate.tsx): dark ground, thin gold frame, a sprig in each
    corner. The colours are the ones of the card's picture (lib/card-plate.ts). */

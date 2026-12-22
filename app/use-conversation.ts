@@ -9,9 +9,10 @@ import { authClient } from "@/lib/auth/client";
 import type { ChatItem, SavedConversation } from "@/lib/chat-items";
 import {
   forgetConversation,
+  forgetToken,
   readSnapshot,
+  readToken,
   setCurrentConversation,
-  TOKEN_KEY,
   useDataRevision,
   writeSnapshot,
   type Snapshot,
@@ -21,7 +22,7 @@ const NOT_LOADED = "Nie udało się wczytać zapisanej rozmowy. Odśwież stron�
 
 /** The saved conversation behind this tab's token. */
 async function loadSaved(): Promise<ChatItem[]> {
-  const token = sessionStorage.getItem(TOKEN_KEY);
+  const token = readToken();
   if (!token) return [];
   const response = await fetch("/api/conversation", {
     method: "POST",
@@ -37,7 +38,7 @@ async function loadSaved(): Promise<ChatItem[]> {
   const found: SavedConversation | null = response?.ok ? await response.json().catch(() => null) : null;
   if (!found) return [{ kind: "error", text: NOT_LOADED }];
   setCurrentConversation(found.id);
-  if (found.ended) sessionStorage.removeItem(TOKEN_KEY);
+  if (found.ended) forgetToken();
   return found.items;
 }
 
@@ -128,7 +129,7 @@ export function useConversation() {
     const mine = generation.current;
     void (async () => {
       // An ended conversation has no token left to ask with, so it simply leaves the screen.
-      const found = sessionStorage.getItem(TOKEN_KEY) ? await loadSaved() : [];
+      const found = readToken() ? await loadSaved() : [];
       // A failed read is tried again the next time the page is shown.
       if (!live || generation.current !== mine || found.some((item) => item.kind === "error")) return;
       seen.current = revision;
