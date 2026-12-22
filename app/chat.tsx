@@ -405,11 +405,11 @@ export default function Chat({ welcome, cardTitles }: { welcome: ReactNode; card
           ) : (
             <section className="welcome">
               {welcome}
-              <p className="ask">Z czym przychodzisz?</p>
+              <p className="ask">Dobrze, że jesteś.</p>
               <p className="hint">Jedno zdanie wystarczy.</p>
             </section>
           ))}
-        {/* Under the question they answer, not down by the message box: for someone who came in and
+        {/* Under the greeting, not down by the message box: for someone who came in and
             does not yet know what to write. */}
         {items.length === 0 && ready && !loading && (
           <Starters
