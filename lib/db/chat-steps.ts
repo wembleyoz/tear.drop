@@ -6,7 +6,9 @@ import { chatSteps } from "./schema";
 import { countsHere } from "../counting";
 
 /** Steps the browser reports: the front page opened, its questions ("Zanim wejdziesz") reached on
- *  the screen; an empty new conversation opened, someone arriving by the front page's "Szepnij
+ *  the screen, and its three buttons into the conversation clicked ("whisper-clicked" at the top,
+ *  "talk-clicked-mid" in the middle, "talk-clicked-end" at the end, each at most once a tab, from
+ *  2026-12-22); an empty new conversation opened, someone arriving by the front page's "Szepnij
  *  słowo", the person beginning to type in the empty box themselves (each at most once a tab,
  *  nothing of what they type), a starter picked; the consent to the conversation shown, put
  *  off, given; the first message of a new conversation sent, the Witness's first answer to it
@@ -16,6 +18,9 @@ import { countsHere } from "../counting";
 export const BROWSER_STEPS = [
   "landing-shown",
   "faq-reached",
+  "whisper-clicked",
+  "talk-clicked-mid",
+  "talk-clicked-end",
   "chat-opened",
   "whisper-arrived",
   "invite-shown",

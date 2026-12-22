@@ -53,7 +53,7 @@ export default function Landing() {
           <span className="land-gold">Pomaga Ci to dostrzec.</span>
         </p>
         <div className="land-actions land-choice">
-          <Link href={ALMOST_MISSED_HREF} className="talk whisper">Szepnij słowo</Link>
+          <Link href={ALMOST_MISSED_HREF} className="talk whisper" data-step="whisper-clicked">Szepnij słowo</Link>
         </div>
         <p className="land-note">Rozmowa jest bezpłatna i nie wymaga rejestracji.</p>
       </section>
@@ -87,7 +87,7 @@ export default function Landing() {
           <strong>Rozpoznanie należy do Ciebie.</strong>
         </p>
         <div className="land-actions">
-          <Link href={CHAT_PATH} className="talk">Porozmawiaj</Link>
+          <Link href={CHAT_PATH} className="talk" data-step="talk-clicked-mid">Porozmawiaj</Link>
         </div>
       </section>
 
@@ -106,7 +106,7 @@ export default function Landing() {
           Wystarczy, że rozpoznasz jedno.
         </p>
         <div className="land-actions land-stack">
-          <Link href={CHAT_PATH} className="talk">Z czym przychodzisz?</Link>
+          <Link href={CHAT_PATH} className="talk" data-step="talk-clicked-end">Z czym przychodzisz?</Link>
           {/* /logowanie creates the account at the first sign-in. */}
           <Link href="/logowanie" className="more">Załóż konto</Link>
         </div>

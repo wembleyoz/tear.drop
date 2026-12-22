@@ -5,7 +5,7 @@
 //   DATABASE_URL="$(neon connection-string main --project-id steep-poetry-90864965 --pooled)" node scripts/funnel.mjs 2026-12-17
 //   DATABASE_URL="$(neon connection-string main --project-id steep-poetry-90864965 --pooled)" node scripts/funnel.mjs 2026-12-17 2026-12-23
 //
-// Steps counted once a tab (landing-shown, faq-reached, chat-opened, whisper-arrived,
+// Steps counted once a tab (landing-shown, faq-reached, the three *-clicked buttons, chat-opened, whisper-arrived,
 // typing-started) share one unit and can be compared. The front page steps exist from 2026-12-16 on.
 
 import pg from "pg";
@@ -13,6 +13,9 @@ import pg from "pg";
 const ORDER = [
   "landing-shown",
   "faq-reached",
+  "whisper-clicked",
+  "talk-clicked-mid",
+  "talk-clicked-end",
   "whisper-arrived",
   "chat-opened",
   "starter-picked",
