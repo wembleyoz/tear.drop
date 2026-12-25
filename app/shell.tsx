@@ -1,22 +1,24 @@
 "use client";
 
-// The frame around every page: the side menu with the history of conversations, which on a narrow
-// screen slides in from the left, and beside it the page itself.
+// The frame around every page: the side menu with the history of conversations, and beside it the
+// page itself. On a narrow screen, and on the front page at any width, the menu slides in from the left.
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type MouseEvent, type ReactNode } from "react";
 import { CHAT_PATH } from "./card-links";
 import { askForNewChat } from "./chat-storage";
 import Drop from "./drop";
 import { AccountCorner, History, MenuLinks } from "./history";
 
-/** From this width on the menu stays beside the page. The same number is in globals.css. */
+/** From this width on the menu stays beside the page, except on the front page. The same number is in globals.css. */
 const WIDE = "(min-width: 60rem)";
 
 export default function Shell({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
   const router = useRouter();
+  const path = usePathname();
+  const front = path === "/";
   const opener = useRef<HTMLButtonElement>(null);
   const closer = useRef<HTMLButtonElement>(null);
   const returnFocus = useRef(false);
@@ -25,6 +27,14 @@ export default function Shell({ children }: { children: ReactNode }) {
     returnFocus.current = true;
     setOpen(false);
   }, []);
+
+  // Another page, reached with the browser's Back too, starts with the menu closed: beside a wide
+  // page there would be no button to close it with.
+  const [shownPath, setShownPath] = useState(path);
+  if (path !== shownPath) {
+    setShownPath(path);
+    setOpen(false);
+  }
 
   // Into the menu when it opens, and back to its button when it closes.
   useEffect(() => {
@@ -35,11 +45,12 @@ export default function Shell({ children }: { children: ReactNode }) {
 
   // A window made wide shows the menu anyway, and the page must not stay out of reach.
   useEffect(() => {
+    if (front) return;
     const wide = window.matchMedia(WIDE);
     const settle = () => wide.matches && setOpen(false);
     wide.addEventListener("change", settle);
     return () => wide.removeEventListener("change", settle);
-  }, []);
+  }, [front]);
 
   function followed(e: MouseEvent) {
     if (open && (e.target as Element).closest("a")) close();
@@ -57,7 +68,7 @@ export default function Shell({ children }: { children: ReactNode }) {
   }
 
   return (
-    <div className="shell">
+    <div className="shell" data-front={front || undefined}>
       <aside id="menu" className="rail" data-open={open || undefined} aria-label="Menu" onClick={followed} onKeyDown={onKeyDown}>
         <div className="brand">
           <Link href="/">

@@ -150,12 +150,10 @@ h1, h2, h3 { margin-block: var(--s4) var(--s2); }
   flex-direction: column;
   width: 18.5rem;
   min-height: 0;
-  margin: var(--s2) 0 var(--s2) var(--s2);
   padding: var(--s3) var(--s2) var(--s2);
   border-radius: 1.5rem;
+  overflow-y: auto;
 }
-/* The menu stays beside the page while it scrolls. */
-.rail { position: sticky; top: var(--s2); align-self: flex-start; height: calc(100dvh - var(--s4)); overflow-y: auto; }
 .rail .divider { margin: var(--s1) auto; }
 
 .brand { display: flex; align-items: center; justify-content: space-between; padding: 0 var(--s1); }
@@ -343,7 +341,6 @@ button.icon svg { width: 1.3rem; height: 1.3rem; fill: none; stroke: currentColo
 .account .signin { flex: 1; padding: var(--s1); text-align: center; text-decoration: none; color: var(--gold-soft); border: 1px solid var(--gold-line); border-radius: 2rem; }
 .account .problem { width: 100%; margin: 0; }
 
-.bar, .scrim, .brand .close { display: none; }
 
 main {
   flex: 1;
@@ -716,53 +713,75 @@ button.primary:disabled, button.quiet:disabled { opacity: 0.4; box-shadow: none;
 .prose li::marker { color: var(--gold-soft); }
 .draft { padding: var(--s2); border: 1px dashed var(--gold-line); border-radius: 1rem; color: var(--bright); }
 
-/* Narrow screens: the menu waits off to the left, behind a button in a bar at the top. */
+/* The menu waits off to the left, behind a button in a bar at the top: on narrow screens, and on the
+   front page at any width. */
+.bar {
+  display: grid;
+  grid-template-columns: 2.7rem 1fr 2.7rem;
+  align-items: center;
+  flex: none;
+  /* Stays at the top while the page scrolls under it. */
+  position: sticky;
+  top: max(var(--s1), env(safe-area-inset-top));
+  z-index: 6;
+  margin: max(var(--s1), env(safe-area-inset-top)) var(--s2) 0;
+  padding: var(--s1);
+  border-radius: 2rem;
+}
+.bar .wordmark { justify-self: center; padding-left: 0.32em; font-size: 0.98rem; }
+.rail {
+  position: fixed;
+  z-index: 20;
+  top: var(--s1);
+  bottom: var(--s1);
+  left: var(--s1);
+  width: min(19.5rem, calc(100vw - 3.4rem));
+  height: auto;
+  align-self: auto;
+  margin: 0;
+  background: var(--glass), var(--drawer);
+  visibility: hidden;
+  transform: translateX(calc(-100% - 1rem));
+  transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0s linear 0.4s;
+}
+.rail[data-open] { visibility: visible; transform: none; transition-delay: 0s; }
+.brand .close { display: grid; }
+.scrim {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  background: var(--scrim);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s;
+}
+.scrim[data-open] { opacity: 1; pointer-events: auto; }
+
 @media (max-width: 59.99rem) {
-  .bar {
-    display: grid;
-    grid-template-columns: 2.7rem 1fr 2.7rem;
-    align-items: center;
-    flex: none;
-    /* Stays at the top while the page scrolls under it. */
-    position: sticky;
-    top: max(var(--s1), env(safe-area-inset-top));
-    z-index: 6;
-    margin: max(var(--s1), env(safe-area-inset-top)) var(--s2) 0;
-    padding: var(--s1);
-    border-radius: 2rem;
-  }
-  .bar .wordmark { justify-self: center; padding-left: 0.32em; font-size: 0.98rem; }
-  .rail {
-    position: fixed;
-    z-index: 20;
-    top: var(--s1);
-    bottom: var(--s1);
-    left: var(--s1);
-    width: min(19.5rem, calc(100vw - 3.4rem));
-    height: auto;
-    align-self: auto;
-    margin: 0;
-    background: var(--glass), var(--drawer);
-    visibility: hidden;
-    transform: translateX(calc(-100% - 1rem));
-    transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0s linear 0.4s;
-  }
-  .rail[data-open] { visibility: visible; transform: none; transition-delay: 0s; }
-  .brand .close { display: grid; }
-  .scrim {
-    display: block;
-    position: fixed;
-    inset: 0;
-    z-index: 10;
-    background: var(--scrim);
-    -webkit-backdrop-filter: blur(4px);
-    backdrop-filter: blur(4px);
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.4s;
-  }
-  .scrim[data-open] { opacity: 1; pointer-events: auto; }
   .welcome { margin-top: var(--s1); }
+}
+
+/* Wide screens: everywhere but on the front page the menu stays beside the page while it scrolls. */
+@media (min-width: 60rem) {
+  :where(.shell:not([data-front])) :is(.bar, .scrim, .brand .close) { display: none; }
+  :where(.shell:not([data-front])) .rail {
+    position: sticky;
+    z-index: auto;
+    top: var(--s2);
+    bottom: auto;
+    left: auto;
+    align-self: flex-start;
+    width: 18.5rem;
+    height: calc(100dvh - var(--s4));
+    margin: var(--s2) 0 var(--s2) var(--s2);
+    background: var(--glass);
+    visibility: visible;
+    transform: none;
+    transition: none;
+  }
 }
 
 /* Wide screens have "Nowa rozmowa" in the menu, so below the conversation only its question shows. */
