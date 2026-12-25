@@ -766,8 +766,8 @@ button.primary:disabled, button.quiet:disabled { opacity: 0.4; box-shadow: none;
 
 /* Wide screens: everywhere but on the front page the menu stays beside the page while it scrolls. */
 @media (min-width: 60rem) {
-  :where(.shell:not([data-front])) :is(.bar, .scrim, .brand .close) { display: none; }
-  :where(.shell:not([data-front])) .rail {
+  :where(.shell:not(:has(> [data-front]))) :is(.bar, .scrim, .brand .close) { display: none; }
+  :where(.shell:not(:has(> [data-front]))) .rail {
     position: sticky;
     z-index: auto;
     top: var(--s2);
