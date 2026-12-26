@@ -1340,9 +1340,7 @@ html:has(.ex-session[open]) { overflow: hidden; }
 .ex-feels input { flex: none; width: 1.25rem; height: 1.25rem; margin: 0; accent-color: var(--gold-soft); }
 .ex-feels label:has(:checked) { background: rgb(var(--gold-rgb) / 0.12); border-color: var(--gold-soft); }
 .ex-feels label:has(:focus-visible) { outline: 2px solid var(--gold-soft); outline-offset: 2px; }
-.ex-feels b, .ex-feels small { display: block; }
-.ex-feels b { font-weight: 600; color: var(--bright); }
-.ex-feels small { font-size: 1rem; line-height: var(--lh-s); color: var(--muted); }
+.ex-feels span { color: var(--bright); }
 .ex-question { display: block; margin-bottom: var(--s1); }
 
 @container (min-width: 36rem) {

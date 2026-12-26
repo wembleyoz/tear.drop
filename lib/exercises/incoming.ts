@@ -16,5 +16,5 @@ export function readEntry(value: unknown): Entry | null {
   const { id, path, exercise, level, feel, seconds, note, endedAt } = value;
   if (!isId(id) || ![path, exercise, level].every((x) => NAME.test(x))) return null;
   if (note.length > NOTE_LIMIT || endedAt > LAST_MOMENT) return null;
-  return { id: id.toLowerCase(), path, exercise, level, feel, seconds, note, endedAt: Math.trunc(endedAt) };
+  return { id: id.toLowerCase(), path, exercise, level, ...(feel && { feel }), seconds, note, endedAt: Math.trunc(endedAt) };
 }

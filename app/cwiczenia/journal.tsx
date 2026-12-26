@@ -126,7 +126,7 @@ function Trace({ entry, onRemove }: { entry: Entry; onRemove: () => Promise<void
     <li>
       <div>
         <h3 id={id}>{titleOf(entry)}</h3>
-        <p className="ex-meta">{whenOf(entry)}<br />{feelOf(entry)}</p>
+        <p className="ex-meta">{whenOf(entry)}{entry.feel && <><br />{feelOf(entry)}</>}</p>
       </div>
       {editing ? (
         <div>

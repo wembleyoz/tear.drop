@@ -11,7 +11,7 @@ import { follow, path, pauseSession, refresh, start, usePractice } from "./pract
 import SessionScreen from "./session";
 import RoseWindow, { glass } from "./window";
 
-const LIGHT_NAMES: Record<Light, string> = { dark: "ciemna", dim: "rozjaśniona", lit: "zapalona" };
+const LIGHT_NAMES: Record<Light, string> = { dark: "ciemna", lit: "zapalona" };
 const same = (a: Choice, b: Choice) => a.exercise === b.exercise && a.level === b.level;
 
 export default function Exercises() {

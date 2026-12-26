@@ -5,11 +5,9 @@
 // the question about attention and a trace, if the person wants to leave one.
 
 import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
-import {
-  clock, exerciseOf, FEELS, lightOf, minutesOf, nextChoice, NOTE_LIMIT, remainingOf, stepAt, withEntry, type Feel,
-} from "@/lib/exercises/engine";
+import { clock, exerciseOf, FEELS, NOTE_LIMIT, remainingOf, stepAt, type Feel } from "@/lib/exercises/engine";
 import ConfirmDelete from "../confirm-delete";
-import { backInSight, draft, entryOf, path, pauseSession, quit, rate, refresh, resumeSession, tick, usePractice } from "./practice";
+import { backInSight, draft, path, pauseSession, quit, rate, refresh, resumeSession, tick, usePractice } from "./practice";
 import RoseWindow from "./window";
 
 export default function SessionScreen({ onSaved }: { onSaved: () => void }) {
@@ -95,8 +93,8 @@ export default function SessionScreen({ onSaved }: { onSaved: () => void }) {
 }
 
 function Rating({ onSaved }: { onSaved: () => void }) {
-  const { session, entries, loaded, problem } = usePractice();
-  const [feel, setFeel] = useState<Feel | null>(null);
+  const { session, loaded, problem } = usePractice();
+  const [feel, setFeel] = useState<Feel>();
   const [failed, setFailed] = useState("");
   const [busy, setBusy] = useState(false);
   const question = useRef<HTMLHeadingElement>(null);
@@ -106,19 +104,8 @@ function Rating({ onSaved }: { onSaved: () => void }) {
   if (session?.state !== "rating") return null;
   const exercise = exerciseOf(path, session.exercise)!;
 
-  /** What this answer does: to the pane, and to what is proposed next. */
-  function outcome(answer: Feel): string {
-    const entry = entryOf(answer);
-    if (!entry || !loaded) return "";
-    const after = withEntry(entries, entry);
-    const before = lightOf(path, entries, entry);
-    const pane = before === "lit" ? "Szybka już świeci." : lightOf(path, after, entry) === "lit" ? "Szybka zapalona." : "Szybka rozjaśniona.";
-    const next = nextChoice(path, after);
-    return `${pane} Następnie: ${exerciseOf(path, next.exercise)?.name}, ${minutesOf(path, next.level)} min.`;
-  }
-
   async function save() {
-    if (!feel || busy) return;
+    if (busy) return;
     setBusy(true);
     setFailed("");
     const wrong = await rate(feel, onSaved);
@@ -132,11 +119,15 @@ function Rating({ onSaved }: { onSaved: () => void }) {
       <div className="ex-feels" role="radiogroup" aria-labelledby={`${id}q`}>
         {FEELS.map((f) => (
           <label key={f.id}>
-            <input type="radio" name={id} checked={feel === f.id} onChange={() => setFeel(f.id)} />
-            <span>
-              <b>{f.label}</b>
-              <small>{outcome(f.id)}</small>
-            </span>
+            <input
+              type="radio"
+              name={id}
+              checked={feel === f.id}
+              onChange={() => setFeel(f.id)}
+              // The answer is optional, so choosing it again takes it back.
+              onClick={() => feel === f.id && setFeel(undefined)}
+            />
+            <span>{f.label}</span>
           </label>
         ))}
       </div>
@@ -152,7 +143,7 @@ function Rating({ onSaved }: { onSaved: () => void }) {
       />
       {(failed || (!loaded && problem)) && <p className="problem" role="alert">{failed || problem}</p>}
       <div className="ex-actions">
-        <button type="button" className="primary" disabled={!feel || !loaded || busy} onClick={save}>
+        <button type="button" className="primary" disabled={!loaded || busy} onClick={save}>
           {busy ? "Zapisuję…" : "Zapisz ślad"}
         </button>
         {!loaded && problem && <button type="button" className="quiet" onClick={refresh}>Połącz jeszcze raz</button>}

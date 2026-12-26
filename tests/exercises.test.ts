@@ -8,7 +8,7 @@ import { rosette as path } from "../lib/exercises/rosette";
 
 const [first, second, third] = path.exercises.map((e) => e.id);
 let made = 0;
-const entry = (exercise: string, feel: Feel, level: LevelId = "krotki", endedAt = ++made): Entry => ({
+const entry = (exercise: string, feel?: Feel, level: LevelId = "krotki", endedAt = ++made): Entry => ({
   id: `e${++made}`, path: path.id, exercise, level, feel, seconds: 180, note: "", endedAt,
 });
 const all = (...levels: LevelId[]) => levels.flatMap((level) => path.exercises.map((e) => entry(e.id, "wracala", level)));
@@ -25,34 +25,20 @@ test("a path that contradicts itself is refused", () => {
   assert.throws(() => engine.checkPath({ ...path, exercises: [{ ...two, steps: two.steps.slice(1) }] }), /add up/);
 });
 
-test("a pane is dim after one hard session and lit after two, or after one other", () => {
+test("any trace lights its pane alike, also without an answer", () => {
   const pane = { exercise: first, level: "krotki" as const };
-  const hard = entry(first, "trudno");
   assert.equal(engine.lightOf(path, [], pane), "dark");
-  assert.equal(engine.lightOf(path, [hard], pane), "dim");
-  assert.equal(engine.lightOf(path, [hard, entry(first, "trudno")], pane), "lit");
-  assert.equal(engine.lightOf(path, [entry(first, "wracala")], pane), "lit");
+  for (const feel of ["trudno", "wracala", "spokojna", undefined] as const) {
+    assert.equal(engine.lightOf(path, [entry(first, feel)], pane), "lit");
+    assert.deepEqual(engine.nextChoice(path, [entry(first, feel)]), { exercise: second, level: "krotki" });
+  }
   assert.equal(engine.lightOf(path, [entry(first, "wracala", "sredni")], pane), "dark");
 });
 
-test("next: the beginning, then a repeat until the pane is lit", () => {
+test("next: the first pane still dark", () => {
   assert.deepEqual(engine.nextChoice(path, []), { exercise: first, level: "krotki" });
-  const hard = [entry(second, "trudno")];
-  assert.deepEqual(engine.nextChoice(path, hard), { exercise: second, level: "krotki" });
-  assert.deepEqual(engine.nextChoice(path, [...hard, entry(second, "trudno")]), { exercise: first, level: "krotki" });
-});
-
-test("next: a calm session goes deeper, but not twice in a row and not from the first entry", () => {
-  const calm = [entry(first, "wracala"), entry(second, "spokojna")];
-  assert.deepEqual(engine.nextChoice(path, calm), { exercise: second, level: "sredni" });
-  const again = [...calm, entry(second, "spokojna", "sredni")];
-  assert.deepEqual(engine.nextChoice(path, again), { exercise: third, level: "krotki" });
-  assert.deepEqual(engine.nextChoice(path, [entry(first, "spokojna")]), { exercise: second, level: "krotki" });
-});
-
-test("next: going deeper never means the shortest length", () => {
-  const list = [entry(first, "wracala"), entry(third, "spokojna", "sredni")];
-  assert.deepEqual(engine.nextChoice(path, list), { exercise: second, level: "krotki" });
+  assert.deepEqual(engine.nextChoice(path, [entry(second, "trudno")]), { exercise: first, level: "krotki" });
+  assert.deepEqual(engine.nextChoice(path, [entry(first), entry(second)]), { exercise: third, level: "krotki" });
 });
 
 test("next: all at 3 minutes, then 7, then 12, then what was done longest ago", () => {
@@ -65,7 +51,7 @@ test("next: all at 3 minutes, then 7, then 12, then what was done longest ago", 
 test("the order of the list does not matter, and unknown entries are passed over", () => {
   const list = [entry(first, "wracala"), entry(second, "spokojna")];
   const strange = entry("dawne-cwiczenie", "trudno");
-  assert.deepEqual(engine.nextChoice(path, [strange, ...list.toReversed()]), { exercise: second, level: "sredni" });
+  assert.deepEqual(engine.nextChoice(path, [strange, ...list.toReversed()]), { exercise: third, level: "krotki" });
   assert.equal(engine.isEntry(strange), true);
 });
 
@@ -94,6 +80,7 @@ test("the end comes once, at the moment it was due", () => {
   assert.deepEqual(engine.entryFrom(drafted, "wracala"), {
     id: "id", path: path.id, exercise: first, level: "krotki", seconds: 180, feel: "wracala", note: "ślad", endedAt: 181_000,
   });
+  assert.equal("feel" in engine.entryFrom(drafted)!, false);
   assert.equal(engine.entryFrom(start(), "wracala"), null);
 });
 

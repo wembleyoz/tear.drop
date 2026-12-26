@@ -192,7 +192,7 @@ export function draft(note: string): void {
 }
 
 /** The entry this rating would leave. */
-export const entryOf = (feel: Feel) => (state.session ? engine.entryFrom(state.session, feel) : null);
+const entryOf = (feel?: Feel) => (state.session ? engine.entryFrom(state.session, feel) : null);
 
 // Keeping entries: on the account once its owner agreed to that, otherwise in this browser. Every
 // change answers an empty string when it was kept, otherwise what to tell the person.
@@ -232,7 +232,7 @@ async function keep(entry: Entry, onTheAccount: boolean): Promise<string> {
 
 /** Leaves the entry this rating makes, and says so before the session closes. When it was not kept, the
  *  session and its note stay. */
-export async function rate(feel: Feel, onKept: () => void): Promise<string> {
+export async function rate(feel: Feel | undefined, onKept: () => void): Promise<string> {
   const entry = entryOf(feel);
   if (!entry || !state.loaded) return NO_ANSWER;
   const problem = await keep(entry, keepsOnAccount());

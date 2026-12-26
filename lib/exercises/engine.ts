@@ -28,7 +28,8 @@ export type Entry = {
   path: string;
   exercise: string;
   level: LevelId;
-  feel: Feel;
+  /** Missing when the person did not say. */
+  feel?: Feel;
   seconds: number;
   note: string;
   /** When the exercise ended, in ms. */
@@ -37,18 +38,16 @@ export type Entry = {
 
 export type Choice = { exercise: string; level: LevelId };
 
-/** How far a pane is lit. The person only ever sees it as light, never as a number. */
-export type Light = "dark" | "dim" | "lit";
+export type Light = "dark" | "lit";
 
 export const NOTE_LIMIT = 10_000;
 
-export const FEELS: { id: Feel; label: string; points: number; then: "repeat" | "onward" | "deepen" }[] = [
-  { id: "trudno", label: "Trudno było wracać", points: 1, then: "repeat" },
-  { id: "wracala", label: "Uciekała i wracała", points: 2, then: "onward" },
-  { id: "spokojna", label: "Była spokojna", points: 2, then: "deepen" },
+/** How it was with attention. Only for the person's own journal: it changes neither light nor proposals. */
+export const FEELS: { id: Feel; label: string }[] = [
+  { id: "trudno", label: "Trudno było wracać" },
+  { id: "wracala", label: "Uciekała i wracała" },
+  { id: "spokojna", label: "Była spokojna" },
 ];
-
-const FULL = 2;
 
 /** Throws when the path contradicts itself. Run by the tests and when the page's module loads. */
 export function checkPath(path: Path): Path {
@@ -78,32 +77,14 @@ const known = (path: Path, choice: { exercise: string; level: string }) =>
 export const entriesOf = (path: Path, entries: Entry[]) =>
   entries.filter((e) => e.path === path.id && known(path, e)).sort((a, b) => a.endedAt - b.endedAt);
 
-const pointsOf = (feel: Feel) => FEELS.find((f) => f.id === feel)?.points ?? 0;
+/** The light of one pane. Every trace lights it alike, however the exercise went. */
+export const lightOf = (path: Path, entries: Entry[], { exercise, level }: Choice): Light =>
+  entriesOf(path, entries).some((e) => e.exercise === exercise && e.level === level) ? "lit" : "dark";
 
-/** The light of one pane. */
-export function lightOf(path: Path, entries: Entry[], { exercise, level }: Choice): Light {
-  const points = entriesOf(path, entries)
-    .filter((e) => e.exercise === exercise && e.level === level)
-    .reduce((sum, e) => sum + pointsOf(e.feel), 0);
-  return points >= FULL ? "lit" : points > 0 ? "dim" : "dark";
-}
-
-/** What to propose next. */
+/** What to propose next: the first pane still dark, the short exercises before the longer ones. */
 export function nextChoice(path: Path, entries: Entry[]): Choice {
   const mine = entriesOf(path, entries);
-  const open = (choice: Choice) => lightOf(path, mine, choice) !== "lit";
-  const last = mine.at(-1);
-  if (last) {
-    const then = FEELS.find((f) => f.id === last.feel)?.then;
-    const same = { exercise: last.exercise, level: last.level };
-    if (then === "repeat" && open(same)) return same;
-    // Deeper into the same exercise, but only once in a row: the one before was a different exercise.
-    const before = mine.at(-2);
-    if (then === "deepen" && before && before.exercise !== last.exercise) {
-      const level = path.levels.find((l) => open({ exercise: last.exercise, level: l.id }));
-      if (level && level !== path.levels[0]) return { exercise: last.exercise, level: level.id };
-    }
-  }
+  const open = (choice: Choice) => lightOf(path, mine, choice) === "dark";
   for (const { id: level } of path.levels) {
     for (const { id: exercise } of path.exercises) if (open({ exercise, level })) return { exercise, level };
   }
@@ -158,9 +139,9 @@ export function resume(session: Session, now: number): Session {
 export const withDraft = (session: Session, note: string): Session =>
   session.state === "rating" ? { ...session, note: note.slice(0, NOTE_LIMIT) } : session;
 
-export function entryFrom(session: Session, feel: Feel): Entry | null {
+export function entryFrom(session: Session, feel?: Feel): Entry | null {
   if (session.state !== "rating") return null;
-  return { ...common(session), feel, note: session.note.trim(), endedAt: session.endedAt };
+  return { ...common(session), ...(feel && { feel }), note: session.note.trim(), endedAt: session.endedAt };
 }
 
 /** The moments at which the steps begin, in ms from the start, and the end last. */
@@ -188,7 +169,7 @@ const isSeconds = (x: unknown): x is number => isMoment(x) && x >= 1 && x <= 86_
 export const isEntry = (x: unknown): x is Entry =>
   isObject(x) &&
   [x.id, x.path, x.exercise, x.level, x.note].every((v) => typeof v === "string") &&
-  FEELS.some((f) => f.id === x.feel) &&
+  (x.feel === undefined || FEELS.some((f) => f.id === x.feel)) &&
   isSeconds(x.seconds) &&
   isMoment(x.endedAt);
 

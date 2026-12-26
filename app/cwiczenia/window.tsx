@@ -1,5 +1,5 @@
 // The rose window: twelve petals, in each three panes from the middle outwards (3, 7 and 12 minutes),
-// every one closed by an arch. Drawn from the path's data; a pane's colour says how far it is lit.
+// every one closed by an arch. Drawn from the path's data; a pane's colour says whether it is lit.
 // For the eye and the mouse: beside it the page always has the same exercises as a list of buttons.
 
 import { lightOf, type Choice, type Entry, type Light, type Path } from "@/lib/exercises/engine";
@@ -27,11 +27,8 @@ function pane(ring: number, rings: number, middle: number, half: number): string
   return `M${point(inner, from)}L${point(outer, from)}${roof}L${point(inner, to)}${floor}Z`;
 }
 
-/** The glass of a stage, lit so far. */
-export const glass = (stage: string, light: Light) => {
-  const [on, off] = [`var(--pane-${stage})`, `var(--pane-${stage}-off)`];
-  return light === "lit" ? on : light === "dark" ? off : `color-mix(in oklab, ${on} 45%, ${off})`;
-};
+/** The glass of a stage, lit or not. */
+export const glass = (stage: string, light: Light) => `var(--pane-${stage}${light === "lit" ? "" : "-off"})`;
 
 type Props = {
   path: Path;

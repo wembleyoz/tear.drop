@@ -64,8 +64,8 @@ export const rosette: Path = {
       why: "Ćwiczy szczerość bez surowości. Dzień zostaje obejrzany, a potem oddany.",
       question: "Jaki mały gest wybierasz?",
       steps: [
-        { share: 0.2, text: "Przypomnij sobie jedną rzecz z ostatniej doby, za którą jest wdzięczność." },
-        { share: 0.35, text: "Przejdź dobę godzina po godzinie, jak ktoś życzliwy, kto tylko patrzy." },
+        { share: 0.2, text: "Przypomnij sobie jedną rzecz z ostatniej doby, za którą chcesz podziękować." },
+        { share: 0.35, text: "Przejdź tę dobę powoli, jak ktoś życzliwy, kto tylko patrzy." },
         { share: 0.25, text: "Zatrzymaj się tam, gdzie coś zabolało albo się zamknęło." },
         { share: 0.2, text: "Odłóż tę dobę. Wybierz jeden mały gest na następną." },
       ],
@@ -73,7 +73,7 @@ export const rosette: Path = {
     {
       id: "nie-to",
       stage: "puszczanie",
-      name: "Nie to, nie to",
+      name: "Nie tylko to",
       why: "Ćwiczy niewiedzę. Każda odpowiedź o tym, kim jesteś, okazuje się za mała.",
       question: "Którą odpowiedź najtrudniej było puścić?",
       steps: [
@@ -90,8 +90,8 @@ export const rosette: Path = {
       why: "Ćwiczy zgodę. Przez chwilę nic nie musi pójść po Twojej myśli.",
       question: "Co chciało zostać w dłoniach?",
       steps: [
-        { share: 0.2, text: "Zaciśnij lekko dłonie. Pomyśl o czymś, co próbujesz kontrolować." },
-        { share: 0.25, text: "Otwórz je powoli i połóż wnętrzem do góry." },
+        { share: 0.2, text: "Zaciśnij na moment dłonie i rozluźnij. Pomyśl o czymś, co próbujesz kontrolować." },
+        { share: 0.25, text: "Połóż je otwarte, wnętrzem do góry." },
         { share: 0.35, text: "Z każdym wydechem oddaj trochę tego, co trzymasz. Nie musisz oddać wszystkiego." },
         { share: 0.2, text: "Niczego już nie oddawaj i niczego nie bierz. Bądź." },
       ],
@@ -123,7 +123,7 @@ export const rosette: Path = {
         { share: 0.25, text: "Pomyśl o kimś, kogo łatwo lubić. Życz tej osobie spokoju." },
         { share: 0.25, text: "Życz tego samego sobie, tymi samymi słowami." },
         { share: 0.25, text: "Teraz komuś obojętnemu, kogo tylko mijasz." },
-        { share: 0.25, text: "Poszerz życzenie na wszystkich, bez wyjątku i bez pośpiechu." },
+        { share: 0.25, text: "Poszerz życzenie tak daleko, jak dziś umiesz." },
       ],
     },
     {
@@ -144,7 +144,7 @@ export const rosette: Path = {
       stage: "jednosc",
       name: "Kto słucha",
       why: "Ćwiczy odwrócenie uwagi: od tego, co widać, ku temu, co widzi.",
-      question: "Co było tam, gdzie miał być słuchający?",
+      question: "Co było słychać?",
       steps: [
         { share: 0.25, text: "Słuchaj dźwięków wokół. Nie nazywaj ich." },
         { share: 0.25, text: "Zapytaj: kto słucha? Nie szukaj odpowiedzi w słowach." },

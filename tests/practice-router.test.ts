@@ -63,6 +63,10 @@ test("keeps only an entry's own fields, and refuses what is not one", async () =
   const mine = caller("a");
   await mine.put({ ...entry, userId: "b", more: "x" } as Entry);
   assert.deepEqual((await mine.list()).entries, [entry]);
+  const unanswered: Entry = { ...entry };
+  delete unanswered.feel;
+  await mine.put(unanswered);
+  assert.deepEqual((await mine.list()).entries, [unanswered]);
   for (const wrong of [
     null, { ...entry, id: "1" }, { ...entry, exercise: "<b>" }, { ...entry, feel: "inna" }, { ...entry, endedAt: 8e15 },
     { ...entry, note: "x".repeat(NOTE_LIMIT + 1) },
