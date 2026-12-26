@@ -70,7 +70,7 @@ export default function Journal({ entries }: { entries: Entry[] }) {
   return (
     <section className="ex-band" aria-labelledby="ex-journal">
       <header className="ex-row">
-        <h2 id="ex-journal">Dziennik śladów</h2>
+        <h2 id="ex-journal">Ślady</h2>
         {mine.length > 0 && <button type="button" className="quiet" onClick={copyAll}>Kopiuj wszystko</button>}
       </header>
       <Keeping any={mine.length > 0} />
@@ -152,7 +152,7 @@ function Trace({ entry, onRemove }: { entry: Entry; onRemove: () => Promise<void
           {entry.note && <p className="ex-note">{entry.note}</p>}
           <div className="ex-actions">
             <button ref={opener} type="button" className="ex-plain" aria-describedby={id} onClick={() => setText(entry.note)}>
-              {entry.note ? "Zmień notatkę" : "Dopisz notatkę"}
+              {entry.note ? "Zredaguj" : "Zanotuj"}
             </button>
             <button type="button" className="ex-plain" aria-describedby={id} disabled={busy} onClick={removeThis}>Usuń</button>
           </div>

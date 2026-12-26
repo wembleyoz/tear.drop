@@ -1222,15 +1222,12 @@ button.day-tear[aria-expanded="true"] .drop { filter: drop-shadow(0 0 0.4rem rgb
   }
 }
 
-/* The exercises (/cwiczenia): wide bands with the text set to the left, so that the page breathes. The
+/* The exercises (/trening): wide bands with the text set to the left, so that the page breathes. The
    rose window beside the chosen exercise, then the four stages, then the traces. */
 .ex-page { container-type: inline-size; padding: 0 0 var(--s6); }
 .ex-band { padding: var(--s6) max(1.1rem, 5cqi, calc((100% - 72rem) / 2)); }
 .ex-page h2, .ex-session h2 { margin: 0; font-family: var(--display); font-weight: 400; color: var(--bright); text-wrap: balance; }
 .ex-band > h2, .ex-row h2 { font-size: 2rem; line-height: var(--s6); }
-.ex-head { padding-block: var(--s4) 0; }
-.ex-head h1 { margin: 0; font-family: var(--display); font-size: 1.9rem; line-height: var(--s6); font-weight: 400; color: var(--bright); }
-.ex-head p { margin: 0; color: var(--muted); }
 .ex-foot { margin: 0; padding-block: 0; }
 .ex-intro { max-width: 62ch; margin: var(--s2) 0 var(--s4); text-wrap: pretty; }
 .ex-deep .ex-intro { margin-top: 0; color: var(--muted); }
@@ -1349,7 +1346,6 @@ html:has(.ex-session[open]) { overflow: hidden; }
 }
 @container (min-width: 52rem) {
   .ex-band { padding-block: var(--s12); }
-  .ex-head { padding-block: var(--s6) 0; }
   .ex-top { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1.8rem, 5cqi, 4.8rem); padding-block: var(--s4) var(--s12); }
   /* Held at the top: centred, it would move under the mouse with the length of the text beside it. */
   .ex-window { width: min(100%, 36rem); }

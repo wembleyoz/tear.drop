@@ -173,7 +173,7 @@ function YourData() {
       <h3 id="data-title">Twoje dane</h3>
       <Link href="/lzy">Twoje łzy</Link>
       <Link href="/rozmowy">Pamiętnik</Link>
-      <Link href="/cwiczenia">Trening</Link>
+      <Link href="/trening">Trening</Link>
       <p id="download-about" className="lead">
         Wszystko, co jest zapisane na koncie, w jednym pliku JSON. Treść jest w nim jawna.
       </p>

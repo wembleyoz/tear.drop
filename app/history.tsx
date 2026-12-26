@@ -193,7 +193,7 @@ export function MenuLinks() {
         <CalendarDays aria-hidden="true" />
         Karta dnia
       </NavLink>
-      <NavLink href="/cwiczenia">
+      <NavLink href="/trening">
         <Flower aria-hidden="true" />
         Trening
       </NavLink>

@@ -98,7 +98,7 @@ export default function PrivacyPage() {
         <p>
           Trening: ślady, których nie ma na koncie (ćwiczenie, długość, odpowiedź o uwadze, notatka i czas)
           oraz niedokończona sesja ze szkicem notatki. Wylogowanie i usunięcie konta ich nie usuwa. Może je zobaczyć każdy, kto korzysta z tej samej przeglądarki. Ślady usuniesz pojedynczo na stronie{" "}
-          <Link href="/cwiczenia">Trening</Link>, a wszystko naraz, czyszcząc dane przeglądarki.
+          <Link href="/trening">Trening</Link>, a wszystko naraz, czyszcząc dane przeglądarki.
         </p>
         <p>Nie ma tu reklam.</p>
 

@@ -1,7 +1,7 @@
 "use client";
 
-// Where the traces are kept, said plainly, and the ways to have them on the account: the consent to
-// it, and moving there what this browser already holds. Nothing goes there before the person says so.
+// The ways to have the traces on the account: the consent to it, and moving there what this browser
+// already holds. Nothing goes there before the person says so.
 // Changing what a person agrees to here means raising PRACTICE_CONSENT_VERSION in lib/consent.ts.
 
 import Link from "next/link";
@@ -9,7 +9,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { agreeToAccount, moveToAccount, movable, usePractice } from "./practice";
 
 export default function Keeping({ any }: { any: boolean }) {
-  const { owner, account, local } = usePractice();
+  const { account, local } = usePractice();
   const [busy, setBusy] = useState(false);
   const [said, setSaid] = useState("");
   const [problem, setProblem] = useState("");
@@ -37,16 +37,13 @@ export default function Keeping({ any }: { any: boolean }) {
     if (!wrong) setSaid(done);
   }
 
+  const intro = account?.consent
+    ? "Nowe ślady zapisują się na Twoim koncie."
+    : any ? "" : "Po ćwiczeniu możesz zostawić tu ślad.";
+
   return (
     <div className="ex-keeping">
-      <p className="ex-intro">
-        {account?.consent
-          ? "Nowe ślady zapisują się na Twoim koncie."
-          : any
-            ? "Ślady są tylko w tej przeglądarce. Znikną, jeśli wyczyścisz jej dane."
-            : "Po ćwiczeniu możesz zostawić tu ślad. Będzie tylko w tej przeglądarce."}
-        {!owner && <>{" "}<Link href="/logowanie">Zaloguj się</Link>, jeśli chcesz mieć ślady na koncie.</>}
-      </p>
+      {intro && <p className="ex-intro">{intro}</p>}
       {account && !account.consent && (
         <Consent busy={busy} onAgree={() => run(agreeToAccount, "Zapis na koncie jest włączony.")} />
       )}

@@ -1,7 +1,7 @@
 "use client";
 
 // The consent to keeping the traces of exercises on the account: its state, and the way to withdraw
-// it. It is given on /cwiczenia, and stands apart from the consent to saving conversations and tears.
+// it. It is given on /trening, and stands apart from the consent to saving conversations and tears.
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
@@ -56,7 +56,7 @@ export default function PracticeSaving() {
           ? problem ? "" : "Chwila…"
           : status.given ? `Włączony od ${sayDay(status.givenAt!)}.` : "Wyłączony. Na koncie nie ma śladów treningu."}
       </p>
-      {status && !status.given && <Link href="/cwiczenia">Trening</Link>}
+      {status && !status.given && <Link href="/trening">Trening</Link>}
       {status?.given && (
         <ConfirmDelete
           label="Wycofaj zgodę"

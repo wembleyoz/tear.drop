@@ -83,7 +83,7 @@ export const tears = pgTable(
   ],
 );
 
-/** The traces left after exercises (/cwiczenia), kept only under their own consent. The id is given
+/** The traces left after exercises (/trening), kept only under their own consent. The id is given
  *  in the browser when the exercise begins, so it is unique per person and no more. */
 export const practiceEntries = pgTable(
   "practice_entries",
