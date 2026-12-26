@@ -2,7 +2,7 @@
 
 // What the side menu holds: the saved conversations, the other pages and the account.
 
-import { CalendarDays, ChevronUp, Droplet, History as HistoryIcon, Layers, Settings, Shield, Sparkles, Trash2 } from "lucide-react";
+import { CalendarDays, ChevronUp, Droplet, Flower, History as HistoryIcon, Layers, Settings, Shield, Sparkles, Trash2 } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { Suspense, useEffect, useId, useRef, useState, type ReactNode } from "react";
@@ -192,6 +192,10 @@ export function MenuLinks() {
       <NavLink href="/karta-dnia">
         <CalendarDays aria-hidden="true" />
         Karta dnia
+      </NavLink>
+      <NavLink href="/cwiczenia">
+        <Flower aria-hidden="true" />
+        Trening
       </NavLink>
       {/* The address is known only at request time on some pages, hence the folded fallback. */}
       <Suspense fallback={<Folded signedIn={Boolean(session)} path={null} />}>

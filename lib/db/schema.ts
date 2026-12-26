@@ -83,6 +83,20 @@ export const tears = pgTable(
   ],
 );
 
+/** The traces left after exercises (/cwiczenia), kept only under their own consent. The id is given
+ *  in the browser when the exercise begins, so it is unique per person and no more. */
+export const practiceEntries = pgTable(
+  "practice_entries",
+  {
+    userId: text("user_id").notNull(),
+    id: uuid("id").notNull(),
+    /** Encrypted JSON: the exercise, its length, the answer about attention and the note. */
+    payload: text("payload").$type<Sealed>().notNull(),
+    endedAt: moment("ended_at").notNull(),
+  },
+  (t) => [primaryKey({ columns: [t.userId, t.id] })],
+);
+
 /** Agent sessions waiting to be deleted at Anthropic. Nothing here points at a person. Once a
  *  session is deleted its id is cleared and only the dates stay, for about a day, so that the caps
  *  on new conversations still count it. */

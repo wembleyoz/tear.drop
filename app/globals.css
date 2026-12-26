@@ -29,6 +29,16 @@
   --quiet: #8d8599;            /* the practical pages' icons */
   --faq-glow: #2a1c4433;       /* an opened question on the front page */
   --spark: #fff6dc;            /* the heart of a lit star on the Light map */
+  /* The glass of the exercises' rose window, by stage: lit, and unlit. And the lead between the panes. */
+  --pane-uwaga: #f0304f;
+  --pane-uwaga-off: #43193f;
+  --pane-puszczanie: #57bdff;
+  --pane-puszczanie-off: #1c316f;
+  --pane-widzenie: #ffd23f;
+  --pane-widzenie-off: #553d19;
+  --pane-jednosc: #ffdfe9;
+  --pane-jednosc-off: #433a6b;
+  --pane-lead: #0b0913;
   /* The light behind the glass. */
   --sky:
     radial-gradient(40rem 30rem at 86% -6%, #c99a542e, transparent 70%),
@@ -652,8 +662,8 @@ section.form, form.form { padding: var(--s4) var(--s3); border-radius: 1.6rem; }
 }
 .form input:not([type="checkbox"]):focus { border-color: var(--gold-soft); outline: none; box-shadow: 0 0 0 4px rgb(var(--gold-rgb) / 0.13); }
 .form.consent { max-width: 32rem; }
-.form .check { display: flex; gap: var(--s2); align-items: flex-start; text-align: left; font-size: 1.05rem; color: var(--text); cursor: pointer; }
-.form .check input { flex: none; width: 1.2rem; height: 1.2rem; margin: calc((var(--lh) - 1.2rem) / 2) 0 0; accent-color: var(--gold-soft); }
+:is(.form, .ex-consent) .check { display: flex; gap: var(--s2); align-items: flex-start; text-align: left; font-size: 1.05rem; color: var(--text); cursor: pointer; }
+:is(.form, .ex-consent) .check input { flex: none; width: 1.2rem; height: 1.2rem; margin: calc((var(--lh) - 1.2rem) / 2) 0 0; accent-color: var(--gold-soft); }
 
 button.primary, button.quiet { cursor: pointer; border-radius: 2rem; transition: border-color 0.3s, color 0.3s; }
 button.primary {
@@ -1210,4 +1220,142 @@ button.day-tear[aria-expanded="true"] .drop { filter: drop-shadow(0 0 0.4rem rgb
     @keyframes unfold { from { opacity: 0; filter: blur(5px); transform: translateY(1.5rem); } to { opacity: 1; filter: none; transform: none; } }
     @keyframes draw { from { opacity: 0; transform: scaleX(0); } to { opacity: 1; transform: none; } }
   }
+}
+
+/* The exercises (/cwiczenia): wide bands with the text set to the left, so that the page breathes. The
+   rose window beside the chosen exercise, then the four stages, then the traces. */
+.ex-page { container-type: inline-size; padding: 0 0 var(--s6); }
+.ex-band { padding: var(--s6) max(1.1rem, 5cqi, calc((100% - 72rem) / 2)); }
+.ex-page h2, .ex-session h2 { margin: 0; font-family: var(--display); font-weight: 400; color: var(--bright); text-wrap: balance; }
+.ex-band > h2, .ex-row h2 { font-size: 2rem; line-height: var(--s6); }
+.ex-head { padding-block: var(--s4) 0; }
+.ex-head h1 { margin: 0; font-family: var(--display); font-size: 1.9rem; line-height: var(--s6); font-weight: 400; color: var(--bright); }
+.ex-head p { margin: 0; color: var(--muted); }
+.ex-foot { margin: 0; padding-block: 0; }
+.ex-intro { max-width: 62ch; margin: var(--s2) 0 var(--s4); text-wrap: pretty; }
+.ex-deep .ex-intro { margin-top: 0; color: var(--muted); }
+.ex-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s2); }
+
+.ex-top { display: grid; align-items: center; gap: var(--s6); scroll-margin-top: var(--s8); }
+.ex-window { display: block; width: min(100%, 25rem, 50svh); height: auto; margin-inline: auto; }
+.ex-window .ground { fill: var(--pane-lead); }
+.ex-window .rim { fill: none; stroke: rgb(var(--gold-rgb) / 0.45); stroke-width: 1.5; }
+.ex-window .pane { stroke: var(--pane-lead); stroke-width: 4; stroke-linejoin: round; transition: fill 1.2s; }
+/* From the middle out to the chosen length; under the mouse, out to the pane it is on. */
+.ex-window .pane[data-chosen] { stroke: var(--bright); stroke-width: 3; }
+.ex-window .pane.filling { pointer-events: none; transition: none; }
+.ex-window[data-active] .pane { cursor: pointer; }
+.ex-window[data-active] g:hover > .pane { stroke: var(--pane-lead); stroke-width: 4; }
+.ex-window[data-active] g > .pane:is(:hover, :has(~ .pane:hover)) { stroke: var(--bright); stroke-width: 3; }
+.ex-window .lamp { fill: rgb(var(--gold-rgb) / 0.2); transition: fill 1.2s; }
+.ex-window .lamp[data-lit] { fill: var(--spark); filter: drop-shadow(0 0 4px rgb(var(--glow-rgb) / 0.9)); }
+.ex-window .heart { fill: var(--gold-soft); filter: drop-shadow(0 0 5px rgb(var(--glow-rgb) / 0.55)); }
+.ex-window .heart .light { fill: none; stroke: var(--spark); stroke-width: 1.8; stroke-linecap: round; }
+
+.ex-chosen p { margin: 0; text-wrap: pretty; }
+.ex-chosen .ex-said { margin-bottom: var(--s2); color: var(--gold); }
+.ex-chosen .ex-said:empty { display: none; }
+.ex-stage { display: flex; align-items: center; gap: var(--s1); }
+.ex-stage i { flex: none; width: 0.75rem; height: 0.75rem; border-radius: 50%; }
+.ex-chosen h2 { margin-top: var(--s1); font-size: clamp(2.2rem, 5cqi, 3rem); line-height: 1.1; scroll-margin-top: var(--s12); }
+.ex-chosen h2:focus-visible, .ex-session h2:focus-visible { outline: none; }
+.ex-chosen .ex-why { max-width: 46ch; margin-top: var(--s3); font-size: 1.3rem; line-height: 2rem; color: var(--bright); }
+.ex-reading { max-width: 56ch; margin: var(--s3) 0; padding: var(--s3); background: rgb(var(--glint-rgb) / 0.05); border-radius: 1rem; }
+.ex-reading blockquote { margin: 0; font-style: italic; color: var(--bright); text-wrap: pretty; }
+.ex-reading figcaption { margin-top: var(--s1); font-size: 0.92rem; line-height: var(--lh-s); color: var(--muted); }
+
+.ex-levels { display: flex; flex-wrap: wrap; gap: var(--s1); margin: var(--s4) 0 var(--s3); padding: 0; border: 0; }
+.ex-levels label { position: relative; cursor: pointer; }
+.ex-levels input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.ex-levels span { display: grid; place-items: center; min-height: 2.75rem; padding: 0 var(--s3); border: 1px solid var(--gold-line); border-radius: 2rem; transition: border-color 0.3s; }
+.ex-levels label:hover span { border-color: var(--gold-soft); }
+.ex-levels input:checked + span { font-weight: 600; color: var(--night); background: var(--bright); border-color: var(--bright); }
+.ex-levels input:focus-visible + span { outline: 2px solid var(--gold-soft); outline-offset: 3px; }
+
+.ex-page button.primary, .ex-page button.quiet { min-height: 2.75rem; }
+.ex-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s1) var(--s2); }
+.ex-plain { min-height: 2.75rem; padding: 0 var(--s1); color: var(--link); background: none; border: 0; border-radius: 0.5rem; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.22em; cursor: pointer; }
+.ex-plain:hover { color: var(--gold); }
+
+/* A band of deeper light, as wide as the page. */
+.ex-deep { background: linear-gradient(180deg, rgb(var(--glint-rgb) / 0.045), rgb(var(--glint-rgb) / 0.025)); border-block: 1px solid var(--glass-edge); }
+.ex-stages { display: grid; gap: var(--s6) var(--s4); }
+.ex-stages section { display: flex; flex-direction: column; }
+.ex-stages h3 { margin: 0; font-family: var(--display); font-size: 1.5rem; line-height: var(--lh-l); font-weight: 400; color: var(--bright); }
+.ex-stages p { flex: 1; margin: var(--s1) 0 var(--s3); color: var(--muted); text-wrap: pretty; }
+.ex-stages ul { margin: 0; padding: 0; list-style: none; }
+.ex-stages li + li { margin-top: var(--s1); }
+.ex-stages button { display: flex; align-items: center; justify-content: space-between; gap: var(--s1); width: 100%; min-height: 3rem; padding: var(--s1) var(--s2); text-align: left; line-height: var(--lh-s); color: var(--text); background: none; border: 1px solid var(--gold-line); border-radius: 0.7rem; cursor: pointer; transition: border-color 0.3s; }
+.ex-stages button:hover:not(:disabled) { border-color: var(--gold-soft); }
+.ex-stages button[aria-pressed="true"] { color: var(--night); background: var(--bright); border-color: var(--bright); }
+.ex-panes { display: flex; flex: none; gap: 4px; }
+.ex-panes i { width: 0.7rem; height: 1.15rem; border-radius: 0.35rem 0.35rem 0.1rem 0.1rem; transition: background 1.2s; }
+
+/* On the bright face of the chosen one, dark glass would look like the lit. */
+.ex-stages button[aria-pressed="true"] [data-light="dark"] { opacity: 0.25; }
+
+.ex-keeping { margin-bottom: var(--s3); }
+.ex-keeping .ex-actions p { margin: 0; }
+.ex-keeping .status, .ex-keeping .problem { margin: var(--s2) 0 0; }
+.ex-keeping .status:empty { margin: 0; }
+.ex-consent { max-width: 62ch; margin-bottom: var(--s4); }
+.ex-consent .ex-meta { margin: var(--s2) 0; font-size: 0.95rem; line-height: var(--lh-s); }
+
+.ex-undo { display: flex; align-items: center; gap: var(--s2); }
+.ex-undo .status { margin: 0; color: var(--gold); }
+.ex-undo:has(.status:not(:empty)) { margin-bottom: var(--s3); }
+.ex-traces { margin: 0; padding: 0; list-style: none; }
+.ex-traces li { display: grid; gap: var(--s1) var(--s6); padding: var(--s3) 0; border-top: 1px solid var(--gold-line); }
+/* The text face: the zero of the display face reads like a letter O. */
+.ex-traces h3 { margin: 0; font-size: 1.25rem; line-height: var(--lh); font-weight: 500; color: var(--bright); }
+.ex-meta { margin: 0; color: var(--muted); }
+.ex-note { max-width: 62ch; margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.ex-traces .ex-plain:first-child { margin-left: calc(-1 * var(--s1)); }
+.ex-page textarea { display: block; width: 100%; min-height: 7.2rem; max-height: 18rem; margin: 0 0 var(--s2); padding: var(--s2); resize: vertical; color: var(--text); background: var(--field); border: 1px solid var(--gold-line); border-radius: 0.7rem; field-sizing: content; }
+.ex-page textarea:focus { border-color: var(--gold-soft); outline: none; box-shadow: 0 0 0 4px rgb(var(--gold-rgb) / 0.13); }
+.ex-page textarea::placeholder { color: var(--muted); }
+
+/* A session, over the whole screen. */
+.ex-session { position: fixed; inset: 0; width: 100%; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: max(var(--s3), env(safe-area-inset-top)) 1.1rem max(var(--s3), env(safe-area-inset-bottom)); overflow-y: auto; color: var(--text); background: var(--sky), var(--night); border: 0; }
+.ex-session[open] { display: grid; }
+.ex-session::backdrop { background: var(--night); }
+html:has(.ex-session[open]) { overflow: hidden; }
+.ex-session-inside { width: 100%; max-width: 38rem; margin: auto; }
+.ex-session .ex-window { width: min(100%, 27rem, 46dvh); }
+.ex-now { margin-top: var(--s4); text-align: center; }
+.ex-now .ex-actions { justify-content: center; }
+.ex-now .ex-reading { margin: 0 auto var(--s3); padding: 0; background: none; }
+/* All the steps, the one that is on in full light. Only the light changes, so nothing moves. */
+.ex-steps { width: fit-content; max-width: 34rem; margin: 0 auto; padding-left: 1.4em; text-align: left; font-size: 1.2rem; line-height: var(--lh); color: var(--muted); }
+.ex-steps li { margin: var(--s1) 0; padding-left: 0.2em; text-wrap: pretty; transition: color 1.2s; }
+.ex-steps li::marker { font-variant-numeric: lining-nums; }
+.ex-steps [aria-current] { color: var(--bright); }
+.ex-steps [aria-current]::marker { color: var(--gold); }
+.ex-clock { margin: var(--s2) 0 var(--s3); font-size: 1.25rem; font-variant-numeric: lining-nums tabular-nums; color: var(--muted); }
+/* A text to read needs the room more than the window does. */
+.ex-session:has(.ex-reading) .ex-window { width: min(100%, 20rem, 20dvh); }
+.ex-rating h2 { font-size: 2.2rem; line-height: 1.15; }
+.ex-feels { display: grid; gap: var(--s1); margin: var(--s4) 0; }
+.ex-feels label { display: flex; align-items: center; gap: var(--s2); padding: var(--s2); border: 1px solid var(--gold-line); border-radius: 0.7rem; cursor: pointer; }
+.ex-feels input { flex: none; width: 1.25rem; height: 1.25rem; margin: 0; accent-color: var(--gold-soft); }
+.ex-feels label:has(:checked) { background: rgb(var(--gold-rgb) / 0.12); border-color: var(--gold-soft); }
+.ex-feels label:has(:focus-visible) { outline: 2px solid var(--gold-soft); outline-offset: 2px; }
+.ex-feels b, .ex-feels small { display: block; }
+.ex-feels b { font-weight: 600; color: var(--bright); }
+.ex-feels small { font-size: 1rem; line-height: var(--lh-s); color: var(--muted); }
+.ex-question { display: block; margin-bottom: var(--s1); }
+
+@container (min-width: 36rem) {
+  .ex-stages { grid-template-columns: 1fr 1fr; }
+  .ex-traces li { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
+}
+@container (min-width: 52rem) {
+  .ex-band { padding-block: var(--s12); }
+  .ex-head { padding-block: var(--s6) 0; }
+  .ex-top { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1.8rem, 5cqi, 4.8rem); padding-block: var(--s4) var(--s12); }
+  /* Held at the top: centred, it would move under the mouse with the length of the text beside it. */
+  .ex-window { width: min(100%, 36rem); }
+  .ex-top .ex-window { align-self: start; }
+  .ex-stages { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s4) clamp(0.9rem, 2.4cqi, 1.8rem); }
+  .ex-foot { padding-block: 0; }
 }

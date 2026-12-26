@@ -8,6 +8,7 @@ import ConfirmDelete from "../confirm-delete";
 import { sayDay } from "../dates";
 import { useConsent } from "../use-consent";
 import { requestDeletion } from "../use-account-record";
+import PracticeSaving from "./practice-saving";
 
 /** Marks the address of the page loaded right after an account was deleted. */
 const GONE = "#konto-usuniete";
@@ -24,6 +25,7 @@ export default function Settings() {
         <>
           <p className="lead">Konto: {session.user.email}</p>
           <Saving key={`saving ${session.user.id}`} />
+          <PracticeSaving key={`practice ${session.user.id}`} />
           <YourData key={`data ${session.user.id}`} />
           <Account key={`account ${session.user.id}`} />
         </>
@@ -98,7 +100,7 @@ function Saving() {
             ? `Włączony od ${sayDay(status.givenAt!)}.`
             : withdrawn
               ? "Wyłączony. Zapisane rozmowy i łzy zostały usunięte z bazy. Ich zapis po stronie Anthropic jest usuwany."
-              : "Wyłączony. Nic nie jest zapisywane."}
+              : "Wyłączony. Rozmowy i łzy nie są zapisywane."}
       </p>
 
       {status && !status.given && <Link href="/zgoda">Włącz zapis</Link>}
@@ -171,6 +173,7 @@ function YourData() {
       <h3 id="data-title">Twoje dane</h3>
       <Link href="/lzy">Twoje łzy</Link>
       <Link href="/rozmowy">Pamiętnik</Link>
+      <Link href="/cwiczenia">Trening</Link>
       <p id="download-about" className="lead">
         Wszystko, co jest zapisane na koncie, w jednym pliku JSON. Treść jest w nim jawna.
       </p>
@@ -206,8 +209,8 @@ function Account() {
     <section className="form" aria-labelledby="account-title">
       <h3 id="account-title">Usunięcie konta</h3>
       <p id="account-about" className="lead">
-        Usuwa konto, zapisane rozmowy i łzy, ślad zgód oraz zapis tych rozmów po stronie Anthropic. Łzy zapisane tylko
-        w tej przeglądarce zostają. Rozmów, które nie były zapisywane na koncie, nie da się z nim powiązać, więc ich to
+        Usuwa konto, zapisane na nim rozmowy, łzy i ślady treningu, ślad zgód oraz zapis tych rozmów po stronie
+        Anthropic. Łzy i ślady treningu zapisane tylko w tej przeglądarce zostają. Rozmów, które nie były zapisywane na koncie, nie da się z nim powiązać, więc ich to
         nie obejmuje.
       </p>
       <ConfirmDelete

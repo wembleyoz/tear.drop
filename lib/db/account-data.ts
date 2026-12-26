@@ -5,7 +5,8 @@ import { readAccount, removeAccount } from "./accounts";
 import { db } from "./client";
 import { removeContent } from "./consents";
 import { listConversations, readConversationById } from "./conversations";
-import { conversations, userConsents } from "./schema";
+import { listEntries } from "./practice";
+import { conversations, practiceEntries, userConsents } from "./schema";
 import { listTears } from "./tears";
 
 /** All of a person's data, decrypted, as the downloaded file holds it. */
@@ -50,6 +51,8 @@ export async function exportData(userId: string) {
     recognizedLight: t.recognized,
   }));
 
+  const practice = (await listEntries(userId)).map(({ endedAt, ...e }) => ({ ...e, endedAt: new Date(endedAt).toISOString() }));
+
   return {
     exportedAt: new Date().toISOString(),
     note:
@@ -59,6 +62,7 @@ export async function exportData(userId: string) {
     consents,
     conversations: saved,
     tears,
+    practice,
   };
 }
 
@@ -71,5 +75,6 @@ export async function deleteAccountData(userId: string, email: string): Promise<
     await removeAccount(tx, userId, email);
     await tx.delete(userConsents).where(eq(userConsents.userId, userId));
     await removeContent(tx, userId);
+    await tx.delete(practiceEntries).where(eq(practiceEntries.userId, userId));
   });
 }

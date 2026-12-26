@@ -62,6 +62,21 @@ export default function PrivacyPage() {
           usunięciu konta ślad zgody należy jeszcze przez jakiś czas zachować.]
         </p>
 
+        <h3>Ślady treningu na koncie</h3>
+        <p>
+          Ślady treningu trafiają na konto tylko za osobną, wyraźną zgodą (art. 6 ust. 1 lit. a i art. 9 ust. 2 lit. a
+          RODO), niezależną od zgody na zapis rozmów i łez. Zapisywane są: ćwiczenie, jego długość, odpowiedź o uwadze,
+          notatka i czas zakończenia. Ślady, które są już w przeglądarce, strona przenosi na konto tylko na Twoje
+          polecenie. Nie trafiają do Świadka ani do Anthropic.
+        </p>
+        <p>
+          Strona szyfruje ślady przed zapisem w bazie Neon w Unii Europejskiej (Frankfurt). Bez szyfrowania zostają
+          numer śladu, czas zakończenia i to, do którego konta należy. Osoba prowadząca stronę ma i bazę, i klucz, więc
+          technicznie może je odczytać. Zostają na koncie, dopóki ich nie usuniesz, nie wycofasz tej zgody w{" "}
+          <Link href="/ustawienia">ustawieniach</Link> albo nie usuniesz konta. Usunięte mogą pozostać jeszcze przez
+          około 6 godzin w kopii bazy na wypadek awarii. Data udzielenia i wycofania tej zgody zostaje do usunięcia konta.
+        </p>
+
         <h3>Co zostaje w Twojej przeglądarce</h3>
         <ul>
           <li>
@@ -80,6 +95,11 @@ export default function PrivacyPage() {
           <li>Czy dolna część menu jest rozwinięta (localStorage).</li>
           <li>Po zalogowaniu: pliki cookie niezbędne do utrzymania logowania.</li>
         </ul>
+        <p>
+          Trening: ślady, których nie ma na koncie (ćwiczenie, długość, odpowiedź o uwadze, notatka i czas)
+          oraz niedokończona sesja ze szkicem notatki. Wylogowanie i usunięcie konta ich nie usuwa. Może je zobaczyć każdy, kto korzysta z tej samej przeglądarki. Ślady usuniesz pojedynczo na stronie{" "}
+          <Link href="/cwiczenia">Trening</Link>, a wszystko naraz, czyszcząc dane przeglądarki.
+        </p>
         <p>Nie ma tu reklam.</p>
 
         <h3 id="odwiedziny">Liczenie odwiedzin</h3>

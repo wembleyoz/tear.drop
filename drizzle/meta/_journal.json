@@ -50,6 +50,13 @@
       "when": 1796714162333,
       "tag": "0006_chat_steps",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1798269351592,
+      "tag": "0007_practice_entries",
+      "breakpoints": true
     }
   ]
 }
