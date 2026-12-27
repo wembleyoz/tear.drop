@@ -2,9 +2,10 @@
 
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, mock, test } from "node:test";
-import { sendTurn } from "../app/send-turn";
+import { openAhead, sendTurn } from "../app/send-turn";
 import type { Turn } from "../app/use-conversation";
 import type { ChatItem } from "../lib/chat-items";
+import { TERMS_VERSION } from "../lib/consent";
 import type { UiEvent } from "../lib/witness";
 
 const TOKEN = "teardrop-session";
@@ -163,6 +164,7 @@ test("the first message starts a conversation, and the answer comes back whole",
   const c = chat();
   await c.send();
   assert.deepEqual(asked.map((a) => a.path), ["/api/session", "/api/turn"]);
+  assert.deepEqual(asked[0].body, { terms: TERMS_VERSION, early: false });
   assert.deepEqual(asked[1].body, { token: "new-token", text: "Dzień dobry" });
   assert.equal(session.kept.get(TOKEN), "new-token");
   assert.deepEqual(c.items, [
@@ -178,6 +180,13 @@ test("the next message goes on in the same conversation, and is not counted as t
   await chat().send();
   assert.deepEqual(asked, [{ path: "/api/turn", body: { token: "old-token", text: "Dzień dobry" } }]);
   assert.deepEqual(steps, []);
+});
+
+test("the campaign goes with the message, for the daily count", async () => {
+  const campaign = { source: "google", campaign: "proba" };
+  session.kept.set("teardrop:campaign", JSON.stringify(campaign));
+  await chat().send();
+  assert.deepEqual(asked[1].body.campaign, campaign);
 });
 
 test("a refused start says the server's own words and gives the message back", async () => {
@@ -395,4 +404,100 @@ test("a message that fails after a new conversation has begun does not come back
   };
   await c.send();
   assert.equal(c.box, "");
+});
+
+// A conversation opened ahead, while the person is still writing.
+
+const agree = () => local.kept.set("teardrop-conversation-terms", JSON.stringify({ version: TERMS_VERSION }));
+const paths = () => asked.map((a) => a.path);
+
+test("writing opens a conversation once, and the first message takes it", async () => {
+  agree();
+  openAhead();
+  openAhead();
+  await settle();
+  assert.deepEqual(paths(), ["/api/session"]);
+  assert.deepEqual({ ...asked[0].body }, { terms: TERMS_VERSION, early: true });
+  assert.equal(session.kept.size, 0); // nothing new is kept in the browser
+  assert.deepEqual(steps, []); // nothing has been said yet
+
+  await chat().send();
+  assert.deepEqual(paths(), ["/api/session", "/api/turn"]);
+  assert.equal(asked[1].body.token, "new-token");
+  assert.equal(session.kept.get(TOKEN), "new-token");
+  assert.deepEqual(steps, ["first-message", "first-reply"]);
+});
+
+test("the conversation opened ahead is used by one message only", async () => {
+  agree();
+  openAhead();
+  await chat().send();
+  session.kept.clear(); // "Nowa rozmowa"
+  server.session = () => Response.json({ token: "second" });
+  await chat().send();
+  assert.deepEqual(paths(), ["/api/session", "/api/turn", "/api/session", "/api/turn"]);
+  assert.equal(asked[3].body.token, "second");
+});
+
+test("a message sent before the conversation has come waits for that one", async () => {
+  agree();
+  let come!: (response: Response) => void;
+  server.session = () => new Promise((resolve) => (come = resolve));
+  openAhead();
+  const sending = chat().send();
+  await settle();
+  come(Response.json({ token: "early" }));
+  await sending;
+  assert.deepEqual(paths(), ["/api/session", "/api/turn"]);
+  assert.equal(asked[1].body.token, "early");
+});
+
+test("one that could not be opened ahead is started by the message, and nobody is told", async () => {
+  agree();
+  server.session = () => Response.json({ error: "Za dużo rozmów." }, { status: 429 });
+  openAhead();
+  await settle();
+  openAhead(); // not asked again at every letter
+  await settle();
+  assert.deepEqual(paths(), ["/api/session"]);
+  server.session = () => Response.json({ token: "own" });
+  const c = chat();
+  await c.send();
+  assert.deepEqual(asked.map((a) => a.body.early), [true, false, undefined]);
+  assert.deepEqual(c.kinds(), ["person", "witness"]);
+});
+
+test("one opened long ago is left alone", async (t) => {
+  agree();
+  const start = Date.now();
+  openAhead();
+  await settle();
+  t.mock.method(Date, "now", () => start + 31 * 60_000);
+  server.session = () => Response.json({ token: "fresh" });
+  await chat().send();
+  assert.equal(asked.at(-1)!.body.token, "fresh");
+});
+
+test("nothing is opened ahead without the consent, or when a conversation is already there", async () => {
+  openAhead();
+  local.kept.set("teardrop-conversation-terms", JSON.stringify({ version: "older" }));
+  openAhead();
+  agree();
+  session.kept.set(TOKEN, "t");
+  openAhead();
+  await settle();
+  assert.deepEqual(asked, []);
+});
+
+test("waiting for one opened ahead ends after 90 seconds, like any other", async () => {
+  agree();
+  server.session = () => new Promise(() => {});
+  openAhead();
+  const c = chat();
+  const sending = c.send();
+  await settle();
+  mock.timers.tick(90_000);
+  await sending;
+  assert.deepEqual(c.items, [{ kind: "error", text: IN_BOX }]);
+  assert.deepEqual(paths(), ["/api/session"]);
 });

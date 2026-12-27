@@ -20,6 +20,7 @@ import {
 import { cardOfToday, todaysCardText } from "./daily";
 import { tearRefusal, tearRefusedText, type TearContext } from "./tear-guard";
 import { removedCounts } from "./removals";
+import { capsReached, forEarlyStart, tallySessions } from "./session-caps";
 import type { SessionsApi } from "./session-removal";
 import type { SessionReader } from "./session-state";
 
@@ -80,17 +81,6 @@ async function countUpTo(items: AsyncIterable<unknown>, cap: number): Promise<nu
   return n;
 }
 
-const countRecentSessions = (since: Date, cap: number) =>
-  countUpTo(
-    anthropic().beta.sessions.list({
-      agent_id: config.agentId(),
-      "created_at[gte]": since.toISOString(),
-      include_archived: true,
-      limit: 100,
-    }),
-    cap,
-  );
-
 /** The agent's sessions created before a moment, the oldest first, deleted ones aside. */
 export async function* sessionsCreatedBefore(before: Date): AsyncGenerator<{ id: string; createdAt: Date }> {
   const list = anthropic().beta.sessions.list({
@@ -110,21 +100,30 @@ export const sessionsApi: SessionsApi = {
   interrupt: (id) => anthropic().beta.sessions.events.send(id, { events: [{ type: "user.interrupt" }] }),
 };
 
-/** Starts a conversation, unless the hourly or daily cap of new conversations is reached.
+/** Throws a LimitError when the hourly or daily cap of new conversations is reached.
  *  Counting asks the API itself, so the caps hold across every server instance. Sessions deleted
  *  since are no longer listed there and are added from the database, when there is one. */
-export async function createSession(): Promise<string> {
+export async function checkCaps({ early = false } = {}): Promise<void> {
   const now = Date.now();
   const hourAgo = new Date(now - 3600_000);
   const dayAgo = new Date(now - 86_400_000);
-  const perHour = config.sessionsPerHour();
-  const perDay = config.sessionsPerDay();
-  const deleted = await removedCounts(hourAgo, dayAgo);
-  const full = async (since: Date, cap: number, gone: number) =>
-    gone >= cap || (await countRecentSessions(since, cap - gone)) >= cap - gone;
-  if ((await full(hourAgo, perHour, deleted.hour)) || (await full(dayAgo, perDay, deleted.day))) {
+  const whole = { hour: config.sessionsPerHour(), day: config.sessionsPerDay() };
+  const caps = early ? forEarlyStart(whole) : whole;
+  const list = anthropic().beta.sessions.list({
+    agent_id: config.agentId(),
+    "created_at[gte]": dayAgo.toISOString(),
+    include_archived: true,
+    order: "desc",
+    limit: 100,
+  });
+  const [listed, deleted] = await Promise.all([tallySessions(list, hourAgo, caps), removedCounts(hourAgo, dayAgo)]);
+  if (capsReached(listed, deleted, caps)) {
     throw new LimitError("Świadek ma teraz zbyt wiele rozmów. Spróbuj ponownie za jakiś czas.");
   }
+}
+
+/** Starts a conversation. The caller has checked the caps. */
+export async function createSession(): Promise<string> {
   const session = await anthropic().beta.sessions.create({
     agent: config.agentId(),
     environment_id: config.environmentId(),
@@ -134,7 +133,8 @@ export async function createSession(): Promise<string> {
   return session.id;
 }
 
-const countUserMessages = (sessionId: string, cap: number) =>
+/** How many messages the person has sent in this conversation, counted up to the cap. */
+export const countUserMessages = (sessionId: string, cap: number) =>
   countUpTo(anthropic().beta.sessions.events.list(sessionId, { types: ["user.message"], limit: 100 }), cap);
 
 /** What continuing an earlier session needs to ask the API. */
@@ -229,21 +229,35 @@ async function runTool(
   }
 }
 
-/** Sends one message and yields the agent's turn. Checks the per-conversation limits first. */
-export async function* runTurn(sessionId: string, text: string): AsyncGenerator<UiEvent> {
-  const maxTurns = config.maxTurns();
-  const earlier = await countUserMessages(sessionId, maxTurns);
-  if (earlier >= maxTurns) {
+/** Sends one message and yields the agent's turn. `counted` is how many messages came before it, up
+ *  to the per-conversation limit, which is checked first. `onSent` is told once the agent has it. */
+export async function* runTurn(
+  sessionId: string,
+  text: string,
+  counted: Promise<number>,
+  onSent: (earlier: number) => void = () => {},
+): AsyncGenerator<UiEvent> {
+  const api = anthropic().beta.sessions.events;
+  // Stream first, then send: events emitted before the stream opens would arrive in one batch. It is
+  // opened while the messages are still being counted, and closed again when nothing may be sent.
+  const listening = new AbortController();
+  const opening = api.stream(sessionId, { event_deltas: ["agent.message"] }, { signal: listening.signal });
+  opening.catch(() => {}); // when the count fails first, that is the failure to tell of
+  const earlier = await counted.catch((error) => {
+    listening.abort();
+    throw error;
+  });
+  if (earlier >= config.maxTurns()) {
+    listening.abort();
     yield { type: "error", ended: true, message: "Ta rozmowa doszła do swojego końca. Możesz zacząć nową." };
     return;
   }
 
-  const api = anthropic().beta.sessions.events;
   const handled = new Set<string>();
   const tear: TearContext = { firstMessage: earlier === 0, tearsThisTurn: 0, personText: text };
-  // Stream first, then send: events emitted before the stream opens would arrive in one batch.
-  const stream = await api.stream(sessionId, { event_deltas: ["agent.message"] });
+  const stream = await opening;
   await api.send(sessionId, { events: [{ type: "user.message", content: [{ type: "text", text }] }] });
+  onSent(earlier);
 
   for await (const raw of stream) {
     const ev = raw as unknown as RawEvent;

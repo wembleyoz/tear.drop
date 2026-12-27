@@ -26,7 +26,7 @@ import {
   requestForTear,
   takeTearToReturn,
 } from "./card-links";
-import { sendTurn } from "./send-turn";
+import { openAhead, sendTurn } from "./send-turn";
 import { useConversation } from "./use-conversation";
 
 const PAUSE_MS = 6000;
@@ -297,6 +297,7 @@ export default function Chat({ welcome, cardTitles }: { welcome: ReactNode; card
             onChange={(e) => {
               // The person's own first keystroke in an empty conversation, not a request or starter put in the box.
               if (!started && e.target.value.trim()) reportOnce("typing-started");
+              if (ready && !busy && e.target.value.trim()) openAhead();
               setInput(e.target.value);
             }}
             onKeyDown={onKeyDown}

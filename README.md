@@ -71,8 +71,9 @@ sequenceDiagram
 
   P->>B: pierwsza wiadomość
   B->>B: zgoda na rozmowę (raz, wersjonowana)
+  Note over B,S: przy zgodzie z wcześniejszej wizyty już wtedy, gdy człowiek zaczyna pisać
   B->>S: POST /api/session
-  S->>S: Origin, BotID, limit na adres (HMAC IP)
+  S->>S: Origin, BotID, limit na adres (HMAC IP), wspólne limity
   S->>A: utwórz sesję z budżetem
   S-->>B: token podpisany HMAC
   B->>S: POST /api/turn (token, tekst)

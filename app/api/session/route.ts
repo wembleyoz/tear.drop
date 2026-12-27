@@ -1,26 +1,26 @@
-// POST /api/session { terms, campaign? }: starts a conversation with the Witness and returns a signed
-// session token. `terms` is the version of the consent to the conversation that the person gave;
-// `campaign` is the campaign tag they came in by, if any, and only goes into the daily count.
+// POST /api/session { terms, early? }: starts a conversation with the Witness and returns a signed
+// session token. `terms` is the version of the consent to the conversation that the person gave.
+// `early` means that the person has only begun to write: the conversation is opened ahead, so that they
+// do not wait for it later, and may never be used. It is counted and put on the account with its first
+// message (see /api/turn), and a refusal is not counted, as the message will ask again.
 
 import { checkBotId } from "botid/server";
 import { alertStartFailure } from "@/lib/alert";
-import { readCampaign } from "@/lib/campaign";
 import { optionalUser } from "@/lib/auth/session";
-import { uncountedVisitor } from "@/lib/auth/uncounted";
 import { config } from "@/lib/config";
 import { TERMS_VERSION } from "@/lib/consent";
 import { jsonError, sameOrigin } from "@/lib/guard";
 import { processRemovals } from "@/lib/removals";
 import { countStep, type ServerStep } from "@/lib/db/chat-steps";
-import { countConversation } from "@/lib/db/conversation-days";
 import { savedAmong } from "@/lib/db/conversations";
 import { forgetOldStarts, noteStart, startsOf } from "@/lib/db/session-starts";
 import { queueUnsaved } from "@/lib/db/session-removals";
 import { saveNewConversation } from "@/lib/saving";
+import { forEarlyStart } from "@/lib/session-caps";
 import { tokenFor } from "@/lib/token";
 import { sweepUnsavedNow } from "@/lib/unsaved";
 import { ipOf, visitorFull, visitorKey } from "@/lib/visitor";
-import { createSession, LimitError, sessionsApi, sessionsCreatedBefore } from "@/lib/witness";
+import { checkCaps, createSession, LimitError, sessionsApi, sessionsCreatedBefore } from "@/lib/witness";
 import { after } from "next/server";
 
 // Leaves time for waiting deletions at Anthropic, after the answer has gone out.
@@ -39,15 +39,19 @@ export async function POST(request: Request) {
   if ((body as { terms?: unknown } | null)?.terms !== TERMS_VERSION) {
     return jsonError(428, "Zanim zaczniesz, potrzebna jest Twoja zgoda na rozmowę. Odśwież stronę.");
   }
+  const early = (body as { early?: unknown }).early === true;
+  const [bot, visitor] = await Promise.all([
+    checkBotId(),
+    uncapped().then((free) => (free ? null : visitorCheck(request, early))),
+  ]);
   // Scripts and bots may not start conversations: the caps are shared, so a bot could use them up for
   // everyone. Locally this always lets the request through.
-  if ((await checkBotId()).isBot) {
-    countRefusal("refused-bot");
+  if (bot.isBot) {
+    if (!early) countRefusal("refused-bot");
     return jsonError(403, "Nie udało się potwierdzić, że piszesz z przeglądarki. Odśwież stronę.");
   }
-  const visitor = (await uncapped()) ? null : await visitorCheck(request);
   if (visitor === "full") {
-    countRefusal("refused-cap");
+    if (!early) countRefusal("refused-cap");
     return jsonError(429, "Z tego miejsca zaczęło się ostatnio wiele rozmów. Spróbuj ponownie za jakiś czas.");
   }
   // Without holding up the answer: unsaved conversations older than a week join the queue, and
@@ -62,19 +66,12 @@ export async function POST(request: Request) {
   });
   try {
     // Counted before the session is made, so a burst of parallel requests mostly sees itself.
-    if (visitor) await noteStart(visitor).catch((e) => console.error("visitor count failed:", (e as Error).message));
+    await Promise.all([
+      checkCaps({ early }),
+      visitor && noteStart(visitor).catch((e) => console.error("visitor count failed:", (e as Error).message)),
+    ]);
     const sessionId = await createSession();
-    // Counted after the answer, and never at the cost of the conversation itself. The author's own
-    // listed account is not counted.
-    const campaign = readCampaign((body as { campaign?: unknown }).campaign);
-    if (process.env.DATABASE_URL) {
-      const uncounted = uncountedVisitor();
-      after(async () => {
-        if (await uncounted) return;
-        await countConversation(campaign).catch((e) => console.error("conversation count failed:", (e as Error).message));
-      });
-    }
-    await saveNewConversation(sessionId);
+    if (!early) await saveNewConversation(sessionId);
     return Response.json({ token: tokenFor(sessionId) });
   } catch (error) {
     if (error instanceof LimitError) return jsonError(429, error.message);
@@ -96,14 +93,15 @@ async function uncapped(): Promise<boolean> {
 /** The visitor's key when they may begin another conversation, "full" when they have reached their
  *  own cap, null when there is nothing to count by (no database or no address). A database that
  *  cannot answer never stops a conversation: the shared caps still hold. */
-async function visitorCheck(request: Request): Promise<string | "full" | null> {
+async function visitorCheck(request: Request, early: boolean): Promise<string | "full" | null> {
   const ip = ipOf(request);
   if (!ip || !process.env.DATABASE_URL) return null;
   const key = visitorKey(ip, config.sessionSecret());
   try {
     const starts = await startsOf(key);
     after(() => forgetOldStarts().catch(() => {}));
-    return visitorFull(starts, { hour: config.sessionsPerVisitorHour(), day: config.sessionsPerVisitorDay() }) ? "full" : key;
+    const caps = { hour: config.sessionsPerVisitorHour(), day: config.sessionsPerVisitorDay() };
+    return visitorFull(starts, early ? forEarlyStart(caps) : caps) ? "full" : key;
   } catch (error) {
     console.error("visitor check failed:", (error as Error).message);
     return null;

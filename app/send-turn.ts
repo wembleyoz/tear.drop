@@ -6,7 +6,15 @@ import { storedCampaign } from "@/lib/campaign";
 import { TERMS_VERSION } from "@/lib/consent";
 import { reportStep } from "@/lib/steps";
 import type { UiEvent } from "@/lib/witness";
-import { forgetToken, keepTear, keepToken, readToken, setCurrentConversation, touchHistory } from "./chat-storage";
+import {
+  forgetToken,
+  keepTear,
+  keepToken,
+  readToken,
+  setCurrentConversation,
+  termsAccepted,
+  touchHistory,
+} from "./chat-storage";
 import type { Turn } from "./use-conversation";
 
 /** Without a sign from the server for this long, a line says that it takes longer than usual. */
@@ -14,6 +22,10 @@ const SLOW_MS = 30_000;
 /** And for this long, the connection is given up. The server itself never takes more than 60 s, so an
  *  answer is not coming any more; sooner, a message sent again could reach the Witness twice. */
 const GIVE_UP_MS = 90_000;
+/** A conversation opened ahead that has not come by then is not waited for any longer. */
+const AHEAD_WAIT_MS = 15_000;
+/** And one opened this long ago is not used: the server deletes old ones that nobody saved. */
+const AHEAD_KEPT_MS = 30 * 60_000;
 
 const NOT_SENT_IN_BOX = "Połączenie się urwało. Twoje słowa są w polu, spróbuj za chwilę.";
 const NOT_SENT = "Połączenie się urwało. Spróbuj wysłać wiadomość jeszcze raz.";
@@ -83,12 +95,12 @@ function patience(slow: (slow: boolean) => void) {
   return { signal: connection.signal, heard, quietAgain };
 }
 
-/** Starts a conversation and answers its token. */
-async function startConversation(signal: AbortSignal): Promise<string> {
+/** Starts a conversation and answers its token. `early` when no message is waiting for it yet. */
+async function startConversation(signal: AbortSignal, early = false): Promise<string> {
   const start = fetch("/api/session", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ terms: TERMS_VERSION, campaign: storedCampaign() }),
+    body: JSON.stringify({ terms: TERMS_VERSION, early }),
     signal,
   });
   const started = await unlessGivenUp(start, signal).catch((error) => {
@@ -97,6 +109,34 @@ async function startConversation(signal: AbortSignal): Promise<string> {
   });
   if (!started.ok) throw new Said(await errorMessage(started));
   return (await started.json()).token;
+}
+
+/** The conversation opened ahead, until a message takes it. Held in memory only. */
+let ahead: { token: Promise<string>; at: number } | null = null;
+
+/** Opens a conversation while the person is still writing, so that the first message does not wait for
+ *  it. Only for someone who has already agreed to the conversation in this browser. It is empty, and
+ *  nothing of what is being written goes with it. Tried once: when it fails, the message opens its own. */
+export function openAhead(): void {
+  if (ahead && Date.now() - ahead.at < AHEAD_KEPT_MS) return;
+  if (readToken() || !termsAccepted()) return;
+  const token = startConversation(AbortSignal.timeout(AHEAD_WAIT_MS), true);
+  token.catch(() => {});
+  ahead = { token, at: Date.now() };
+}
+
+/** The token of a new conversation: the one opened ahead, or else one started now. */
+async function newConversation(signal: AbortSignal): Promise<string> {
+  const mine = ahead;
+  ahead = null;
+  if (mine && Date.now() - mine.at < AHEAD_KEPT_MS) {
+    try {
+      return await unlessGivenUp(mine.token, signal);
+    } catch (error) {
+      if (signal.aborted) throw error;
+    }
+  }
+  return startConversation(signal);
 }
 
 /** What a turn needs from the chat around it. */
@@ -139,14 +179,15 @@ export async function sendTurn(text: string, turn: Turn, chat: ChatHooks): Promi
     if (!token) {
       opening = true;
       reportStep("first-message");
-      token = await startConversation(signal);
+      token = await newConversation(signal);
       if (turn.current()) keepToken(token);
       heard();
     }
     const res = await fetch("/api/turn", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ token, text }),
+      // The campaign goes into the daily count with the first message the server hears.
+      body: JSON.stringify({ token, text, campaign: storedCampaign() }),
       signal,
     });
     if (res.status === 401 && turn.current()) forgetToken();
