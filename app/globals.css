@@ -1103,7 +1103,11 @@ button.day-tear[aria-expanded="true"] .drop { filter: drop-shadow(0 0 0.4rem rgb
 /* main keeps its full width, so its scrollbar stays at the window's edge; the column is the sections. */
 .land { padding-top: var(--s6); padding-bottom: var(--s8); text-align: center; }
 .land > section { max-width: 34rem; margin-inline: auto; }
-.land .drop { width: 2rem; filter: drop-shadow(0 0 1.1rem rgb(var(--gold-rgb) / 0.22)); }
+/* The first thought and the name under it are one screen, the way in included, so here one line parts
+   each group, the thread among them, where the sections below stand three lines apart. */
+.land-section.land-recognition .land-say { margin-top: 0; }
+.land-recognition + .thread { margin-block: var(--s4) calc(var(--s4) - 1px); }
+.land .drop { display: block; width: auto; height: var(--s6); margin-inline: auto; filter: drop-shadow(0 0 1.1rem rgb(var(--gold-rgb) / 0.22)); }
 .land h1 { margin: var(--s3) auto 0; font-family: var(--display); font-weight: 400; font-size: 0.95rem; line-height: var(--lh-s); letter-spacing: 0.42em; text-indent: 0.42em; text-transform: uppercase; color: var(--gold-soft); }
 .land-essence { margin: var(--s2) auto 0; max-width: 28rem; font-style: italic; font-size: 1.15rem; line-height: var(--lh); color: var(--text); text-wrap: balance; }
 .land-witness { margin: var(--s4) auto 0; max-width: 28rem; font-family: var(--display); font-size: clamp(1.3rem, 4.6vw, 1.6rem); line-height: var(--lh); color: var(--bright); text-wrap: balance; }
@@ -1123,8 +1127,9 @@ button.day-tear[aria-expanded="true"] .drop { filter: drop-shadow(0 0 0.4rem rgb
   display: inline-flex;
   align-items: center;
   gap: var(--s2);
-  padding: var(--s2) var(--s4);
+  padding: calc(var(--s2) - 1px) var(--s4);  /* with its edge, eight quarters of a line */
   font-family: var(--display);
+  line-height: var(--lh);
   letter-spacing: 0.03em;
   color: var(--bright);
   background: radial-gradient(120% 140% at 50% 0%, rgb(var(--gold-rgb) / 0.11), transparent 70%), var(--glass);
@@ -1142,13 +1147,12 @@ button.day-tear[aria-expanded="true"] .drop { filter: drop-shadow(0 0 0.4rem rgb
   .land-choice .whisper:not(:hover):not(:focus-visible) { animation: whisper-glow 6s ease-in-out infinite; }
   @keyframes whisper-glow { 50% { box-shadow: 0 0 1.9rem rgb(var(--gold-rgb) / 0.21), 0 0 4.4rem rgb(var(--gold-rgb) / 0.094), inset 0 1px 0 rgb(var(--sheen-rgb) / 0.12); } }
 }
-.thread { width: min(12rem, 60%); height: 1px; margin: var(--s12) auto; background: linear-gradient(90deg, transparent, rgb(var(--gold-rgb) / 0.5), transparent); }
+.thread { width: min(12rem, 60%); height: 1px; margin: var(--s12) auto calc(var(--s12) - 1px); background: linear-gradient(90deg, transparent, rgb(var(--gold-rgb) / 0.5), transparent); }
 .land-label { margin: 0 0 var(--s3); font-family: var(--sans); font-size: 0.9rem; line-height: var(--lh-s); font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold-soft); }
 .land-section p { margin: var(--s2) auto 0; max-width: 30rem; color: var(--muted); text-wrap: pretty; }
 .land-section .land-say { font-family: var(--display); font-size: 1.22rem; line-height: var(--lh); color: var(--bright); text-wrap: balance; }
 /* Marcellus has one weight, so the bold line is drawn a little heavier with a stroke. */
 .land-section .land-say strong { font-weight: 400; -webkit-text-stroke: 0.035em currentColor; }
-.land-section .land-origin { margin-top: var(--s4); font-style: italic; color: var(--gold-soft); }
 .land-section .land-roles { margin-top: var(--s4); }
 .land-meeting .land-actions { margin-top: var(--s4); }
 .land-section a { color: var(--link); }
@@ -1200,11 +1204,11 @@ button.day-tear[aria-expanded="true"] .drop { filter: drop-shadow(0 0 0.4rem rgb
 
 /* The front page unfolds as one scrolls: below the first screen each piece comes out of the dark and
    into focus, and the gold threads draw themselves from the middle. Tied to the scroll itself (a view
-   timeline), so there is no script and nothing stays hidden where the browser cannot do it. The hero
-   stays still, and the line with the crisis numbers is never faded. */
+   timeline), so there is no script and nothing stays hidden where the browser cannot do it. The first
+   thought and the hero stay still, with the threads beside them, and the line with the crisis numbers is never faded. */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    .land > section:not(.land-hero) > *:not(.faq, .land-dialog, .land-note),
+    .land > section:not(.land-recognition, .land-hero) > *:not(.faq, .land-dialog, .land-note),
     .land .land-dialog > .msg,
     .land .land-dialog > .tear,
     .land .faq > details {
@@ -1212,7 +1216,7 @@ button.day-tear[aria-expanded="true"] .drop { filter: drop-shadow(0 0 0.4rem rgb
       animation-timeline: view();
       animation-range: entry 0% cover 22%;
     }
-    .land > .thread {
+    .land > .thread:not(.land-recognition + *, .land-hero + *) {
       animation: draw linear both;
       animation-timeline: view();
       animation-range: entry 0% cover 35%;

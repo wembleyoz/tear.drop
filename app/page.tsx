@@ -8,17 +8,17 @@ import Drop from "./drop";
 import ExampleConversation from "./example-conversation";
 
 // The front page, a quiet room rather than a portal: few words and much space. Someone arriving from
-// an ad should know at once what this is and how to begin, on a phone without scrolling: a plain
-// headline, the essence, one sentence on what happens here, then the way in. No word on price: "free"
-// makes people look for the catch. That question is answered in "Zanim wejdziesz".
+// an ad should know at once what this is and how to begin, on a phone without scrolling: the thought
+// about recognition, the name, the essence, one sentence on what happens here, then the way in. No
+// word on price: "free" makes people look for the catch. That question is answered in "Zanim wejdziesz".
 // One way in, with no card of the day and no draw link: the front page invites into the
 // conversation, the cards wait inside it. The button puts one quiet sentence in the message
 // box ("Powiem ci coś szeptem."), for someone who does not know what to write; they can send it
 // or write their own. The open text
 // explains little and names no Christian examples. What people ask before entering, where it comes from included, is
 // answered plainly but folded, in "Zanim wejdziesz".
-// After the hero: what Teardrop is about ("Rozpoznanie"), a fragment of a real conversation that
-// shows it happen, who does what in one ("Spotkanie"), the questions, the invitation.
+// After the hero: a fragment of a real conversation that shows a recognition happen, who does what
+// in one ("Spotkanie"), the questions, the invitation.
 // Sections are parted by the same fading gold thread as the tears in the calendar.
 
 // The front page's link preview names its own address (og:url); other pages share the preview without it.
@@ -41,6 +41,19 @@ export default function Landing() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd).replace(/</g, "\\u003c") }} />
 
+      {/* First the thought the whole of Teardrop stands on: a truth one recognises oneself is not the
+          same as one given by somebody else. Teardrop opens right under it. No label over
+          it: the word is met first in the sentence itself. */}
+      <section className="land-section land-recognition" aria-label="Rozpoznanie">
+        <p className="land-say">
+          Prawda podana przez kogoś działa jak opinia, z którą można się kłócić.
+          <br />
+          <strong>Prawda rozpoznana samemu porusza.</strong>
+        </p>
+      </section>
+
+      <div className="thread" aria-hidden="true" />
+
       <section className="land-hero">
         <Drop />
         <h1>Teardrop</h1>
@@ -56,20 +69,6 @@ export default function Landing() {
           <Link href={ALMOST_MISSED_HREF} className="talk whisper" data-step="whisper-clicked">Szepnij słowo</Link>
         </div>
         <p className="land-note">Rozmowa jest bezpłatna i nie wymaga rejestracji.</p>
-      </section>
-
-      <div className="thread" aria-hidden="true" />
-
-      {/* What Teardrop is about: the moment of recognition, and why a truth one recognises oneself is
-          not the same as one given by somebody else. */}
-      <section className="land-section land-recognition" aria-labelledby="land-recognition">
-        <h2 id="land-recognition" className="land-label">Rozpoznanie</h2>
-        <p className="land-say">
-          Prawda podana przez kogoś działa jak opinia, z którą można się kłócić.
-          <br />
-          <strong>Prawda rozpoznana samemu porusza.</strong>
-        </p>
-        <p className="land-origin">O tym jest Teardrop.</p>
       </section>
 
       <div className="thread" aria-hidden="true" />
