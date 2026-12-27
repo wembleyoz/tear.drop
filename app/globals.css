@@ -739,6 +739,9 @@ button.primary:disabled, button.quiet:disabled { opacity: 0.4; box-shadow: none;
   border-radius: 2rem;
 }
 .bar .wordmark { justify-self: center; padding-left: 0.32em; font-size: 0.98rem; }
+/* The front page says the name itself, so there the bar is only the menu's button, a round of glass. */
+.shell:has(> [data-front]) .bar { grid-template-columns: 2.7rem; align-self: flex-start; width: max-content; }
+.shell:has(> [data-front]) .bar > :not(.icon) { display: none; }
 .rail {
   position: fixed;
   z-index: 20;
@@ -1103,10 +1106,6 @@ button.day-tear[aria-expanded="true"] .drop { filter: drop-shadow(0 0 0.4rem rgb
 /* main keeps its full width, so its scrollbar stays at the window's edge; the column is the sections. */
 .land { padding-top: var(--s6); padding-bottom: var(--s8); text-align: center; }
 .land > section { max-width: 34rem; margin-inline: auto; }
-/* The first thought and the name under it are one screen, the way in included, so here one line parts
-   each group, the thread among them, where the sections below stand three lines apart. */
-.land-section.land-recognition .land-say { margin-top: 0; }
-.land-recognition + .thread { margin-block: var(--s4) calc(var(--s4) - 1px); }
 .land .drop { display: block; width: auto; height: var(--s6); margin-inline: auto; filter: drop-shadow(0 0 1.1rem rgb(var(--gold-rgb) / 0.22)); }
 .land h1 { margin: var(--s3) auto 0; font-family: var(--display); font-weight: 400; font-size: 0.95rem; line-height: var(--lh-s); letter-spacing: 0.42em; text-indent: 0.42em; text-transform: uppercase; color: var(--gold-soft); }
 .land-essence { margin: var(--s2) auto 0; max-width: 28rem; font-style: italic; font-size: 1.15rem; line-height: var(--lh); color: var(--text); text-wrap: balance; }
@@ -1204,11 +1203,11 @@ button.day-tear[aria-expanded="true"] .drop { filter: drop-shadow(0 0 0.4rem rgb
 
 /* The front page unfolds as one scrolls: below the first screen each piece comes out of the dark and
    into focus, and the gold threads draw themselves from the middle. Tied to the scroll itself (a view
-   timeline), so there is no script and nothing stays hidden where the browser cannot do it. The first
-   thought and the hero stay still, with the threads beside them, and the line with the crisis numbers is never faded. */
+   timeline), so there is no script and nothing stays hidden where the browser cannot do it. The hero
+   stays still, with the thread under it, and the line with the crisis numbers is never faded. */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    .land > section:not(.land-recognition, .land-hero) > *:not(.faq, .land-dialog, .land-note),
+    .land > section:not(.land-hero) > *:not(.faq, .land-dialog, .land-note),
     .land .land-dialog > .msg,
     .land .land-dialog > .tear,
     .land .faq > details {
@@ -1216,7 +1215,7 @@ button.day-tear[aria-expanded="true"] .drop { filter: drop-shadow(0 0 0.4rem rgb
       animation-timeline: view();
       animation-range: entry 0% cover 22%;
     }
-    .land > .thread:not(.land-recognition + *, .land-hero + *) {
+    .land > .thread:not(.land-hero + *) {
       animation: draw linear both;
       animation-timeline: view();
       animation-range: entry 0% cover 35%;
