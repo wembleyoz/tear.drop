@@ -180,3 +180,6 @@ export function useConversation() {
 
   return { items: stale ? [] : items, saved: !stale && saved, ready: restored, loading, quiet, startTurn, reset };
 }
+
+/** One turn's hold on the conversation on screen. */
+export type Turn = ReturnType<ReturnType<typeof useConversation>["startTurn"]>;

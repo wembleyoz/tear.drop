@@ -1,27 +1,20 @@
 "use client";
 
-// Chat with the Teardrop Witness. The server holds the API key and answers the agent's tools;
-// this component only sends the person's words and renders what comes back.
+// Chat with the Teardrop Witness: the conversation on screen, the message box and the two questions
+// it may ask. How a message travels to the Witness and back is in send-turn.ts.
 
 import Link from "next/link";
 import { useEffect, useEffectEvent, useLayoutEffect, useRef, useState, type FormEvent, type KeyboardEvent, type ReactNode } from "react";
 import { endedWithTear } from "@/lib/chat-items";
 import { reportOnce, reportStep } from "@/lib/steps";
-import type { UiEvent } from "@/lib/witness";
 import { Item } from "./chat-parts";
-import { TERMS_VERSION } from "@/lib/consent";
+import { NewChatQuestion, TermsQuestion } from "./chat-questions";
 import { MAX_MESSAGE_CHARS } from "@/lib/limits";
 import {
   acceptTerms,
-  forgetToken,
-  keepTear,
-  keepToken,
   onNewChatWanted,
   readSnapshot,
-  readToken,
-  setCurrentConversation,
   termsAccepted,
-  touchHistory,
 } from "./chat-storage";
 import TearsOffer from "./tears-offer";
 import Starters from "./starters";
@@ -33,65 +26,10 @@ import {
   requestForTear,
   takeTearToReturn,
 } from "./card-links";
+import { sendTurn } from "./send-turn";
 import { useConversation } from "./use-conversation";
-import { storedCampaign } from "@/lib/campaign";
 
 const PAUSE_MS = 6000;
-/** Without a sign from the server for this long, a line says that it takes longer than usual. */
-const SLOW_MS = 30_000;
-/** And for this long, the connection is given up. The server itself never takes more than 60 s, so an
- *  answer is not coming any more; sooner, a message sent again could reach the Witness twice. */
-const GIVE_UP_MS = 90_000;
-
-const NOT_SENT_IN_BOX = "Połączenie się urwało. Twoje słowa są w polu, spróbuj za chwilę.";
-const NOT_SENT = "Połączenie się urwało. Spróbuj wysłać wiadomość jeszcze raz.";
-const CUT_OFF = "Odpowiedź się urwała. Możesz pisać dalej.";
-const TEAR_NOT_KEPT = "Ta przeglądarka nie pozwala zapisać łzy. Zniknie po zamknięciu strony.";
-
-/** What the server itself said. Any other failure carries the browser's own words, often in English. */
-class Said extends Error {}
-
-/** Waits for something only until the connection is given up. BotID stands in front of the start of a
- *  conversation and waits for its own script first, which the request's own signal does not reach. */
-function unlessGivenUp<T>(work: Promise<T>, signal: AbortSignal): Promise<T> {
-  return Promise.race([
-    work,
-    new Promise<never>((_, reject) => {
-      signal.addEventListener("abort", () => reject(new Error("given up")), { once: true });
-    }),
-  ]);
-}
-
-/** After a failed load BotID leaves its script's tag in the page, takes it for loaded, and the next try
- *  waits for it in vain. Without the tag the script is loaded again. */
-const reloadBotCheck = () => document.querySelector('script[src*="/a-4-a/c.js"]')?.remove();
-
-/** Reads `data: {...}` blocks from a streamed response. */
-async function* readEvents(res: Response): AsyncGenerator<UiEvent> {
-  const reader = res.body!.getReader();
-  const decoder = new TextDecoder();
-  let buffer = "";
-  while (true) {
-    const { value, done } = await reader.read();
-    if (done) break;
-    buffer += decoder.decode(value, { stream: true });
-    let cut;
-    while ((cut = buffer.indexOf("\n\n")) >= 0) {
-      const line = buffer.slice(0, cut).split("\n").find((l) => l.startsWith("data: "));
-      buffer = buffer.slice(cut + 2);
-      if (line) yield JSON.parse(line.slice(6));
-    }
-  }
-}
-
-async function errorMessage(res: Response): Promise<string> {
-  try {
-    return (await res.json()).error ?? "Coś poszło nie tak.";
-  } catch {
-    return "Coś poszło nie tak.";
-  }
-}
-
 /** `cardTitles` (id to the name a person uses, cardNames) lets a link from the deck name the card the person returns to. */
 /** `welcome` is what stands above the question that greets a new conversation. */
 export default function Chat({ welcome, cardTitles }: { welcome: ReactNode; cardTitles: Record<string, string> }) {
@@ -218,129 +156,20 @@ export default function Chat({ welcome, cardTitles }: { welcome: ReactNode; card
   }, [ready]);
 
   async function send(text: string) {
+    const hadTear = items.some((item) => item.kind === "tear");
     const turn = startTurn();
     setBusy(true);
     setAsking(false);
-    const own = { kind: "person", text } as const;
-    turn.add(own);
-    let saved = false;
-    // Whether the server took the message. Until then its words can go back into the box.
-    let taken = false;
-    // The first message of a new conversation, and whether the Witness's first answer came.
-    let opening = false;
-    let answered = false;
-    // The string belongs to the reply that answers the trembling: the one already written in this
-    // turn, or else the next one to come.
-    // The first tear of a conversation is counted once, beside its first message.
-    let tearCounted = items.some((item) => item.kind === "tear");
-    let lastReply: string | null = null;
-    let trembleWaits = false;
-    // Whether the turn came to its end. What fails after that takes nothing from the person.
-    let finished = false;
-    const connection = new AbortController();
-    let slowTimer: ReturnType<typeof setTimeout> | undefined;
-    let giveUpTimer: ReturnType<typeof setTimeout> | undefined;
-    const quietAgain = () => {
-      clearTimeout(slowTimer);
-      clearTimeout(giveUpTimer);
-      setSlow(false);
-    };
-    /** Called at every sign from the server. */
-    const heard = () => {
-      quietAgain();
-      if (!finished) slowTimer = setTimeout(() => setSlow(true), SLOW_MS);
-      giveUpTimer = setTimeout(() => connection.abort(), GIVE_UP_MS);
-    };
-    heard();
     try {
-      let token = readToken();
-      if (!token) {
-        opening = true;
-        reportStep("first-message");
-        const start = fetch("/api/session", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ terms: TERMS_VERSION, campaign: storedCampaign() }),
-          signal: connection.signal,
-        });
-        const started = await unlessGivenUp(start, connection.signal).catch((error) => {
-          reloadBotCheck();
-          throw error;
-        });
-        if (!started.ok) throw new Said(await errorMessage(started));
-        token = (await started.json()).token as string;
-        if (turn.current()) keepToken(token);
-        heard();
-      }
-      const res = await fetch("/api/turn", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ token, text }),
-        signal: connection.signal,
+      await sendTurn(text, turn, {
+        hadTear,
+        slow: setSlow,
+        sound: setSounding,
+        pause: () => setPaused(true),
+        boxIsEmpty: () => !field.current?.value.trim(),
+        putBack: setInput,
       });
-      if (res.status === 401 && turn.current()) forgetToken();
-      if (!res.ok) throw new Said(await errorMessage(res));
-      taken = true;
-      saved = res.headers.get("X-Teardrop-Saved") === "1";
-      turn.setSaved(saved);
-      const conversationId = res.headers.get("X-Teardrop-Conversation");
-      if (conversationId && turn.current()) setCurrentConversation(conversationId);
-
-      for await (const ev of readEvents(res)) {
-        if (ev.type === "done" || ev.type === "error") finished = true;
-        heard();
-        if ((ev.type === "delta" || ev.type === "message") && ev.id !== lastReply) {
-          lastReply = ev.id;
-          if (trembleWaits && turn.current()) setSounding(ev.id);
-          trembleWaits = false;
-        }
-        if (ev.type === "delta") turn.writeWitness(ev.id, ev.text, false);
-        else if (ev.type === "message") {
-          turn.writeWitness(ev.id, ev.text, true);
-          if (opening && !answered) {
-            answered = true;
-            reportStep("first-reply");
-          }
-        }
-        else if (ev.type === "card") turn.add({ kind: "card", card: ev.card });
-        else if (ev.type === "pause") {
-          if (turn.current()) setPaused(true);
-        } else if (ev.type === "tremble") {
-          if (lastReply && turn.current()) setSounding(lastReply);
-          else trembleWaits = true;
-        } else if (ev.type === "tear") {
-          const { type, saved, ...tear } = ev;
-          void type;
-          // A tear that did not reach an account stays in this browser.
-          const kept = saved || keepTear(tear);
-          turn.add({ kind: "tear", tear });
-          if (!kept) turn.add({ kind: "error", text: TEAR_NOT_KEPT });
-          if (!tearCounted) {
-            tearCounted = true;
-            reportStep("first-tear");
-          }
-        } else if (ev.type === "error") {
-          turn.add({ kind: "error", text: ev.message });
-          reportStep("chat-error");
-          if (ev.ended && turn.current()) forgetToken();
-        }
-      }
-      if (!finished) throw new Error("the stream closed before the turn ended");
-    } catch (error) {
-      if (finished) return;
-      // Nothing was delivered, so nothing is lost: the words return to the box, unless the person
-      // has started writing something else there meanwhile.
-      const back = !taken && turn.current() && !field.current?.value.trim();
-      const lost = taken ? CUT_OFF : back ? NOT_SENT_IN_BOX : NOT_SENT;
-      turn.add({ kind: "error", text: error instanceof Said ? error.message : lost });
-      reportStep("chat-error");
-      if (back) {
-        setInput(text);
-        turn.takeBack(own);
-      }
     } finally {
-      quietAgain();
-      if (saved) touchHistory();
       setBusy(false);
       field.current?.focus();
     }
@@ -438,13 +267,7 @@ export default function Chat({ welcome, cardTitles }: { welcome: ReactNode; card
         {started && (
           <div className="chat-bar">
             {asking ? (
-              <div className="confirm" role="group" aria-labelledby="new-question" onKeyDown={(e) => e.key === "Escape" && stay()}>
-                <p id="new-question">Ta rozmowa nie skończyła się łzą. Zacząć nową?</p>
-                <div>
-                  <button ref={keepButton} type="button" className="primary" onClick={stay}>Zostań przy tej</button>
-                  <button type="button" className="quiet" onClick={beginAgain}>Zacznij nową</button>
-                </div>
-              </div>
+              <NewChatQuestion safeButton={keepButton} onStay={stay} onBegin={beginAgain} />
             ) : (
               <button ref={newButton} type="button" className="quiet" onClick={askToBeginAgain} disabled={busy}>
                 Nowa rozmowa
@@ -455,24 +278,7 @@ export default function Chat({ welcome, cardTitles }: { welcome: ReactNode; card
 
         {askingTerms && (
           <div className="chat-bar">
-            <section
-              className="confirm terms"
-              role="group"
-              aria-labelledby="terms-question"
-              onKeyDown={(e) => e.key === "Escape" && notNow()}
-            >
-              <p id="terms-question">
-                Twoje wiadomości trafiają do Claude, sztucznej inteligencji firmy Anthropic z USA, także te o wierze i
-                zdrowiu psychicznym. Bez konta rozmowa znika po 7 dniach. Teardrop jest dla osób od 16 lat.{" "}
-                <Link href="/prywatnosc#rozmowa">Więcej</Link>
-              </p>
-              <div>
-                <button ref={termsButton} type="button" className="primary" onClick={agreeAndSend}>
-                  Zgadzam się
-                </button>
-                <button type="button" className="quiet" onClick={notNow}>Nie teraz</button>
-              </div>
-            </section>
+            <TermsQuestion agreeButton={termsButton} onAgree={agreeAndSend} onLater={notNow} />
           </div>
         )}
 
